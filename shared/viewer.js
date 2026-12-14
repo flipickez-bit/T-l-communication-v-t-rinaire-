@@ -57,7 +57,7 @@
           (extra.principles ? '<h3>Partis pris</h3><ul>' + extra.principles.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>' : '') +
         '</aside>' +
       '</div>' +
-      '<button class="mfab" type="button" aria-haspopup="dialog">' + esc(meta.n + ' · ' + meta.name) + ' ▾</button>' +
+      '<button class="mfab" type="button" aria-haspopup="dialog">' + (extra.standalone ? 'Écrans' : esc(meta.n + ' · ' + meta.name)) + ' ▾</button>' +
       '<div class="msheet" role="dialog" aria-label="Navigation des maquettes"><div class="in"><h4>Écrans</h4>' +
         S.map(s => '<button type="button" data-m="' + s[0] + '">' + s[1] + '</button>').join('') +
         '<h4 class="cn">Concepts</h4><div class="row2 cn"><a href="../' + prev.slug + '/index.html">← ' + esc(prev.name) + '</a><a href="../' + next.slug + '/index.html">' + esc(next.name) + ' →</a></div>' +
@@ -150,6 +150,7 @@
     const sc = box.closest('.screen'); if (sc) sc.scrollTop = 0;
   }
   app.querySelectorAll('[data-steps]').forEach(b => setStep(b, 0));
+  window.setStep = setStep; window.toast = toast;
 
   /* délégation des interactions */
   app.addEventListener('click', e => {

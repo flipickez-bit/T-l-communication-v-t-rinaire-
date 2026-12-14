@@ -51,7 +51,7 @@
 .ask .in .tx{flex:1}
 .ask .in .go{width:42px;height:42px;border-radius:14px;background:var(--lav);color:var(--bg);display:grid;place-items:center}
 .sugg{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-.sugg span{padding:7px 12px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;color:#C8CCE0}
+.sugg>*{padding:7px 12px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;color:#C8CCE0}
 .bento{display:grid;grid-template-columns:1.1fr 1fr;gap:12px;margin-top:12px}
 .livecard{padding:16px;position:relative;overflow:hidden;min-height:190px}
 .livecard .stack{display:flex;margin-top:14px}
@@ -83,8 +83,8 @@
 .sheetlike{margin:-30px -16px 0;position:relative;background:var(--bg);border-radius:28px 28px 0 0;padding:10px 16px 0;border-top:1px solid var(--line)}
 .grab{width:40px;height:5px;border-radius:3px;background:var(--s3);margin:0 auto 14px}
 .seg{display:flex;gap:6px;margin:12px 0 14px}
-.seg span{padding:9px 14px;border-radius:12px;background:var(--s1);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--mut)}
-.seg span.is-sel{background:var(--ink);color:var(--bg)}
+.seg>*{padding:9px 14px;border-radius:12px;background:var(--s1);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--mut)}
+.seg>.is-sel{background:var(--ink);color:var(--bg)}
 .vrow{padding:14px;display:flex;gap:12px;align-items:center}
 .vrow+.vrow{margin-top:10px}
 .vrow .i{flex:1;min-width:0}
@@ -255,6 +255,71 @@
 .as-er small{color:var(--mut);margin-top:-6px}
 .as-call{background:var(--coral);color:#2A0B06;margin-top:6px}
 .app[data-screen="question"] .as:has(.as-urg.is-current) .as-prog i{background:var(--coral)}
+
+/* ---- interactions ---- */
+:where(.app) button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit;-webkit-tap-highlight-color:transparent}
+.app [hidden]{display:none!important}
+.app input{font:500 16px Manrope;color:var(--ink);background:none;border:0;outline:none;min-width:0}
+.app input::placeholder{color:var(--mut)}
+.petpill{color:var(--ink);font-weight:600}
+.bdot{position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--coral);border:2px solid var(--s1)}
+.ib{position:relative}
+.go-l{color:var(--lav);font-weight:700;white-space:nowrap}
+.ask .in{width:100%;text-align:left}
+.metrics>div{cursor:pointer}
+.srch input{flex:1;height:100%}
+.mpin{color:var(--ink);font-family:Manrope}
+.mpin.on{color:var(--bg)}
+.empty{display:grid;justify-items:center;gap:6px;text-align:center;padding:30px 10px;color:var(--mut)}
+.empty b{color:var(--ink)}
+.empty .btn{width:auto;padding:0 20px;height:46px;margin-top:8px}
+.tagsro span{cursor:default}
+.clinicbtn{display:block;width:100%;text-align:left}
+.dayname{margin:14px 0 0}
+.noevt{position:absolute;left:52px;right:0;top:70px;display:grid;justify-items:center;gap:10px;padding:18px;border-radius:18px;border:1px dashed var(--s3);background:var(--bg);color:var(--mut)}
+.noevt b{color:var(--ink)}
+.noevt .btn{width:auto;padding:0 18px;height:44px}
+.booked .card{margin-top:10px}
+.upcoming{width:100%}
+.feed .t{flex:1;min-width:0}
+.feed .t small{display:block}
+.alert2.okc{background:rgba(185,245,216,.07);border-color:rgba(185,245,216,.25)}
+.alert2.okc .ic{color:var(--mint)}
+.offer .okstate{display:flex;align-items:center;gap:8px;margin-top:12px;color:var(--mint);font-weight:700;font-size:14.5px}
+.offer .okstate button{margin-left:auto;color:var(--lav);text-decoration:underline}
+.offer.done .row{display:none}
+.comp .msgin{flex:1;height:42px;padding:0 6px}
+.comp label.ib{cursor:pointer}
+.more{color:var(--lav);font-weight:700;font-size:14px;margin-top:8px;display:inline-block}
+.sumcard .more{text-align:left}
+.bub.new{animation:asIn .35s}
+.typing2{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;border-radius:18px;background:var(--s2)}
+.typing2 i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:ty2 1s infinite}
+.typing2 i:nth-child(2){animation-delay:.15s}.typing2 i:nth-child(3){animation-delay:.3s}
+@keyframes ty2{50%{opacity:.3}}
+.pics.new div{width:140px}
+.as-dict{width:100%;text-align:left}
+.as-to .ch{padding:8px 4px}
+.as-media .mt video,.as-media .mt img{width:100%;height:100%;object-fit:cover}
+.as-media label.add{cursor:pointer}
+/* feuilles */
+.sheet{position:absolute;inset:0;z-index:60}
+.sheet .bd{position:absolute;inset:0;background:rgba(5,6,12,.62)}
+.sheet .pn{position:absolute;left:0;right:0;bottom:0;max-height:82%;overflow:auto;background:var(--s1);border-radius:28px 28px 0 0;border-top:1px solid var(--line);padding:10px 16px 38px;animation:shUp .35s cubic-bezier(.16,1,.3,1)}
+@keyframes shUp{from{transform:translateY(100%)}}
+.sheet h3{font-size:20px;margin:4px 0 14px}
+.srow{display:flex;align-items:center;gap:12px;width:100%;padding:10px;border-radius:18px;margin-bottom:6px;background:var(--s2);text-align:left;min-height:60px}
+.srow img{width:44px;height:44px;border-radius:14px;object-fit:cover}
+.srow .as-plus{width:44px;height:44px;border-radius:14px}
+.srow b{display:block;font-weight:700}
+.srow small{display:block;color:var(--mut);font-size:13px}
+.srow .ck{margin-left:auto;color:var(--lav);opacity:0}
+.srow.is-cur{box-shadow:inset 0 0 0 1.5px var(--lav)}
+.srow.is-cur .ck{opacity:1}
+.srow.link{background:none;justify-content:space-between;color:var(--lav)}
+.bkfoot{position:sticky;bottom:-38px;margin:20px -16px -38px;padding:12px 16px 38px;background:var(--s1);border-top:1px solid var(--line)}
+.float .btn.urg{background:var(--coral);color:#2A0B06}
+.bslots span{min-width:calc(50% - 4px);text-align:center}
 /* messages */
 .sumcard{align-self:flex-end;width:84%;padding:14px;border-radius:20px 20px 6px 20px;background:rgba(167,180,255,.12);border:1px solid rgba(167,180,255,.35)}
 .sumcard .lbl{color:var(--lav)}
@@ -292,12 +357,12 @@
 .ah{display:flex;justify-content:space-between;align-items:flex-end;padding:8px 0 14px}
 .ah h1{font-size:30px}
 .strip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
-.strip div{flex:0 0 54px;text-align:center;padding:10px 0;border-radius:18px;background:var(--s1);border:1px solid var(--line);font-size:12px;color:var(--mut);font-weight:600}
-.strip div b{display:block;font:600 19px Sora;color:var(--ink);margin-top:2px}
-.strip div.is-sel{background:var(--ink);color:var(--bg)}
-.strip div.is-sel b{color:var(--bg)}
-.strip div.ev{position:relative}
-.strip div.ev::after{content:"";position:absolute;top:7px;right:8px;width:6px;height:6px;border-radius:50%;background:var(--lav)}
+.strip>*{flex:0 0 54px;text-align:center;padding:10px 0;border-radius:18px;background:var(--s1);border:1px solid var(--line);font-size:12px;color:var(--mut);font-weight:600}
+.strip>* b{display:block;font:600 19px Sora;color:var(--ink);margin-top:2px}
+.strip>.is-sel{background:var(--ink);color:var(--bg)}
+.strip>.is-sel b{color:var(--bg)}
+.strip>.ev{position:relative}
+.strip>.ev::after{content:"";position:absolute;top:7px;right:8px;width:6px;height:6px;border-radius:50%;background:var(--lav)}
 .hours{margin-top:18px;position:relative}
 .hours .h{display:flex;gap:10px;height:64px;border-top:1px solid var(--line);font-size:12px;color:var(--mut);padding-top:4px}
 .evt{position:absolute;left:52px;right:0;top:194px;height:60px;align-items:center;border-radius:18px;background:rgba(167,180,255,.14);border:1px solid rgba(167,180,255,.4);padding:10px 12px;display:flex;gap:10px}
@@ -309,7 +374,7 @@
 .detail .kv .ic{color:var(--lav);width:20px;height:20px}
 .detail .kv small{display:block;color:var(--mut);font-size:13px}
 .acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
-.acts span{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0;border-radius:16px;background:var(--s2);font-size:12.5px;font-weight:600}
+.acts>*{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0;border-radius:16px;background:var(--s2);font-size:12.5px;font-weight:600}
 .upcoming{padding:14px;display:flex;gap:12px;align-items:center;margin-top:10px}
 .upcoming img{width:44px;height:44px;border-radius:14px;object-fit:cover}
 .upcoming small{color:var(--mut);display:block;font-size:13px}
@@ -334,8 +399,8 @@
 .alert2 .ic{color:var(--coral)}
 .alert2 small{display:block;color:var(--mut)}
 .feed{margin-top:12px;padding:6px 16px}
-.feed>div{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.feed>div:last-child{border:0}
+.feed>*{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.feed>*:last-child{border:0}
 .feed .k{width:38px;height:38px;border-radius:12px;background:var(--s2);display:grid;place-items:center;color:var(--lav);flex:none}
 .feed .k .ic{width:18px;height:18px}
 .feed b{display:block;font-size:15px}
@@ -348,21 +413,31 @@
 
 <!-- ACCUEIL -->
 <section class="screen" data-screen="accueil" data-tab="accueil">
-  <div class="topbar"><div class="petpill" data-go="animal"><img src="../../assets/photos/nuage-tete.jpg" alt="">Nuage<i data-i="down"></i></div><span class="sp"></span>
-    <button class="ib" aria-label="Notifications" data-toast="Dr Morel vous a répondu"><i data-i="bell"></i></button></div>
-  <h1 class="greet">Bonjour Camille.<br><span>Nuage a un suivi en cours.</span></h1>
-  <div class="card status" data-go="animal">
-    <div class="ring"><img src="../../assets/photos/nuage-tete.jpg" alt="Nuage"></div>
-    <div><span class="lbl">SUIVI DE SANTÉ</span><h2>Oreille droite</h2><p>Question ouverte · Dr Morel a répondu il y a 4 min</p></div>
-    <div class="metrics"><div><small>Poids</small><b class="num">23,6 kg</b></div><div><small>Vaccins</small><b>À jour</b></div><div><small>Prochain RDV</small><b class="num">J-3</b></div></div>
+  <div class="topbar"><button class="petpill" data-open="petsheet" aria-haspopup="dialog" aria-label="Changer d'animal"><img data-bimg="gp.img" src="../../assets/photos/nuage-tete.jpg" alt=""><span data-b="gp.name">Nuage</span><i data-i="down"></i></button><span class="sp"></span>
+    <button class="ib" aria-label="Notifications" data-go="messages" data-toast="Dr Morel vous a répondu"><i data-i="bell"></i><span class="bdot"></span></button></div>
+  <div data-bshow="gp=nuage">
+    <h1 class="greet">Bonjour Camille.<br><span>Nuage a un suivi en cours.</span></h1>
+    <div class="card status" data-go="messages">
+      <div class="ring"><img src="../../assets/photos/nuage-tete.jpg" alt="Nuage"></div>
+      <div><span class="lbl">SUIVI EN COURS</span><h2>Oreille droite</h2><p>Dr Morel vous a répondu il y a 4 min <span class="go-l">Lire →</span></p></div>
+      <div class="metrics"><div data-go="animal"><small>Poids</small><b class="num">23,6 kg</b></div><div data-go="animal"><small>Vaccins</small><b>À jour</b></div><div data-go="rendezvous"><small>Prochain RDV</small><b class="num">J-3</b></div></div>
+    </div>
+  </div>
+  <div data-bshow="gp=pistache" hidden>
+    <h1 class="greet">Bonjour Camille.<br><span>Pistache va bien.</span></h1>
+    <div class="card status" data-go="animal">
+      <div class="ring" style="background:conic-gradient(var(--lav) 0 100%,var(--s3) 0)"><img src="../../assets/photos/pistache-tete.jpg" alt="Pistache"></div>
+      <div><span class="lbl">SUIVI DE SANTÉ</span><h2>Rien à signaler</h2><p>Prochain soin : détartrage le 8 janvier <span class="go-l">Dossier →</span></p></div>
+      <div class="metrics"><div data-go="animal"><small>Poids</small><b class="num">4,8 kg</b></div><div data-go="animal"><small>Vaccins</small><b>À jour</b></div><div data-go="rendezvous"><small>Prochain RDV</small><b class="num">J-25</b></div></div>
+    </div>
   </div>
   <div class="card ask"><span class="lbl">NOUVELLE QUESTION</span>
-    <div class="in" data-go="question" data-reset><i data-i="sparkle"></i><span class="tx">Décrivez un symptôme…</span><span class="go"><i data-i="arrow-right"></i></span></div>
-    <div class="sugg"><span data-go="question" data-reset>Vomissements</span><span data-go="question" data-reset>Boiterie</span><span data-go="question" data-reset>Démangeaisons</span><span data-go="question" data-reset>Alimentation</span></div></div>
+    <button class="in" data-go="question" data-reset><i data-i="sparkle"></i><span class="tx">Décrivez un symptôme…</span><span class="go"><i data-i="arrow-right"></i></span></button>
+    <div class="sugg"><button data-go="question" data-reset data-topic="Digestion">Vomissements</button><button data-go="question" data-reset data-topic="Mobilité">Boiterie</button><button data-go="question" data-reset data-topic="Peau, oreilles">Démangeaisons</button><button data-go="question" data-reset data-topic="Digestion">Alimentation</button></div></div>
   <div class="bento">
-    <div class="card livecard" data-go="veterinaires"><span class="live"><i></i>En ligne</span><b class="big num">4</b><span style="color:var(--mut);font-size:13.5px">vétérinaires à moins de 3 km</span>
+    <div class="card livecard" data-go="veterinaires" data-filter-preset="online"><span class="live"><i></i>En ligne</span><b class="big num">2</b><span style="color:var(--mut);font-size:13.5px">vétérinaires disponibles, 4 à moins de 3 km</span>
       <div class="stack"><span class="av c1">CM</span><span class="av c2">SB</span><span class="av c3">JF</span><span class="av c4">TL</span></div><div class="radar"></div></div>
-    <div class="card next" data-go="rendezvous"><span class="lbl">RENDEZ-VOUS</span><div><b class="big num">10:30</b><div class="when">Jeudi 17 déc.</div></div><span style="font-size:13.5px;color:var(--mut)">Dr Morel · Clinique du Canal</span></div>
+    <div class="card next" data-go="rendezvous"><span class="lbl">RENDEZ-VOUS</span><div><b class="big num">10:30</b><div class="when">Jeudi 17 déc.</div></div><span style="font-size:13.5px;color:var(--mut)"><span data-b="avt.short">Dr Morel</span> · <span data-b="avt.clinicShort">Clinique du Canal</span></span></div>
   </div>
 </section>
 
@@ -374,38 +449,42 @@
       <g stroke="#1B1E2E" stroke-width="8" fill="none"><path d="M0 120h390M0 290h390M90 0v330M250 0v330M330 0v330M0 30l390 300M390 60 140 330"/></g>
       <g stroke="#161928" stroke-width="3"><path d="M0 70h390M0 200h390M170 0v330M40 0v330"/></g>
       <rect x="260" y="130" width="62" height="52" rx="8" fill="#14241E"/></svg>
-    <div class="over"><div class="srch"><i data-i="search"></i>Chercher un vétérinaire</div><button class="ib" aria-label="Filtres"><i data-i="filter"></i></button></div>
+    <div class="over"><label class="srch"><i data-i="search"></i><input class="srchin" type="search" placeholder="Chercher un vétérinaire" aria-label="Chercher un vétérinaire"></label><button class="ib" data-open="filtres" aria-label="Filtres"><i data-i="filter"></i></button></div>
     <div class="medot" style="left:44%;top:66%"></div>
-    <span class="mpin on" style="left:28%;top:44%"><span class="av c1">CM</span>650 m</span>
-    <span class="mpin" style="left:72%;top:38%"><span class="av c3">JF</span>1,2 km</span>
-    <span class="mpin" style="left:74%;top:80%"><span class="av c2">SB</span>1,8 km</span>
+    <button class="mpin on" data-go="profil" data-vet="morel" style="left:28%;top:44%"><span class="av c1">CM</span>650 m</button>
+    <button class="mpin" data-go="profil" data-vet="fabre" style="left:72%;top:38%"><span class="av c3">JF</span>1,2 km</button>
+    <button class="mpin" data-go="profil" data-vet="benali" style="left:74%;top:80%"><span class="av c2">SB</span>1,8 km</button>
+    <button class="mpin" data-go="profil" data-vet="lefevre" style="left:17%;top:80%"><span class="av c4">TL</span>2,4 km</button>
   </div>
   <div class="sheetlike"><div class="grab"></div>
-    <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:20px">Autour de vous</h2><span class="live"><i></i>4 en ligne</span></div>
-    <div class="seg" data-choices><span data-choice class="is-sel">Tous</span><span data-choice>En ligne</span><span data-choice>Chats</span><span data-choice>Urgences</span></div>
-    <div class="card vrow" data-go="profil"><span class="av c1">CM</span><div class="i"><b>Dr Claire Morel</b><small>Dermatologie · Clinique du Canal</small><span class="badge ok">● Répond en ~10 min</span></div><div class="r"><b>650 m</b><small>★ 4,9</small></div></div>
-    <div class="card vrow" data-go="profil"><span class="av c2">SB</span><div class="i"><b>Dr Sarah Benali</b><small>Félins, NAC · Cabinet Voltaire</small><span class="badge ok">● Disponible</span></div><div class="r"><b>1,8 km</b><small>★ 4,9</small></div></div>
-    <div class="card vrow" data-go="profil"><span class="av c3">JF</span><div class="i"><b>Dr Julien Fabre</b><small>Chirurgie · Clinique Oberkampf</small><span class="badge wt">Libre à 14 h 30</span></div><div class="r"><b>1,2 km</b><small>★ 4,8</small></div></div>
-    <div class="card vrow" data-go="profil"><span class="av c4">TL</span><div class="i"><b>Dr Thomas Lefèvre</b><small>Imagerie · Centre Bastille</small><span class="badge ur">Urgences 24/7</span></div><div class="r"><b>2,4 km</b><small>★ 4,7</small></div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:20px">Autour de vous</h2><span class="live"><i></i>2 en ligne</span></div>
+    <div class="seg" data-choices><button data-choice data-filter="all" class="is-sel">Tous</button><button data-choice data-filter="online">En ligne</button><button data-choice data-filter="cats">Chats</button><button data-choice data-filter="urgent">Urgences</button></div>
+    <div class="vlist">
+    <div class="card vrow" data-go="profil" data-vet="morel" data-tags="online dogs cats" data-km="0.65"><span class="av c1">CM</span><div class="i"><b>Dr Claire Morel</b><small>Dermatologie · Clinique du Canal</small><span class="badge ok">● Répond en ~10 min</span></div><div class="r"><b>650 m</b><small>★ 4,9</small></div></div>
+    <div class="card vrow" data-go="profil" data-vet="benali" data-tags="online cats nac" data-km="1.8"><span class="av c2">SB</span><div class="i"><b>Dr Sarah Benali</b><small>Félins, NAC · Cabinet Voltaire</small><span class="badge ok">● Répond en ~15 min</span></div><div class="r"><b>1,8 km</b><small>★ 4,9</small></div></div>
+    <div class="card vrow" data-go="profil" data-vet="fabre" data-tags="dogs" data-km="1.2"><span class="av c3">JF</span><div class="i"><b>Dr Julien Fabre</b><small>Chirurgie · Clinique Oberkampf</small><span class="badge wt">Disponible à 14 h 30</span></div><div class="r"><b>1,2 km</b><small>★ 4,8</small></div></div>
+    <div class="card vrow" data-go="profil" data-vet="lefevre" data-tags="urgent dogs cats" data-km="2.4"><span class="av c4">TL</span><div class="i"><b>Dr Thomas Lefèvre</b><small>Imagerie · Centre Bastille</small><span class="badge ur">Urgences 24/7</span></div><div class="r"><b>2,4 km</b><small>★ 4,7</small></div></div>
+    </div>
+    <div class="empty" hidden><i data-i="search"></i><b>Aucun vétérinaire trouvé</b><span>Modifiez la recherche ou les filtres.</span><button class="btn g" data-reset-filters>Tout afficher</button></div>
   </div>
 </section>
 
 <!-- PROFIL -->
 <section class="screen" data-screen="profil" data-tab="veterinaires" data-nav="hide">
-  <div class="ptop"><button class="ib" data-back="veterinaires" aria-label="Retour"><i data-i="arrow-left"></i></button><button class="ib" data-toggle aria-label="Favori"><i data-i="bookmark"></i></button></div>
-  <div class="pid"><span class="av c1">CM</span><h1>Dr Claire Morel</h1><p>Médecine interne · Dermatologie</p><span class="live"><i></i>En ligne maintenant</span></div>
-  <div class="stats"><div><b class="num">4,9</b><small>128 avis</small></div><div><b class="num">10 min</b><small>temps de réponse</small></div><div><b class="num">12 ans</b><small>d'exercice</small></div></div>
-  <div class="card block"><h3>Aujourd'hui <span class="lbl">8 h – 20 h</span></h3>
-    <div class="tline"><i style="left:0;width:18%"></i><i class="free" style="left:18%;width:14%"></i><i style="left:32%;width:30%"></i><i class="free" style="left:62%;width:22%"></i><i style="left:84%;width:16%"></i><span class="now" style="left:15%"></span></div>
+  <div class="ptop"><button class="ib" data-back="veterinaires" aria-label="Retour"><i data-i="arrow-left"></i></button><button class="ib" data-toggle data-toast="Ajouté à vos vétérinaires favoris" aria-label="Ajouter aux favoris"><i data-i="bookmark"></i></button></div>
+  <div class="pid"><span class="av c1" data-bav="pv">CM</span><h1 data-b="pv.name">Dr Claire Morel</h1><p data-b="pv.spec">Médecine interne · Dermatologie</p><span class="live" data-bstatus="pv">En ligne maintenant</span></div>
+  <div class="stats"><div><b class="num" data-b="pv.rating">4,9</b><small><span data-b="pv.reviews">128</span> avis</small></div><div><b class="num" data-b="pv.resp">10 min</b><small>temps de réponse</small></div><div><b class="num" data-b="pv.years">12 ans</b><small>d'exercice</small></div></div>
+  <div class="card block"><h3>Aujourd'hui <span class="lbl" data-b="pv.hours">8 h – 20 h</span></h3>
+    <div class="tline" data-btline="pv"></div>
     <div class="tscale"><span>8 h</span><span>11 h</span><span>14 h</span><span>17 h</span><span>20 h</span></div>
-    <p style="font-size:13.5px;color:var(--mut);margin-top:10px">Zones vertes : disponible pour la messagerie. Prochain créneau en clinique : jeudi 17 à 10:30.</p></div>
-  <div class="card block"><h3>À propos</h3><p style="color:#C8CCE0;font-size:14.5px">Douze ans en clinique de ville à Paris. Je suis les maladies de peau, les otites qui reviennent et les animaux atteints de maladies chroniques, avec des explications simples et un suivi écrit.</p>
-    <div class="chips" style="margin-top:12px"><span>Médecine interne</span><span>Dermatologie</span><span>Chiens</span><span>Chats</span></div></div>
-  <div class="card block"><div class="clinic"><i data-i="clinic"></i><div style="flex:1"><b>Clinique vétérinaire du Canal</b><div style="color:var(--mut);font-size:13.5px">42 quai de Valmy, 75010 Paris · 650 m</div></div><i data-i="arrow-up-right" style="color:var(--mut)"></i></div></div>
-  <div class="block" style="padding:16px 0 0"><h3>Avis <span class="lbl">★ 4,9 · 128</span></h3>
-    <div class="revs"><div><span class="stars">★★★★★</span><p>Réponse en dix minutes un dimanche soir, explications claires. Reçus le lendemain.</p><small>Marion L. · 2 déc.</small></div>
-    <div><span class="stars">★★★★★</span><p>Très douce avec notre chien qui a peur des cliniques. Elle prend le temps.</p><small>Hugo B. · 18 nov.</small></div></div></div>
-  <div class="float"><button class="btn g" data-go="rendezvous" aria-label="Rendez-vous"><i data-i="calendar"></i></button><button class="btn p" data-go="question" data-reset>Écrire à Dr Morel</button></div>
+    <p style="font-size:13.5px;color:var(--mut);margin-top:10px" data-b="pv.today"></p></div>
+  <div class="card block"><h3>À propos</h3><p style="color:#C8CCE0;font-size:14.5px" data-b="pv.about"></p>
+    <div class="chips tagsro" style="margin-top:12px" data-blist="pv.tags"></div></div>
+  <button class="card block clinicbtn" data-toast="Ouverture de l'itinéraire dans Plans"><span class="clinic"><i data-i="clinic"></i><span style="flex:1;text-align:left"><b data-b="pv.clinic"></b><span style="display:block;color:var(--mut);font-size:13.5px"><span data-b="pv.addr"></span> · <span data-b="pv.dist"></span></span></span><i data-i="arrow-up-right" style="color:var(--mut)"></i></span></button>
+  <div class="block" style="padding:16px 0 0"><h3>Avis <span class="lbl">★ <span data-b="pv.rating"></span> · <span data-b="pv.reviews"></span></span></h3>
+    <div class="revs" data-brevs="pv"></div></div>
+  <div class="float" data-bshow="pv!=lefevre"><button class="btn g" data-open="book" data-book="pv" aria-label="Prendre rendez-vous"><i data-i="calendar"></i></button><button class="btn p" data-go="question" data-reset data-from-profile>Écrire à <span data-b="pv.short">Dr Morel</span></button></div>
+  <div class="float" data-bshow="pv=lefevre" hidden><button class="btn g" data-go="question" data-reset data-from-profile aria-label="Écrire"><i data-i="chat"></i></button><button class="btn p urg" data-toast="Appel du Centre vétérinaire Bastille…"><i data-i="phone"></i>Appeler le centre d'urgence</button></div>
 </section>
 
 <!-- QUESTION · ASSISTANT DE DEMANDE -->
@@ -420,20 +499,20 @@
     <span class="as-k"><i data-i="sparkle"></i>Assistant</span>
     <h2 class="as-q">Bonjour Camille. Pour quel animal&nbsp;?</h2>
     <div class="as-pets" data-choices>
-      <div data-choice data-next class="is-sel"><img src="../../assets/photos/nuage-tete.jpg" alt=""><div><b>Nuage</b><small>Chienne · 4 ans</small></div></div>
-      <div data-choice data-next><img src="../../assets/photos/pistache-tete.jpg" alt=""><div><b>Pistache</b><small>Chat · 7 ans</small></div></div>
-      <div data-toast="Création d'un animal : espèce, nom, âge"><span class="as-plus"><i data-i="plus"></i></span><div><b>Autre animal</b><small>L'ajouter</small></div></div>
+      <div data-choice data-next data-setdraft="nuage" class="is-sel"><img src="../../assets/photos/nuage-tete.jpg" alt=""><div><b>Nuage</b><small>Chienne · 4 ans</small></div></div>
+      <div data-choice data-next data-setdraft="pistache"><img src="../../assets/photos/pistache-tete.jpg" alt=""><div><b>Pistache</b><small>Chat · 7 ans</small></div></div>
+      <div data-toast="Ajout d'un animal : espèce, nom, date de naissance"><span class="as-plus"><i data-i="plus"></i></span><div><b>Autre animal</b><small>L'ajouter</small></div></div>
     </div>
   </div>
 
   <!-- 1 · Description libre -->
   <div data-step data-p=".16">
     <span class="as-k"><i data-i="sparkle"></i>Assistant</span>
-    <h2 class="as-q">Que se passe-t-il avec Nuage&nbsp;?</h2>
+    <h2 class="as-q">Que se passe-t-il avec <span data-b="dp.name">Nuage</span>&nbsp;?</h2>
     <p class="as-s">Avec vos mots. Vous pouvez aussi choisir un thème.</p>
-    <div class="as-ta" contenteditable="true" role="textbox" aria-label="Description">Elle se gratte l'oreille droite depuis quelques jours et secoue la tête. Ça sent mauvais et c'est rouge dedans.</div>
-    <div class="as-dict"><span class="ib"><i data-i="mic"></i></span>Dicter plutôt qu'écrire</div>
-    <div class="as-chips" data-choices><span data-choice class="is-sel">Peau, oreilles</span><span data-choice>Digestion</span><span data-choice>Blessure</span><span data-choice>Yeux</span><span data-choice>Comportement</span><span data-choice>Je ne sais pas</span></div>
+    <div class="as-ta" contenteditable="true" role="textbox" aria-label="Description" data-b="dp.obs">Elle se gratte l'oreille droite depuis quelques jours et secoue la tête. Ça sent mauvais et c'est rouge dedans.</div>
+    <button class="as-dict" data-toast="La dictée vocale sera disponible dans l'application iPhone"><span class="ib"><i data-i="mic"></i></span>Dicter plutôt qu'écrire</button>
+    <div class="as-chips topics" data-choices><span data-choice class="is-sel">Peau, oreilles</span><span data-choice>Digestion</span><span data-choice>Blessure</span><span data-choice>Yeux</span><span data-choice>Comportement</span><span data-choice>Mobilité</span><span data-choice>Je ne sais pas</span></div>
     <div class="as-nav"><button class="btn g" data-prev aria-label="Étape précédente"><i data-i="arrow-left"></i></button><button class="btn p" data-next>Continuer</button></div>
   </div>
 
@@ -457,7 +536,7 @@
   <!-- 3 · Contrôle de sécurité (moteur de règles) -->
   <div data-step data-p=".38">
     <span class="as-k safe"><i data-i="shield"></i>Vérification de sécurité</span>
-    <h2 class="as-q">Nuage présente-t-elle l'un de ces signes en ce moment&nbsp;?</h2>
+    <h2 class="as-q">Observez-vous l'un de ces signes chez <span data-b="dp.name">Nuage</span> en ce moment&nbsp;?</h2>
     <div class="as-flags">
       <button data-goto="9">Respire difficilement</button>
       <button data-goto="9">Saigne beaucoup</button>
@@ -517,11 +596,11 @@
     <h2 class="as-q">Une photo ou une courte vidéo&nbsp;?</h2>
     <p class="as-s">Conseil : photographiez l'intérieur de l'oreille, près d'une fenêtre.</p>
     <div class="as-media">
-      <div><img src="../../assets/photos/nuage-oreille.jpg" alt="Photo de l'oreille"><span class="as-x" data-toast="Photo supprimée" aria-label="Supprimer"><i data-i="x"></i></span><span class="t">Photo</span></div>
-      <div><img src="../../assets/photos/nuage-tete.jpg" alt="Vidéo"><span class="as-x" data-toast="Vidéo supprimée" aria-label="Supprimer"><i data-i="x"></i></span><span class="t">▶ 0:12</span></div>
-      <div class="add"><span><i data-i="camera"></i><br>Ajouter</span></div>
+      <div class="mt" data-kind="photo"><img data-bimg="dp.m1" src="../../assets/photos/nuage-oreille.jpg" alt="Photo jointe"><button class="as-x" data-remove-media aria-label="Supprimer la photo"><i data-i="x"></i></button><span class="t">Photo</span></div>
+      <div class="mt" data-kind="video"><img data-bimg="dp.m2" src="../../assets/photos/nuage-tete.jpg" alt="Vidéo jointe"><button class="as-x" data-remove-media aria-label="Supprimer la vidéo"><i data-i="x"></i></button><span class="t">▶ 0:12</span></div>
+      <label class="add"><span><i data-i="camera"></i><br>Ajouter</span><input type="file" accept="image/*,video/*" multiple hidden class="mediain"></label>
     </div>
-    <p class="as-s" style="font-size:13px">Associées à Nuage uniquement · 2 fichiers, 8,2 Mo</p>
+    <p class="as-s" style="font-size:13px">Associées à <span data-b="dp.name">Nuage</span> uniquement · <span data-mediafiles>2 fichiers</span></p>
     <div class="as-nav"><button class="btn g" data-prev aria-label="Étape précédente"><i data-i="arrow-left"></i></button><button class="btn p" data-next>Voir la synthèse</button></div>
   </div>
 
@@ -530,23 +609,24 @@
     <span class="as-k"><i data-i="file"></i>Synthèse pour le vétérinaire</span>
     <h2 class="as-q">Relisez avant l'envoi</h2>
     <div class="as-sum">
-      <div class="r"><span>Animal</span><b>Nuage · chienne Samoyède, 4 ans, 23,6 kg</b></div>
+      <div class="r"><span>Animal</span><b data-b="dp.full">Nuage · chienne Samoyède, 4 ans, 23,6 kg</b></div>
+      <div class="r"><span>Thème</span><b data-topicout>Peau, oreilles</b></div>
       <div class="r"><span>Motif</span><b>Démangeaisons de l'oreille droite</b></div>
-      <div class="r ed"><span>Votre description <em>modifiable</em></span><p contenteditable="true" role="textbox" aria-label="Description modifiable">Se gratte l'oreille droite et secoue la tête. Rougeur à l'intérieur, mauvaise odeur.</p></div>
+      <div class="r ed"><span>Votre description <em>modifiable</em></span><p contenteditable="true" role="textbox" aria-label="Description modifiable" data-b="dp.obsShort">Se gratte l'oreille droite et secoue la tête. Rougeur à l'intérieur, mauvaise odeur.</p></div>
       <div class="r"><span>Apparition</span><b>Il y a 2 ou 3 jours</b></div>
       <div class="r"><span>Évolution</span><b>Stable</b></div>
       <div class="r"><span>Complément</span><b>Oreilles mouillées : baignade dimanche</b></div>
-      <div class="r"><span>Médias</span><b>1 photo, 1 vidéo</b></div>
+      <div class="r"><span>Médias</span><b data-mediacount>1 photo, 1 vidéo</b></div>
       <div class="r warn"><span>Non précisé</span><b>Appétit, traitement déjà donné</b></div>
       <div class="r ok"><span>Sécurité</span><b>Aucun signe d'urgence déclaré</b></div>
-      <div class="r"><span>Allergie connue</span><b>Poulet (dossier de Nuage)</b></div>
+      <div class="r"><span>Allergie connue</span><b data-b="dp.allergy">Poulet (dossier de Nuage)</b></div>
     </div>
     <details class="as-orig"><summary>Voir mes réponses d'origine</summary>
-      <p>« Elle se gratte l'oreille droite depuis quelques jours et secoue la tête. Ça sent mauvais et c'est rouge dedans. »</p>
+      <p>« <span data-origdesc>Elle se gratte l'oreille droite depuis quelques jours et secoue la tête. Ça sent mauvais et c'est rouge dedans.</span> »</p>
       <p>Depuis quand : « Il y a 2 ou 3 jours » · Évolution : « Pareil » · Oreilles mouillées : « Oui — Baignade dans la Marne, dimanche »</p></details>
-    <div class="as-to" data-go="profil"><span class="av c1">CM</span><div><b>Envoyée à Dr Claire Morel</b><small>En ligne · réponse en ~10 min</small></div><span class="ch">Changer</span></div>
+    <div class="as-to"><span class="av c1" data-bav="dv">CM</span><div><b>Envoyée à <span data-b="dv.name">Dr Claire Morel</span></b><small data-b="dv.respTxt">En ligne · réponse en ~10 min</small></div><button class="ch" data-open="pickvet">Changer</button></div>
     <label class="as-ok" data-toggle><span class="cb"><i data-i="check"></i></span>J'ai relu, ces informations sont exactes.</label>
-    <div class="as-nav"><button class="btn g" data-prev aria-label="Étape précédente"><i data-i="arrow-left"></i></button><button class="btn p" data-go="messages" data-toast="Demande envoyée à Dr Morel">Envoyer la demande</button></div>
+    <div class="as-nav"><button class="btn g" data-prev aria-label="Étape précédente"><i data-i="arrow-left"></i></button><button class="btn p" data-send-request data-go="messages">Envoyer la demande</button></div>
   </div>
 
   <!-- 9 · Interruption : urgence -->
@@ -569,44 +649,51 @@
 
 <!-- MESSAGES -->
 <section class="screen" data-screen="messages" data-tab="messages" data-nav="hide">
-  <div class="chead"><button class="ib" data-back="accueil" aria-label="Retour"><i data-i="arrow-left"></i></button><span class="av c1">CM</span><div class="i"><b>Dr Claire Morel</b><span class="live"><i></i>En ligne</span></div><button class="ib" data-go="profil" aria-label="Profil"><i data-i="info"></i></button></div>
-  <div class="card ticket"><div><span class="lbl">QUESTION · NUAGE</span><br><b>Oreille droite · en cours</b></div><div class="steps2"><i></i><i></i><i class="o"></i></div></div>
+  <div class="chead"><button class="ib" data-back="accueil" aria-label="Retour"><i data-i="arrow-left"></i></button><span class="av c1" data-bav="sv">CM</span><div class="i"><b data-b="sv.name">Dr Claire Morel</b><span class="live" data-bstatus="sv">En ligne</span></div><button class="ib" data-go="profil" data-vet-from="sv" aria-label="Voir le profil"><i data-i="info"></i></button></div>
+  <div class="card ticket"><div><span class="lbl">QUESTION · <span data-b="sp.NAME">NUAGE</span></span><br><b>Oreille droite · en cours</b></div><div class="steps2"><i></i><i></i><i class="o"></i></div></div>
   <div class="msgs">
     <span class="stamp">Aujourd'hui · 9:12</span>
     <div class="sumcard"><span class="lbl">DEMANDE · SYNTHÈSE VALIDÉE</span><b>Démangeaisons de l'oreille droite</b>
-      <p>Nuage · depuis 2–3 jours · stable · baignade dimanche · aucun signe d'urgence</p><span class="more" data-go="question">Voir la synthèse complète</span></div>
-    <div class="pics"><div><img src="../../assets/photos/nuage-oreille.jpg" alt="Photo"></div><div><img src="../../assets/photos/nuage-tete.jpg" alt="Vidéo"><span class="pl"><i data-i="play"></i></span></div></div>
+      <p><span data-b="sp.name">Nuage</span> · depuis 2–3 jours · stable · baignade dimanche · aucun signe d'urgence</p><button class="more" data-go="question" data-open-step="8">Voir la synthèse complète</button></div>
+    <div class="pics"><div><img data-bimg="sp.m1" src="../../assets/photos/nuage-oreille.jpg" alt="Photo envoyée"></div><div><img data-bimg="sp.m2" src="../../assets/photos/nuage-tete.jpg" alt="Vidéo envoyée"><span class="pl"><i data-i="play"></i></span></div></div>
     <span class="stamp">9:20</span>
     <div class="bub vt">Bonjour Camille, merci pour cette synthèse et ces images très nettes. La baignade de dimanche est une information utile.</div>
-    <div class="bub vt">Lui avez-vous déjà mis un produit dans l'oreille ?</div>
+    <div class="bub vt">Avez-vous déjà mis un produit dans l'oreille ?</div>
     <div class="bub me">Non, rien du tout.</div>
-    <div class="bub vt">C'est cohérent. Ne mettez rien dans l'oreille avant d'avoir vérifié le tympan. Je vous propose un examen.</div>
-    <div class="offer"><span class="lbl">CRÉNEAU PROPOSÉ</span><b>Jeu. 17 déc. · 10:30</b><span style="color:var(--mut);font-size:13.5px">Clinique du Canal · 30 min</span>
-      <div class="row"><button class="btn p" data-go="rendezvous" data-toast="Rendez-vous confirmé">Confirmer</button><button class="btn g" data-toast="Demande envoyée">Changer</button></div></div>
+    <div class="bub vt">D'accord. Ne mettez rien dans l'oreille avant l'examen du tympan. Je vous propose un rendez-vous.</div>
+    <div class="offer"><span class="lbl">CRÉNEAU PROPOSÉ</span><b>Jeu. 17 déc. · 10:30</b><span style="color:var(--mut);font-size:13.5px"><span data-b="sv.clinicShort">Clinique du Canal</span> · 30 min</span>
+      <div class="row"><button class="btn p" data-confirm-offer>Confirmer</button><button class="btn g" data-open="book" data-book="sv">Autre créneau</button></div>
+      <div class="okstate" hidden><i data-i="check-circle"></i>Confirmé · ajouté à votre agenda <button data-go="rendezvous">Voir</button></div></div>
   </div>
-  <div class="comp"><span class="ib" aria-label="Pièce jointe"><i data-i="plus"></i></span><span class="in">Message…</span><span class="ib s" aria-label="Envoyer"><i data-i="send"></i></span></div>
+  <div class="comp"><label class="ib" aria-label="Joindre une photo ou une vidéo"><i data-i="plus"></i><input type="file" accept="image/*,video/*" class="attachin" hidden></label><input class="in msgin" type="text" placeholder="Message…" aria-label="Écrire un message" enterkeyhint="send"><button class="ib s sendbtn" aria-label="Envoyer"><i data-i="send"></i></button></div>
 </section>
 
 <!-- RENDEZ-VOUS -->
 <section class="screen" data-screen="rendezvous" data-tab="rendezvous">
-  <div class="ah"><h1>Agenda</h1><span class="lbl">DÉCEMBRE 2026</span></div>
+  <div class="ah"><h1>Agenda</h1><button class="ib" data-go="veterinaires" aria-label="Prendre un nouveau rendez-vous"><i data-i="plus"></i></button></div>
   <div class="strip" data-choices>
-    <div data-choice>Lun<b>14</b></div><div data-choice>Mar<b>15</b></div><div data-choice>Mer<b>16</b></div><div data-choice class="is-sel ev">Jeu<b>17</b></div><div data-choice>Ven<b>18</b></div><div data-choice>Sam<b>19</b></div><div data-choice>Dim<b>20</b></div><div data-choice>Lun<b>21</b></div>
+    <button data-choice data-day="14">Lun<b>14</b></button><button data-choice data-day="15">Mar<b>15</b></button><button data-choice data-day="16">Mer<b>16</b></button><button data-choice class="is-sel ev" data-day="17">Jeu<b>17</b></button><button data-choice data-day="18">Ven<b>18</b></button><button data-choice data-day="19">Sam<b>19</b></button><button data-choice data-day="20">Dim<b>20</b></button><button data-choice data-day="21">Lun<b>21</b></button>
   </div>
+  <p class="dayname lbl" data-dayname>JEUDI 17 DÉCEMBRE</p>
   <div class="hours"><div class="h">9:00</div><div class="h">9:30</div><div class="h">10:00</div><div class="h">10:30</div><div class="h">11:00</div><div class="h">11:30</div>
-    <div class="evt"><img src="../../assets/photos/nuage-tete.jpg" alt=""><div><b>Examen des oreilles</b><small>10:30 – 11:00 · Nuage · Dr Morel</small></div></div></div>
-  <div class="card detail"><span class="lbl">DÉTAILS</span>
+    <div class="evt" data-dayevt><img data-bimg="ap.img" src="../../assets/photos/nuage-tete.jpg" alt=""><div><b>Examen des oreilles</b><small>10:30 – 11:00 · <span data-b="ap.name">Nuage</span> · <span data-b="avt.short">Dr Morel</span></small></div></div>
+    <div class="noevt" data-daynone hidden><b>Aucun rendez-vous ce jour</b><button class="btn g" data-go="veterinaires">Prendre rendez-vous</button></div></div>
+  <div class="card detail" data-daydetail><span class="lbl">DÉTAILS</span>
     <div class="kv"><i data-i="stetho"></i><div>Otite externe suspectée<small>Motif · suite à la question du 14 déc.</small></div>
-      <i data-i="clinic"></i><div>Clinique vétérinaire du Canal<small>42 quai de Valmy, 75010 · Métro Jacques Bonsergent · 8 h–20 h</small></div>
+      <i data-i="clinic"></i><div><span data-b="avt.clinic">Clinique vétérinaire du Canal</span><small><span data-b="avt.addr">42 quai de Valmy, 75010 Paris</span> · <span data-b="avt.metro"></span></small></div>
       <i data-i="info"></i><div>Ne pas nettoyer l'oreille avant<small>Apportez le carnet de santé</small></div></div>
-    <div class="acts"><span data-toast="Itinéraire lancé"><i data-i="route"></i>Itinéraire</span><span data-toast="Appel de la clinique"><i data-i="phone"></i>Appeler</span><span data-toast="Choisissez un nouveau créneau"><i data-i="history"></i>Déplacer</span></div></div>
-  <div class="card upcoming"><img src="../../assets/photos/pistache-tete.jpg" alt=""><div style="flex:1"><b>Détartrage · Pistache</b><small>Ven. 8 janv. · 14:00 · Dr Benali</small></div><span class="lbl">J-25</span></div>
+    <div class="acts"><button data-toast="Itinéraire ouvert dans Plans"><i data-i="route"></i>Itinéraire</button><button data-toast="Appel de la clinique…"><i data-i="phone"></i>Appeler</button><button data-open="book" data-book="avt"><i data-i="history"></i>Déplacer</button></div></div>
+  <div class="booked"></div>
+  <p class="lbl" style="margin:18px 0 0">PLUS TARD</p>
+  <button class="card upcoming" data-toast="Pistache · vendredi 8 janvier, 14:00 · Cabinet Voltaire · à jeun depuis la veille 20 h"><img src="../../assets/photos/pistache-tete.jpg" alt=""><span style="flex:1;text-align:left"><b>Détartrage · Pistache</b><small>Ven. 8 janv. · 14:00 · Dr Benali</small></span><span class="lbl">J-25</span></button>
+  <p class="lbl" style="margin:18px 0 0">PASSÉS</p>
   <div class="card upcoming" style="opacity:.6"><img src="../../assets/photos/nuage-tete.jpg" alt=""><div style="flex:1"><b>Vaccin CHPPiL+R · Nuage</b><small>12 oct. · Dr Fabre · terminé</small></div><i data-i="check"></i></div>
 </section>
 
 <!-- ANIMAL -->
 <section class="screen" data-screen="animal" data-tab="animal">
-  <div class="ph"><img src="../../assets/photos/nuage.jpg" alt="Nuage"><div class="tb"><div class="seg" style="margin:0" data-choices><span data-choice class="is-sel">Nuage</span><span data-choice>Pistache</span></div><button class="ib" aria-label="Modifier" data-toast="Mode édition"><i data-i="edit"></i></button></div></div>
+  <div class="ph"><img data-bimg="gp.photo" src="../../assets/photos/nuage.jpg" alt=""><div class="tb"><div class="seg" style="margin:0" data-choices><button data-choice data-setpet="nuage" class="is-sel">Nuage</button><button data-choice data-setpet="pistache">Pistache</button></div><button class="ib" aria-label="Modifier la fiche" data-toast="Modification de la fiche : bientôt disponible"><i data-i="edit"></i></button></div></div>
+  <div data-bshow="gp=nuage">
   <div class="aname"><h1>Nuage</h1><p>Chienne · Samoyède · née le 2 mars 2022</p></div>
   <div class="tiles"><div><small>Âge</small><b>4 ans</b></div><div><small>Poids</small><b class="num">23,6 kg</b></div><div><small>Sexe</small><b>F stér.</b></div><div><small>Puce</small><b class="num">…5678</b></div></div>
   <div class="alert2"><i data-i="alert"></i><div><b>Allergie au poulet</b><small>Signalée à chaque vétérinaire</small></div></div>
@@ -614,24 +701,279 @@
     <svg viewBox="0 0 320 90" preserveAspectRatio="none"><path d="M0 70 L53 64 L106 66 L160 52 L213 48 L266 40 L320 34" fill="none" stroke="#A7B4FF" stroke-width="2.5" vector-effect="non-scaling-stroke"/><path d="M0 70 L53 64 L106 66 L160 52 L213 48 L266 40 L320 34 V90 H0z" fill="rgba(167,180,255,.08)"/></svg></div>
   <div class="card chart"><div style="display:flex;justify-content:space-between"><span class="lbl">VACCINS</span><span style="font-size:13px;color:var(--mut)">Rappel dans 10 mois</span></div>
     <b style="display:block;margin-top:6px">CHPPiL+R · 12 oct. 2026</b><div class="prog"><i></i></div></div>
-  <div class="card feed"><div data-go="messages"><span class="k"><i data-i="chat"></i></span><div><b>Oreille droite irritée</b><small>Question · Dr Morel · en cours</small></div><span class="d">14 déc.</span></div>
-    <div data-go="rendezvous"><span class="k"><i data-i="calendar"></i></span><div><b>Examen des oreilles</b><small>Rendez-vous · à venir</small></div><span class="d">17 déc.</span></div>
-    <div><span class="k"><i data-i="syringe"></i></span><div><b>Vaccin annuel</b><small>Dr Fabre</small></div><span class="d">12 oct.</span></div>
-    <div><span class="k"><i data-i="stetho"></i></span><div><b>Bilan annuel</b><small>Dr Fabre · 23,2 kg</small></div><span class="d">21 juin</span></div>
-    <div><span class="k"><i data-i="chat"></i></span><div><b>Diarrhée passagère</b><small>Dr Benali · résolue</small></div><span class="d">18 fév.</span></div></div>
+  <div class="card feed"><button data-go="messages"><span class="k"><i data-i="chat"></i></span><span class="t"><b>Oreille droite irritée</b><small>Question · Dr Morel · en cours</small></span><span class="d">14 déc. ›</span></button>
+    <button data-go="rendezvous"><span class="k"><i data-i="calendar"></i></span><span class="t"><b>Examen des oreilles</b><small>Rendez-vous · à venir</small></span><span class="d">17 déc. ›</span></button>
+    <div><span class="k"><i data-i="syringe"></i></span><span class="t"><b>Vaccin annuel</b><small>Dr Fabre</small></span><span class="d">12 oct.</span></div>
+    <div><span class="k"><i data-i="stetho"></i></span><span class="t"><b>Bilan annuel</b><small>Dr Fabre · 23,2 kg</small></span><span class="d">21 juin</span></div>
+    <div><span class="k"><i data-i="chat"></i></span><span class="t"><b>Diarrhée passagère</b><small>Dr Benali · résolue</small></span><span class="d">18 fév.</span></div></div>
+  </div>
+  <div data-bshow="gp=pistache" hidden>
+  <div class="aname"><h1>Pistache</h1><p>Chat · Européen tigré · né le 15 avril 2019</p></div>
+  <div class="tiles"><div><small>Âge</small><b>7 ans</b></div><div><small>Poids</small><b class="num">4,8 kg</b></div><div><small>Sexe</small><b>M castré</b></div><div><small>Puce</small><b class="num">…2041</b></div></div>
+  <div class="alert2 okc"><i data-i="check-circle"></i><div><b>Aucune allergie connue</b><small>Vous pouvez en ajouter une depuis « Modifier »</small></div></div>
+  <div class="card chart"><div style="display:flex;justify-content:space-between"><span class="lbl">POIDS · 12 MOIS</span><span style="color:var(--mut);font-size:13px;font-weight:700">stable</span></div>
+    <svg viewBox="0 0 320 90" preserveAspectRatio="none"><path d="M0 46 L53 44 L106 47 L160 45 L213 44 L266 46 L320 45" fill="none" stroke="#A7B4FF" stroke-width="2.5" vector-effect="non-scaling-stroke"/><path d="M0 46 L53 44 L106 47 L160 45 L213 44 L266 46 L320 45 V90 H0z" fill="rgba(167,180,255,.08)"/></svg></div>
+  <div class="card chart"><div style="display:flex;justify-content:space-between"><span class="lbl">VACCINS</span><span style="font-size:13px;color:var(--mut)">Rappel dans 6 mois</span></div>
+    <b style="display:block;margin-top:6px">Typhus, coryza · 3 juin 2026</b><div class="prog"><i style="width:50%"></i></div></div>
+  <div class="card feed"><button data-go="rendezvous"><span class="k"><i data-i="calendar"></i></span><span class="t"><b>Détartrage</b><small>Rendez-vous · Dr Benali · à venir</small></span><span class="d">8 janv. ›</span></button>
+    <div><span class="k"><i data-i="stetho"></i></span><span class="t"><b>Bilan annuel et vaccins</b><small>Dr Benali · 4,8 kg</small></span><span class="d">3 juin</span></div>
+    <div><span class="k"><i data-i="chat"></i></span><span class="t"><b>Perte d'appétit passagère</b><small>Question · Dr Benali · résolue</small></span><span class="d">11 mars</span></div></div>
+  </div>
 </section>
 
 <nav class="dock" aria-label="Navigation principale">
-  <a href="#" data-go="accueil" data-tab="accueil" ><i data-i="home"></i>Accueil</a>
+  <a href="#" data-go="accueil" data-tab="accueil"><i data-i="home"></i>Accueil</a>
   <a href="#" data-go="veterinaires" data-tab="veterinaires"><i data-i="map"></i>Vétos</a>
   <a href="#" class="plus" data-go="question" data-reset data-tab="question"><i data-i="plus"></i>Question</a>
   <a href="#" data-go="rendezvous" data-tab="rendezvous"><i data-i="calendar"></i>Agenda</a>
-  <a href="#" data-go="animal" data-tab="animal"><i data-i="paw"></i>Nuage</a>
+  <a href="#" data-go="animal" data-tab="animal"><i data-i="paw"></i><span data-b="gp.name">Nuage</span></a>
 </nav>
+
+<!-- FEUILLES -->
+<div class="sheet" id="petsheet" role="dialog" aria-label="Choisir un animal"><div class="bd" data-close></div><div class="pn"><div class="grab"></div>
+  <h3>Quel animal ?</h3>
+  <button class="srow" data-setpet="nuage" data-close><img src="../../assets/photos/nuage-tete.jpg" alt=""><span><b>Nuage</b><small>Chienne · Samoyède · 4 ans</small></span><i data-i="check" class="ck"></i></button>
+  <button class="srow" data-setpet="pistache" data-close><img src="../../assets/photos/pistache-tete.jpg" alt=""><span><b>Pistache</b><small>Chat · Européen · 7 ans</small></span><i data-i="check" class="ck"></i></button>
+  <button class="srow" data-close data-toast="Ajout d'un animal : espèce, nom, date de naissance"><span class="as-plus"><i data-i="plus"></i></span><span><b>Ajouter un animal</b><small>Chien ou chat</small></span></button>
+  <button class="srow link" data-go="animal" data-close><span><b>Voir le dossier de santé</b></span><i data-i="arrow-right"></i></button>
+</div></div>
+
+<div class="sheet" id="filtres" role="dialog" aria-label="Filtres"><div class="bd" data-close></div><div class="pn"><div class="grab"></div>
+  <h3>Filtres</h3>
+  <p class="lbl">DISTANCE MAXIMALE</p>
+  <div class="as-chips" data-choices><span data-choice data-km="1">1 km</span><span data-choice data-km="2">2 km</span><span data-choice data-km="3" class="is-sel">3 km</span></div>
+  <p class="lbl" style="margin-top:16px">ANIMAL</p>
+  <div class="as-chips" data-choices><span data-choice data-sp="" class="is-sel">Tous</span><span data-choice data-sp="dogs">Chien</span><span data-choice data-sp="cats">Chat</span><span data-choice data-sp="nac">NAC</span></div>
+  <button class="btn p" style="margin-top:20px" data-apply-filters data-close>Afficher les résultats</button>
+</div></div>
+
+<div class="sheet" id="book" role="dialog" aria-label="Prendre rendez-vous"><div class="bd" data-close></div><div class="pn"><div class="grab"></div>
+  <h3>Rendez-vous avec <span data-b="bk.name"></span></h3>
+  <p class="lbl" style="text-transform:none;letter-spacing:0"><span data-b="bk.clinic"></span> · <span data-b="bk.addr"></span></p>
+  <p class="lbl" style="margin-top:16px">CRÉNEAU</p>
+  <div class="as-chips bslots" data-choices data-bslots="bk"></div>
+  <p class="lbl" style="margin-top:16px">POUR</p>
+  <div class="as-chips" data-choices><span data-choice data-bkpet="nuage" class="is-sel">Nuage</span><span data-choice data-bkpet="pistache">Pistache</span></div>
+  <p class="lbl" style="margin-top:16px">MOTIF</p>
+  <div class="as-chips" data-choices><span data-choice class="is-sel">Suite à ma question</span><span data-choice>Vaccin</span><span data-choice>Bilan</span><span data-choice>Autre</span></div>
+  <div class="bkfoot"><button class="btn p" data-book-confirm>Demander ce créneau</button></div>
+</div></div>
+
+<div class="sheet" id="pickvet" role="dialog" aria-label="Choisir le vétérinaire"><div class="bd" data-close></div><div class="pn"><div class="grab"></div>
+  <h3>À quel vétérinaire envoyer ?</h3>
+  <button class="srow" data-pickvet="morel" data-close><span class="av c1">CM</span><span><b>Dr Claire Morel</b><small>En ligne · réponse en ~10 min</small></span><i data-i="check" class="ck"></i></button>
+  <button class="srow" data-pickvet="benali" data-close><span class="av c2">SB</span><span><b>Dr Sarah Benali</b><small>En ligne · réponse en ~15 min</small></span><i data-i="check" class="ck"></i></button>
+  <button class="srow" data-pickvet="fabre" data-close><span class="av c3">JF</span><span><b>Dr Julien Fabre</b><small>Répondra à partir de 14 h 30</small></span><i data-i="check" class="ck"></i></button>
+  <button class="srow" data-pickvet="lefevre" data-close><span class="av c4">TL</span><span><b>Dr Thomas Lefèvre</b><small>Urgences · réponse variable</small></span><i data-i="check" class="ck"></i></button>
+</div></div>
 </div>
 <script>window.META={darkStage:true,principles:["Un tableau de bord de santé : statut, métriques et suivi en cours avant tout le reste.","Dock flottant en verre, icônes duotones, action centrale « + » pour poser une question.","Le tri d'urgence devient une check-list Oui/Non : clair, rapide, impossible à rater.","Lavande pour l'action, menthe pour le direct : deux couleurs froides sur une nuit profonde."]};</script>
 <script src="../../shared/concepts.js"></script>
 <script src="../../shared/icons.js"></script>
 <script src="../../shared/viewer.js"></script>
+<script>
+/* Aster — données de démonstration et interactions propres au prototype */
+{
+const app = document.getElementById('app');
+const anyImg = app.querySelector('img[src*="assets/photos/"]');
+const PH = anyImg ? anyImg.getAttribute('src').replace(/[^/]*$/, '') : 'assets/photos/';
+const PETS = {
+  nuage: { id: 'nuage', name: 'Nuage', img: 'nuage-tete.jpg', photo: 'nuage.jpg', m1: 'nuage-oreille.jpg', m2: 'nuage-tete.jpg',
+    full: 'Nuage · chienne Samoyède, 4 ans, 23,6 kg', allergy: 'Poulet (dossier de Nuage)',
+    obs: "Elle se gratte l'oreille droite depuis quelques jours et secoue la tête. Ça sent mauvais et c'est rouge dedans.",
+    obsShort: "Se gratte l'oreille droite et secoue la tête. Rougeur à l'intérieur, mauvaise odeur." },
+  pistache: { id: 'pistache', name: 'Pistache', img: 'pistache-tete.jpg', photo: 'pistache.jpg', m1: 'pistache-tete.jpg', m2: 'pistache.jpg',
+    full: 'Pistache · chat européen, 7 ans, 4,8 kg', allergy: 'Aucune allergie connue',
+    obs: "Il se gratte l'oreille droite depuis quelques jours et secoue la tête. Ça sent mauvais et c'est rouge dedans.",
+    obsShort: "Se gratte l'oreille droite et secoue la tête. Rougeur à l'intérieur, mauvaise odeur." }
+};
+const VETS = {
+  morel: { id: 'morel', name: 'Dr Claire Morel', short: 'Dr Morel', ini: 'CM', c: 'c1', spec: 'Médecine interne · Dermatologie',
+    clinic: 'Clinique vétérinaire du Canal', clinicShort: 'Clinique du Canal', addr: '42 quai de Valmy, 75010 Paris', metro: 'Métro Jacques Bonsergent', dist: '650 m',
+    st: 'ok', stTxt: 'En ligne maintenant', respTxt: 'En ligne · réponse en ~10 min', rating: '4,9', reviews: '128', resp: '10 min', years: '12 ans', hours: '8 h – 20 h',
+    today: 'Zones vertes : disponible pour la messagerie. Prochain créneau en clinique : mardi 15 à 17:00.',
+    about: "Douze ans en clinique de ville à Paris. Je suis les maladies de peau, les otites qui reviennent et les animaux atteints de maladies chroniques, avec des explications simples et un suivi écrit.",
+    tags: ['Médecine interne', 'Dermatologie', 'Chiens', 'Chats'], tl: [[18, 14], [62, 22]], now: 15,
+    slots: ['Mar. 15 · 17:00', 'Mer. 16 · 9:15', 'Jeu. 17 · 10:30', 'Jeu. 17 · 14:00'],
+    revs: [['Réponse en dix minutes un dimanche soir, explications claires. Reçus le lendemain.', 'Marion L. · 2 déc.'], ['Très douce avec notre chien qui a peur des cliniques. Elle prend le temps.', 'Hugo B. · 18 nov.']] },
+  benali: { id: 'benali', name: 'Dr Sarah Benali', short: 'Dr Benali', ini: 'SB', c: 'c2', spec: 'Félins · NAC · Comportement',
+    clinic: 'Cabinet vétérinaire Voltaire', clinicShort: 'Cabinet Voltaire', addr: '18 boulevard Voltaire, 75011 Paris', metro: 'Métro Oberkampf', dist: '1,8 km',
+    st: 'ok', stTxt: 'En ligne maintenant', respTxt: 'En ligne · réponse en ~15 min', rating: '4,9', reviews: '211', resp: '15 min', years: '9 ans', hours: '9 h – 19 h',
+    today: 'Zones vertes : disponible pour la messagerie. Prochain créneau au cabinet : lundi 14 à 18:30.',
+    about: "Les chats et les nouveaux animaux de compagnie (lapins, furets, oiseaux) sont mon quotidien. Consultations au calme, sans stress, et conseils de comportement.",
+    tags: ['Félins', 'NAC', 'Comportement', 'Chats'], tl: [[10, 30], [70, 20]], now: 15,
+    slots: ['Lun. 14 · 18:30', 'Mar. 15 · 11:00', 'Mar. 15 · 14:45', 'Jeu. 17 · 10:30'],
+    revs: [['Pistache déteste le transport, elle a tout fait pour le rassurer. Très pédagogue.', 'Inès R. · 28 nov.'], ['Des conseils précis pour notre lapin, et un suivi par message le lendemain.', 'Paul M. · 9 nov.']] },
+  fabre: { id: 'fabre', name: 'Dr Julien Fabre', short: 'Dr Fabre', ini: 'JF', c: 'c3', spec: 'Chirurgie · Orthopédie',
+    clinic: 'Clinique vétérinaire Oberkampf', clinicShort: 'Clinique Oberkampf', addr: '112 rue Oberkampf, 75011 Paris', metro: 'Métro Parmentier', dist: '1,2 km',
+    st: 'wt', stTxt: 'En consultation · disponible à 14 h 30', respTxt: 'Répondra à partir de 14 h 30', rating: '4,8', reviews: '94', resp: '30 min', years: '15 ans', hours: '8 h 30 – 19 h',
+    today: 'En consultation ce matin. Messagerie ouverte à partir de 14 h 30.',
+    about: "Chirurgien depuis quinze ans : orthopédie, ligaments croisés, suivi post-opératoire. J'explique chaque étape avant et après l'intervention.",
+    tags: ['Chirurgie', 'Orthopédie', 'Chiens'], tl: [[66, 28]], now: 15,
+    slots: ['Mer. 16 · 8:30', 'Jeu. 17 · 10:30', 'Jeu. 17 · 16:00', 'Ven. 18 · 9:00'],
+    revs: [["Opération des ligaments d'Ulysse parfaitement expliquée, suivi impeccable.", 'Hugo B. · 4 nov.'], ['Rassurant et précis. Il prend le temps de montrer les radios.', 'Léa D. · 21 oct.']] },
+  lefevre: { id: 'lefevre', name: 'Dr Thomas Lefèvre', short: 'Dr Lefèvre', ini: 'TL', c: 'c4', spec: 'Urgences · Imagerie',
+    clinic: 'Centre vétérinaire Bastille', clinicShort: 'Centre Bastille', addr: '3 rue de la Roquette, 75011 Paris', metro: 'Métro Bastille', dist: '2,4 km',
+    st: 'ur', stTxt: 'Urgences 24 h/24 et 7 j/7', respTxt: 'Urgences · réponse variable', rating: '4,7', reviews: '302', resp: '24/7', years: '18 ans', hours: '24 h/24',
+    today: 'Centre ouvert jour et nuit. En cas d\'urgence, appelez directement plutôt que d\'écrire.',
+    about: "Médecin urgentiste au Centre Bastille, ouvert jour et nuit. Échographie et radiologie sur place.",
+    tags: ['Urgences', 'Imagerie', 'Chiens', 'Chats'], tl: [[0, 100]], now: 15,
+    slots: ['Sans rendez-vous · 24 h/24', 'Jeu. 17 · 10:30', 'Ven. 18 · 11:00'],
+    revs: [['Pris en charge en vingt minutes un samedi à 2 h du matin. Merci à toute l\'équipe.', 'Sophie T. · 1 déc.'], ['Très professionnels, explications claires malgré l\'urgence.', 'Karim A. · 15 nov.']] }
+};
+/* contextes : animal global, brouillon, envoyé, rendez-vous ; vétérinaire du profil, brouillon, envoyé, rendez-vous, réservation */
+const C = { gp: PETS.nuage, dp: PETS.nuage, sp: PETS.nuage, ap: PETS.nuage,
+            pv: VETS.morel, dv: VETS.morel, sv: VETS.morel, avt: VETS.morel, bk: VETS.morel };
+const get = path => { const [c, k] = path.split('.'); const o = C[c]; if (!o) return ''; if (k === 'NAME') return o.name.toUpperCase(); return o[k] == null ? '' : o[k]; };
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+
+function bind() {
+  app.querySelectorAll('[data-b]').forEach(e => { const v = get(e.dataset.b); if (e.textContent !== v) e.textContent = v; });
+  app.querySelectorAll('[data-bimg]').forEach(e => { const v = PH + get(e.dataset.bimg); if (e.getAttribute('src') !== v) e.setAttribute('src', v); });
+  app.querySelectorAll('[data-bav]').forEach(e => { const v = C[e.dataset.bav]; e.textContent = v.ini; e.classList.remove('c1', 'c2', 'c3', 'c4'); e.classList.add(v.c); });
+  app.querySelectorAll('[data-bshow]').forEach(e => { const neg = e.dataset.bshow.includes('!='); const [c, id] = e.dataset.bshow.split(neg ? '!=' : '='); e.hidden = neg ? C[c].id === id : C[c].id !== id; });
+  app.querySelectorAll('[data-bstatus]').forEach(e => {
+    const v = C[e.dataset.bstatus]; e.textContent = '';
+    if (v.st === 'ok') { e.className = 'live'; e.append(el('i'), document.createTextNode(e.closest('.chead') ? 'En ligne' : v.stTxt)); }
+    else { e.className = 'badge ' + v.st; e.textContent = v.stTxt; }
+  });
+  app.querySelectorAll('[data-blist]').forEach(e => { e.textContent = ''; get(e.dataset.blist).forEach(t => e.append(el('span', '', t))); });
+  app.querySelectorAll('[data-brevs]').forEach(e => { e.textContent = ''; C[e.dataset.brevs].revs.forEach(r => { const d = el('div'); d.append(el('span', 'stars', '★★★★★'), el('p', '', r[0]), el('small', '', r[1])); e.append(d); }); });
+  app.querySelectorAll('[data-btline]').forEach(e => { const v = C[e.dataset.btline]; e.textContent = '';
+    v.tl.forEach(([l, w]) => { const i = el('i', 'free'); i.style.left = l + '%'; i.style.width = w + '%'; e.append(i); });
+    const n = el('span', 'now'); n.style.left = v.now + '%'; e.append(n); });
+  app.querySelectorAll('[data-bslots]').forEach(e => { e.textContent = ''; C[e.dataset.bslots].slots.forEach((t, i) => { const s = el('span', i === 0 ? 'is-sel' : '', t); s.dataset.choice = ''; e.append(s); }); });
+  app.querySelectorAll('[data-setpet]').forEach(e => { const on = e.dataset.setpet === C.gp.id; e.classList.toggle('is-sel', on && e.hasAttribute('data-choice')); e.classList.toggle('is-cur', on); });
+  app.querySelectorAll('[data-setdraft]').forEach(e => e.classList.toggle('is-sel', e.dataset.setdraft === C.dp.id));
+  app.querySelectorAll('[data-pickvet]').forEach(e => e.classList.toggle('is-cur', e.dataset.pickvet === C.dv.id));
+  app.querySelectorAll('[data-bkpet]').forEach(e => e.classList.toggle('is-sel', e.dataset.bkpet === C.gp.id));
+  mediaCount();
+}
+
+/* médias de la question */
+function mediaCount() {
+  const tiles = [...app.querySelectorAll('.as-media .mt')];
+  const ph = tiles.filter(t => t.dataset.kind === 'photo').length, vd = tiles.length - ph;
+  const parts = [];
+  if (ph) parts.push(ph + (ph > 1 ? ' photos' : ' photo'));
+  if (vd) parts.push(vd + (vd > 1 ? ' vidéos' : ' vidéo'));
+  const txt = parts.join(', ') || 'Aucun média';
+  app.querySelectorAll('[data-mediacount]').forEach(e => e.textContent = txt);
+  app.querySelectorAll('[data-mediafiles]').forEach(e => e.textContent = tiles.length + (tiles.length > 1 ? ' fichiers' : ' fichier'));
+}
+function addMediaTile(file) {
+  const isVid = file.type.startsWith('video');
+  const tile = el('div', 'mt'); tile.dataset.kind = isVid ? 'video' : 'photo';
+  const url = URL.createObjectURL(file);
+  const m = el(isVid ? 'video' : 'img'); m.src = url; if (isVid) { m.muted = true; m.playsInline = true; } else m.alt = 'Média ajouté';
+  const x = el('button', 'as-x'); x.dataset.removeMedia = ''; x.setAttribute('aria-label', 'Supprimer'); x.innerHTML = '<svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  tile.append(m, x, el('span', 't', isVid ? '▶ Vidéo' : 'Photo'));
+  const add = app.querySelector('.as-media .add'); add.before(tile);
+}
+app.querySelector('.mediain').addEventListener('change', e => { [...e.target.files].forEach(addMediaTile); e.target.value = ''; mediaCount(); toast('Média ajouté'); });
+
+/* filtres de la liste des vétérinaires */
+const F = { tag: 'all', q: '', km: 3, sp: '' };
+function applyFilters() {
+  let n = 0;
+  app.querySelectorAll('.vlist .vrow').forEach(r => {
+    const tags = r.dataset.tags.split(' ');
+    const txt = r.textContent.toLowerCase();
+    const ok = (F.tag === 'all' || tags.includes(F.tag)) && (!F.q || txt.includes(F.q)) && (+r.dataset.km <= F.km) && (!F.sp || tags.includes(F.sp));
+    r.hidden = !ok; if (ok) n++;
+  });
+  app.querySelector('.empty').hidden = n > 0;
+}
+function setTag(t) { F.tag = t; app.querySelectorAll('[data-filter]').forEach(b => b.classList.toggle('is-sel', b.dataset.filter === t)); applyFilters(); }
+app.querySelector('.srchin').addEventListener('input', e => { F.q = e.target.value.trim().toLowerCase(); applyFilters(); });
+
+/* agenda */
+const DAYS = { 14: 'LUNDI 14', 15: 'MARDI 15', 16: 'MERCREDI 16', 17: 'JEUDI 17', 18: 'VENDREDI 18', 19: 'SAMEDI 19', 20: 'DIMANCHE 20', 21: 'LUNDI 21' };
+function showDay(d) {
+  app.querySelector('[data-dayname]').textContent = DAYS[d] + ' DÉCEMBRE';
+  const has = d === '17';
+  app.querySelector('[data-dayevt]').hidden = !has;
+  app.querySelector('[data-daynone]').hidden = has;
+  app.querySelector('[data-daydetail]').hidden = !has;
+}
+
+/* messagerie : envoi réel dans la maquette */
+const msgs = app.querySelector('.msgs'), msgin = app.querySelector('.msgin');
+function scrollEnd() { const sc = msgs.closest('.screen'); sc.scrollTop = sc.scrollHeight; }
+function sendMsg() {
+  const t = msgin.value.trim(); if (!t) { msgin.focus(); return; }
+  const b = el('div', 'bub me new', t); msgs.append(b); msgin.value = ''; scrollEnd();
+  const ty = el('div', 'typing2'); ty.append(el('i'), el('i'), el('i'));
+  setTimeout(() => { msgs.append(ty); scrollEnd(); }, 600);
+  setTimeout(() => { ty.remove(); msgs.append(el('div', 'bub vt new', 'Bien reçu, merci. Je regarde et je vous réponds ici.')); scrollEnd(); }, 2200);
+}
+app.querySelector('.sendbtn').addEventListener('click', sendMsg);
+msgin.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); sendMsg(); } });
+app.querySelector('.attachin').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const wrap = el('div', 'pics new'), d = el('div'); const isVid = f.type.startsWith('video');
+  const m = el(isVid ? 'video' : 'img'); m.src = URL.createObjectURL(f); if (!isVid) m.alt = 'Image envoyée'; else { m.muted = true; m.playsInline = true; m.controls = true; }
+  m.style.cssText = 'width:100%;height:100%;object-fit:cover'; d.append(m); wrap.append(d); msgs.append(wrap); e.target.value = ''; scrollEnd();
+});
+
+/* délégation des actions */
+app.addEventListener('click', e => {
+  const t = e.target.closest('button,a,[data-choice],[data-setpet],[data-setdraft],[data-vet],[data-go],[data-open],[data-remove-media]');
+  if (!t || !app.contains(t)) return;
+  const D = t.dataset;
+  if (D.setpet) { C.gp = PETS[D.setpet]; bind(); if (t.closest('.sheet')) toast(C.gp.name + ' sélectionné' + (C.gp.id === 'pistache' ? '' : 'e')); }
+  if (D.setdraft) { C.dp = PETS[D.setdraft]; bind(); }
+  if (D.vet) { C.pv = VETS[D.vet]; bind(); }
+  if (D.vetFrom) { C.pv = C[D.vetFrom]; bind(); }
+  if (D.book) { C.bk = C[D.book]; bind(); }
+  if (D.pickvet) { C.dv = VETS[D.pickvet]; bind(); toast('Envoyée à ' + C.dv.name); }
+  if (D.filter) setTag(D.filter);
+  if (D.filterPreset) setTag(D.filterPreset);
+  if (D.resetFilters !== undefined) { F.q = ''; F.km = 3; F.sp = ''; app.querySelector('.srchin').value = ''; setTag('all'); }
+  if (D.applyFilters !== undefined) {
+    const km = app.querySelector('#filtres [data-km].is-sel'), sp = app.querySelector('#filtres [data-sp].is-sel');
+    F.km = km ? +km.dataset.km : 3; F.sp = sp ? sp.dataset.sp : ''; applyFilters();
+  }
+  if (D.day) showDay(D.day);
+  if (D.removeMedia !== undefined) { const tile = t.closest('.mt'); const k = tile.dataset.kind; tile.remove(); mediaCount(); toast(k === 'video' ? 'Vidéo supprimée' : 'Photo supprimée'); }
+  if (D.go === 'question' && D.reset !== undefined) {
+    C.dp = C.gp; C.dv = D.fromProfile !== undefined ? C.pv : VETS.morel; bind();
+    const topic = D.topic || 'Peau, oreilles';
+    app.querySelectorAll('.topics [data-choice]').forEach(c => c.classList.toggle('is-sel', c.textContent === topic));
+    const ok = app.querySelector('.as-ok'); ok.classList.remove('is-sel');
+  }
+  if (D.openStep) { const box = app.querySelector('[data-steps]'); setStep(box, +D.openStep); }
+  if (D.sendRequest !== undefined) {
+    C.sp = C.dp; C.sv = C.dv;
+    app.querySelector('[data-origdesc]').textContent = app.querySelector('.as-ta').textContent;
+    const offer = app.querySelector('.offer'); offer.classList.remove('done'); offer.querySelector('.okstate').hidden = true;
+    bind(); toast('Demande envoyée à ' + C.sv.name);
+  }
+  if (D.confirmOffer !== undefined) {
+    C.ap = C.sp; C.avt = C.sv; bind();
+    const offer = t.closest('.offer'); offer.classList.add('done'); offer.querySelector('.okstate').hidden = false;
+    toast('Rendez-vous confirmé · jeudi 17 à 10:30');
+  }
+  if (D.bookConfirm !== undefined) {
+    const slot = app.querySelector('#book .bslots .is-sel'), pet = app.querySelector('#book [data-bkpet].is-sel');
+    const p = PETS[pet ? pet.dataset.bkpet : 'nuage'], v = C.bk;
+    const card = el('div', 'card upcoming'); const im = el('img'); im.src = PH + p.img; im.alt = '';
+    const tx = el('div'); tx.style.flex = '1'; tx.append(el('b', '', 'Demande envoyée · ' + p.name), el('small', '', (slot ? slot.textContent : '') + ' · ' + v.short));
+    card.append(im, tx, el('span', 'lbl', 'EN ATTENTE'));
+    app.querySelector('.booked').prepend(card);
+    app.querySelector('#book').classList.remove('is-open');
+    window.showScreen('rendezvous', true);
+    toast('Demande envoyée à ' + v.clinicShort + ' · confirmation par la clinique');
+  }
+});
+/* le thème choisi alimente la synthèse */
+app.querySelectorAll('.topics [data-choice]').forEach(c => c.addEventListener('click', () => app.querySelectorAll('[data-topicout]').forEach(o => o.textContent = c.textContent)));
+/* la description modifiée alimente la synthèse */
+app.querySelector('.as-ta').addEventListener('input', e => { C.dp = Object.assign({}, C.dp, { obs: e.target.textContent }); });
+
+app.querySelector('.as-sum .ed p').addEventListener('input', e => { C.dp = Object.assign({}, C.dp, { obsShort: e.target.textContent }); });
+bind(); showDay('17'); applyFilters();
+}
+</script>
 </body>
 </html>
