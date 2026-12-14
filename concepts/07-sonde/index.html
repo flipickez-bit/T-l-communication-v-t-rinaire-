@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>07 · Sonde — Futuriste & digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@700;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../shared/viewer.css">
+<style>
+.app{--k:#050505;--p:#0F0F0F;--p2:#171717;--l:#2A2A2A;--w:#F4F4F2;--m:#8F8F89;--r:#FF3B2F;--g:#7CFF6B;
+  background:var(--k);color:var(--w);font:400 15.5px/1.45 "Space Grotesk",system-ui,sans-serif;--sb:#F4F4F2}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter;flex:none}
+.app :where(h1,h2,h3,p){margin:0}
+.dot{font-family:Doto,monospace;font-weight:900;letter-spacing:.02em;line-height:1}
+.mono{font:500 11.5px/1.4 "JetBrains Mono",monospace;letter-spacing:.04em;text-transform:uppercase}
+.m{color:var(--m)}.red{color:var(--r)}.grn{color:var(--g)}
+.screen{padding:54px 16px 120px}
+.screen.is-active{animation:scan .35s steps(6)}
+@keyframes scan{from{opacity:0;clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.grid{background-image:radial-gradient(#1F1F1F 1px,transparent 1.2px);background-size:12px 12px}
+.frame{position:relative;border:1px solid var(--l);background:var(--p)}
+.frame::before,.frame::after{content:"";position:absolute;width:10px;height:10px;border:1.5px solid var(--w);pointer-events:none}
+.frame::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.frame::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.btn{display:flex;align-items:center;justify-content:space-between;gap:10px;height:56px;padding:0 18px;border:0;width:100%;font:700 13px "JetBrains Mono";letter-spacing:.08em;text-transform:uppercase}
+.btn.r{background:var(--r);color:#fff}
+.btn.w{background:var(--w);color:var(--k)}
+.btn.o{background:transparent;color:var(--w);border:1px solid var(--l)}
+.ib{width:44px;height:44px;border:1px solid var(--l);background:var(--p);color:var(--w);display:grid;place-items:center}
+.live{display:inline-flex;align-items:center;gap:7px}
+.live::before{content:"";width:7px;height:7px;background:var(--g);animation:blink 1.4s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.hdr{display:flex;align-items:center;justify-content:space-between;height:48px;border-bottom:1px solid var(--l);margin:0 -16px;padding:0 16px}
+.logo{font:900 22px Doto;letter-spacing:.06em}
+.logo b{color:var(--r)}
+.sect{display:flex;justify-content:space-between;align-items:center;margin:24px 0 10px}
+.av{width:44px;height:44px;display:grid;place-items:center;font:900 17px Doto;background:var(--w);color:var(--k);flex:none}
+.av.d{background:var(--p2);color:var(--w);border:1px solid var(--l)}
+/* accueil */
+.petpanel{margin-top:16px;display:grid;grid-template-columns:150px 1fr}
+.petpanel .img{position:relative;height:190px;overflow:hidden;border-right:1px solid var(--l)}
+.petpanel .img img{width:100%;height:100%;object-fit:cover;object-position:25% 20%;filter:grayscale(1) contrast(1.25) brightness(.95)}
+.petpanel .img::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px)}
+.cross{position:absolute;left:44%;top:36%;width:40px;height:40px;border:1px solid var(--r);z-index:2}
+.cross::before,.cross::after{content:"";position:absolute;background:var(--r)}
+.cross::before{left:50%;top:-8px;bottom:-8px;width:1px}.cross::after{top:50%;left:-8px;right:-8px;height:1px}
+.petpanel .data{padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between}
+.petpanel .nm{font-size:38px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 10px}
+.kv b{font:500 12px "JetBrains Mono";text-align:right}
+.readouts{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid var(--l);border-top:0}
+.readouts div{padding:12px;border-right:1px solid var(--l)}
+.readouts div:last-child{border:0}
+.readouts b{display:block;font-size:30px;margin-top:6px}
+.cta{margin-top:16px}
+.cta .btn.r{height:64px}
+.cta p{margin-top:8px}
+.radar{position:relative;width:100%;aspect-ratio:1/0.62;overflow:hidden;border:1px solid var(--l);background:var(--p)}
+.radar svg{position:absolute;inset:0;width:100%;height:100%}
+.blip{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px}
+.blip i{width:9px;height:9px;background:var(--g);display:block}
+.blip.off i{background:var(--m)}
+.blip.u i{background:var(--r)}
+.blip span{font:500 11px "JetBrains Mono";background:var(--k);padding:1px 4px}
+.sweep{position:absolute;left:50%;top:100%;width:150%;height:150%;transform-origin:0 0;background:conic-gradient(from 0deg,rgba(124,255,107,.16),transparent 18%);animation:sw 4s linear infinite;margin:0}
+@keyframes sw{to{transform:rotate(360deg)}}
+.apt{display:flex;align-items:stretch;margin-top:10px}
+.apt .t{padding:14px;border-right:1px solid var(--l);text-align:center;min-width:96px}
+.apt .t b{display:block;font-size:30px;margin-top:4px}
+.apt .i{padding:14px;flex:1}
+.apt .i b{font-weight:600;display:block}
+/* nav */
+.cmd{position:absolute;z-index:30;left:0;right:0;bottom:0;height:86px;background:var(--k);border-top:1px solid var(--l);display:grid;grid-template-columns:repeat(5,1fr)}
+.cmd a{display:flex;flex-direction:column;align-items:center;gap:5px;padding-top:12px;color:var(--m);text-decoration:none;font:500 10.5px "JetBrains Mono";letter-spacing:.06em;text-transform:uppercase;border-right:1px solid var(--l);position:relative}
+.cmd a:last-child{border:0}
+.cmd a.is-on{color:var(--w)}
+.cmd a.is-on::before{content:"";position:absolute;top:-1px;left:0;right:0;height:2px;background:var(--r)}
+.cmd a.ask{color:var(--r)}
+.nav-hidden .cmd{display:none}
+/* vétos */
+.bigradar{margin:14px -16px 0;height:300px;position:relative;border-top:1px solid var(--l);border-bottom:1px solid var(--l);overflow:hidden;background:var(--p)}
+.bigradar svg{position:absolute;inset:0;width:100%;height:100%}
+.bigradar .me{position:absolute;left:50%;top:50%;width:12px;height:12px;background:var(--w);transform:translate(-50%,-50%) rotate(45deg)}
+.bigradar .sweep{left:50%;top:50%;width:220px;height:220px}
+.filt{display:flex;border:1px solid var(--l);margin-top:14px}
+.filt span{flex:1;text-align:center;padding:11px 0;font:500 11.5px "JetBrains Mono";text-transform:uppercase;color:var(--m);border-right:1px solid var(--l)}
+.filt span:last-child{border:0}
+.filt span.is-sel{background:var(--w);color:var(--k)}
+.rows{margin-top:12px;border-top:1px solid var(--l)}
+.rows>div{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--l)}
+.rows b{display:block;font-weight:600;font-size:16px}
+.rows .r{text-align:right}
+.rows .r b{font:900 22px Doto}
+/* profil */
+.idc{margin-top:14px;display:grid;grid-template-columns:120px 1fr}
+.idc .big{display:grid;place-items:center;background:var(--w);color:var(--k);font:900 54px Doto;height:140px}
+.idc .t{padding:12px 14px}
+.idc h1{font:700 24px/1.1 "Space Grotesk";margin:6px 0}
+.hist{display:flex;align-items:flex-end;gap:3px;height:70px;margin-top:12px}
+.hist i{flex:1;background:var(--p2);border-top:2px solid var(--m)}
+.hist i.f{background:rgba(124,255,107,.15);border-top-color:var(--g)}
+.hist i.n{border-top-color:var(--r)}
+.hscale{display:flex;justify-content:space-between;margin-top:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font:500 12px "JetBrains Mono";padding:6px 8px;border:1px solid var(--l);text-transform:uppercase}
+.tags span::before{content:"[ ";color:var(--m)}.tags span::after{content:" ]";color:var(--m)}
+.panel{padding:14px;margin-top:10px}
+.coords{display:flex;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px dashed var(--l)}
+.log>div{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:10px 0;border-top:1px dashed var(--l);font-size:14.5px}
+.log>div:first-child{border:0}
+.slotg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.slotg span{padding:10px 0;text-align:center;border:1px solid var(--l);font:500 12.5px "JetBrains Mono"}
+.slotg span.is-sel{background:var(--w);color:var(--k)}
+.dock2{position:sticky;bottom:24px;display:grid;grid-template-columns:56px 1fr;gap:6px;margin-top:18px}
+.dock2 .btn.o{background:var(--k);padding:0;justify-content:center}
+/* question */
+.qh{display:flex;justify-content:space-between;align-items:center;height:48px;border-bottom:1px solid var(--l);margin:0 -16px;padding:0 16px}
+.prog{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:14px}
+.prog i{height:6px;background:var(--p2);display:block}
+.prog i.is-done{background:var(--w)}
+.prog i.is-current{background:var(--r)}
+.qt{font:700 26px/1.15 "Space Grotesk";margin-top:18px}
+.alert{margin-top:16px;border:1px solid var(--r);background:rgba(255,59,47,.07);padding:14px}
+.alert ul{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:6px;font-size:14.5px}
+.alert li{display:flex;gap:10px}
+.alert li::before{content:"■";color:var(--r);font-size:10px;line-height:2}
+.opt2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px}
+.opt2>div{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--l);background:var(--p)}
+.opt2 img{width:44px;height:44px;object-fit:cover;filter:grayscale(1) contrast(1.2)}
+.opt2>div.is-sel{border-color:var(--w);box-shadow:inset 0 0 0 1px var(--w)}
+.opt2 b{display:block;font-weight:600}
+.codes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:16px}
+.codes span{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;padding:14px 12px;border:1px solid var(--l);background:var(--p);font-weight:600}
+.codes span .ic{grid-row:1/3}
+.codes span small{font:500 10.5px "JetBrains Mono";color:var(--m)}
+.codes span.is-sel{background:var(--w);color:var(--k)}
+.codes span.is-sel small{color:#555}
+.term{margin-top:16px;padding:14px;border:1px solid var(--l);background:var(--p);font:400 15.5px/1.55 "Space Grotesk";min-height:140px}
+.term .mono{display:block;margin-bottom:8px}
+.term .cur{display:inline-block;width:9px;height:17px;background:var(--r);vertical-align:-3px;animation:blink 1s steps(2) infinite}
+.rec{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.rec div{aspect-ratio:1;position:relative;overflow:hidden;border:1px solid var(--l)}
+.rec img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.2)}
+.rec .lab{position:absolute;left:6px;top:6px;font:700 10.5px "JetBrains Mono";background:var(--k);padding:1px 4px}
+.rec .lab.rd{color:var(--r)}
+.rec .add{display:grid;place-items:center;text-align:center;color:var(--m)}
+.pkt>div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px dashed var(--l)}
+.pkt>div:last-child{border:0}
+.pkt b{font-weight:600;text-align:right}
+.qn{display:grid;grid-template-columns:56px 1fr;gap:6px;margin-top:20px}
+.qn .btn.o{padding:0;justify-content:center}
+/* messages */
+.ch{display:flex;align-items:center;gap:10px;height:62px;border-bottom:1px solid var(--l);margin:0 -16px;padding:0 16px}
+.ch .i{flex:1}
+.ch b{display:block;font-weight:600}
+.sig{display:flex;justify-content:space-between;padding:10px 12px;margin-top:12px;border:1px solid var(--l);background:var(--p)}
+.feed{margin-top:14px;display:flex;flex-direction:column;gap:12px}
+.msg{padding:12px 14px;border-left:2px solid var(--m);background:var(--p);max-width:88%}
+.msg .mono{display:flex;justify-content:space-between;gap:16px;margin-bottom:6px}
+.msg.me{align-self:flex-end;border-left:0;border-right:2px solid var(--w);background:var(--p2)}
+.msg.vt{border-left-color:var(--g)}
+.att{align-self:flex-end;display:flex;gap:6px}
+.att div{width:118px;height:118px;position:relative;border:1px solid var(--l)}
+.att img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.2)}
+.att .lab{position:absolute;left:6px;bottom:6px;font:700 10.5px "JetBrains Mono";background:var(--k);padding:1px 4px}
+.mod{border:1px solid var(--w);padding:14px;max-width:92%}
+.mod .row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
+.mod .btn{height:46px;justify-content:center}
+.inp{position:sticky;bottom:28px;margin-top:16px;display:flex;align-items:center;border:1px solid var(--l);background:var(--k)}
+.inp .t{flex:1;padding:0 12px;color:var(--m)}
+.inp .ib{border:0;border-left:1px solid var(--l)}
+.inp .ib.s{background:var(--r);color:#fff}
+/* agenda */
+.count{margin-top:16px;padding:16px;text-align:center}
+.count .dot{font-size:64px;margin:8px 0 4px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);margin-top:12px;border:1px solid var(--l)}
+.week div{text-align:center;padding:10px 0;border-right:1px solid var(--l);font:500 11px "JetBrains Mono";color:var(--m)}
+.week div:last-child{border:0}
+.week div b{display:block;font:900 20px Doto;color:var(--w);margin-top:4px}
+.week div.ev b{color:var(--r)}
+.week div.is-sel{background:var(--w);color:var(--k)}
+.week div.is-sel b{color:var(--k)}
+.tbl>div{display:grid;grid-template-columns:90px 1fr;gap:10px;padding:11px 0;border-bottom:1px dashed var(--l);font-size:15px}
+.tbl>div:last-child{border:0}
+.act3{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--l);margin-top:12px}
+.act3 span{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0;border-right:1px solid var(--l)}
+.act3 span:last-child{border:0}
+.q2>div{display:grid;grid-template-columns:70px 1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--l)}
+/* animal */
+.scanimg{position:relative;margin:12px -16px 0;height:300px;overflow:hidden;border-top:1px solid var(--l);border-bottom:1px solid var(--l)}
+.scanimg img{width:100%;height:100%;object-fit:cover;object-position:30% 30%;filter:grayscale(1) contrast(1.3) brightness(.9)}
+.scanimg::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.3) 0 1px,transparent 1px 3px);z-index:1}
+.scanimg .line{position:absolute;left:0;right:0;height:2px;background:var(--r);box-shadow:0 0 12px var(--r);z-index:2;animation:sl 3s linear infinite}
+@keyframes sl{from{top:0}to{top:100%}}
+.scanimg .lb{position:absolute;z-index:2;left:16px;bottom:14px}
+.scanimg .lb .dot{font-size:56px}
+.sw{position:absolute;z-index:3;top:12px;right:16px;display:flex;border:1px solid var(--l);background:var(--k)}
+.sw span{padding:8px 10px;font:500 11px "JetBrains Mono";text-transform:uppercase;color:var(--m)}
+.sw span.is-sel{background:var(--w);color:var(--k)}
+.bio{display:grid;grid-template-columns:repeat(2,1fr);border-left:1px solid var(--l);border-top:1px solid var(--l);margin-top:14px}
+.bio div{padding:12px;border-right:1px solid var(--l);border-bottom:1px solid var(--l)}
+.bio b{display:block;font-weight:600;font-size:16px;margin-top:4px}
+.warn{margin-top:12px;display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--r);color:var(--w)}
+.warn .ic{color:var(--r)}
+.dots{display:flex;align-items:flex-end;gap:6px;height:64px;margin-top:10px}
+.dots i{flex:1;background:radial-gradient(var(--w) 1.6px,transparent 2px) 0 0/8px 8px;display:block}
+.dots i:last-child{background:radial-gradient(var(--r) 1.6px,transparent 2px) 0 0/8px 8px}
+</style>
+</head>
+<body data-n="07">
+<div class="app" id="app">
+
+<!-- ACCUEIL -->
+<section class="screen grid" data-screen="accueil" data-tab="accueil">
+  <div class="hdr"><span class="logo">SONDE<b>_</b></span><span class="mono m">LUN 14.12 · PARIS 11</span></div>
+  <div class="frame petpanel" data-go="animal">
+    <div class="img"><img src="../../assets/photos/nuage-tete.jpg" alt="Nuage"><span class="cross"></span></div>
+    <div class="data"><div><span class="mono red">● Suivi actif</span><div class="dot nm">NUAGE</div></div>
+      <div class="kv mono"><span class="m">Espèce</span><b>Chien</b><span class="m">Race</span><b>Samoyède</b><span class="m">Âge</span><b>4 ans</b><span class="m">Poids</span><b>23,6 kg</b></div></div>
+  </div>
+  <div class="readouts"><div data-go="veterinaires"><span class="mono m">Vétos en ligne</span><b class="dot grn">04</b></div><div data-go="messages"><span class="mono m">Réponse</span><b class="dot">01</b></div><div data-go="rendezvous"><span class="mono m">RDV dans</span><b class="dot">3J</b></div></div>
+  <div class="cta"><button class="btn r" data-go="question" data-reset><span>Signaler un symptôme</span><i data-i="arrow-right"></i></button><p class="mono m">Réponse moyenne : 10 min · Urgence : appel direct</p></div>
+  <div class="sect"><span class="mono">Balayage · rayon 3 km</span><span class="mono grn live">Direct</span></div>
+  <div class="radar" data-go="veterinaires">
+    <svg viewBox="0 0 358 222" preserveAspectRatio="none"><g fill="none" stroke="#2A2A2A"><circle cx="179" cy="222" r="70"/><circle cx="179" cy="222" r="140"/><circle cx="179" cy="222" r="210"/><path d="M179 222V0M0 222h358"/></g></svg>
+    <div class="sweep"></div>
+    <span class="blip" style="left:38%;top:62%"><i></i><span>MOREL 650M</span></span>
+    <span class="blip off" style="left:66%;top:44%"><i></i><span>FABRE 1,2K</span></span>
+    <span class="blip" style="left:20%;top:26%"><i></i><span>BENALI 1,8K</span></span>
+    <span class="blip u" style="left:78%;top:14%"><i></i><span>BASTILLE 24/7</span></span>
+  </div>
+  <div class="frame apt" data-go="rendezvous"><div class="t"><span class="mono m">Jeu 17.12</span><b class="dot">10:30</b></div><div class="i"><b>Examen des oreilles</b><span class="mono m">Dr Morel · Clinique du Canal</span></div></div>
+</section>
+
+<!-- VÉTOS -->
+<section class="screen" data-screen="veterinaires" data-tab="veterinaires">
+  <div class="hdr"><button class="ib" style="border:0;background:none;width:auto" data-back="accueil" aria-label="Retour"><i data-i="arrow-left"></i></button><span class="mono">Vétérinaires · 3 km</span><span class="mono grn live">04</span></div>
+  <div class="bigradar grid">
+    <svg viewBox="0 0 390 300" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#2A2A2A"><circle cx="195" cy="150" r="45"/><circle cx="195" cy="150" r="90"/><circle cx="195" cy="150" r="135"/><circle cx="195" cy="150" r="180"/><path d="M195 0v300M0 150h390"/></g>
+      <g font-family="JetBrains Mono" font-size="9" fill="#8F8F89"><text x="243" y="146">500 M</text><text x="288" y="146">1 KM</text><text x="333" y="146">2 KM</text></g></svg>
+    <div class="sweep"></div><span class="me"></span>
+    <span class="blip" style="left:40%;top:34%"><i></i><span>CM · 650M</span></span>
+    <span class="blip off" style="left:70%;top:58%"><i></i><span>JF · 1,2K</span></span>
+    <span class="blip" style="left:22%;top:78%"><i></i><span>SB · 1,8K</span></span>
+    <span class="blip u" style="left:84%;top:14%"><i></i><span>TL · 24/7</span></span>
+  </div>
+  <div class="filt" data-choices><span data-choice class="is-sel">En ligne</span><span data-choice>Tous</span><span data-choice>Chats</span><span data-choice>Urgence</span></div>
+  <div class="rows">
+    <div data-go="profil"><span class="av">CM</span><div><b>Dr Claire Morel</b><span class="mono m">Dermato · Canal</span><br><span class="mono grn live">En ligne · ~10 min</span></div><div class="r"><b>650</b><span class="mono m">mètres</span></div></div>
+    <div data-go="profil"><span class="av">SB</span><div><b>Dr Sarah Benali</b><span class="mono m">Félins, NAC · Voltaire</span><br><span class="mono grn live">En ligne</span></div><div class="r"><b>1,8</b><span class="mono m">km</span></div></div>
+    <div data-go="profil"><span class="av d">JF</span><div><b>Dr Julien Fabre</b><span class="mono m">Chirurgie · Oberkampf</span><br><span class="mono m">Libre à 14:30</span></div><div class="r"><b>1,2</b><span class="mono m">km</span></div></div>
+    <div data-go="profil"><span class="av d" style="color:var(--r)">TL</span><div><b>Dr Thomas Lefèvre</b><span class="mono m">Centre Bastille</span><br><span class="mono red">Urgences 24/7</span></div><div class="r"><b>2,4</b><span class="mono m">km</span></div></div>
+  </div>
+</section>
+
+<!-- PROFIL -->
+<section class="screen" data-screen="profil" data-tab="veterinaires" data-nav="hide">
+  <div class="hdr"><button class="ib" style="border:0;background:none;width:auto" data-back="veterinaires" aria-label="Retour"><i data-i="arrow-left"></i></button><span class="mono">Fiche praticien</span><button class="ib" style="border:0;background:none;width:auto" data-toggle aria-label="Favori"><i data-i="bookmark"></i></button></div>
+  <div class="frame idc"><div class="big">CM</div><div class="t"><span class="mono grn live">En ligne</span><h1>Dr Claire Morel</h1><span class="mono m">Ordre n° 21458 · 12 ans</span></div></div>
+  <div class="readouts" style="border-top:1px solid var(--l);margin-top:10px"><div><span class="mono m">Note</span><b class="dot">4,9</b></div><div><span class="mono m">Avis</span><b class="dot">128</b></div><div><span class="mono m">Réponse</span><b class="dot">10M</b></div></div>
+  <div class="frame panel"><span class="mono">Disponibilité · aujourd'hui</span>
+    <div class="hist"><i style="height:40%"></i><i style="height:70%" class="f"></i><i style="height:80%" class="f n"></i><i style="height:55%"></i><i style="height:30%"></i><i style="height:65%" class="f"></i><i style="height:85%" class="f"></i><i style="height:45%"></i><i style="height:60%"></i><i style="height:25%"></i><i style="height:50%" class="f"></i><i style="height:35%"></i></div>
+    <div class="hscale mono m"><span>08H</span><span>11H</span><span>14H</span><span>17H</span><span>20H</span></div>
+    <p class="mono m" style="margin-top:8px"><span class="grn">■</span> Messagerie ouverte  <span class="red">■</span> Maintenant</p></div>
+  <div class="frame panel"><span class="mono">Spécialités déclarées</span><div class="tags" style="margin-top:10px"><span>Médecine interne</span><span>Dermatologie</span><span>Chien</span><span>Chat</span></div>
+    <p style="margin-top:12px;font-size:14.5px;color:#CFCFCA">Douze ans en clinique de ville. Peau, otites récidivantes, maladies chroniques. Explications claires, suivi écrit.</p></div>
+  <div class="frame panel"><span class="mono">Clinique vétérinaire du Canal</span><p style="margin-top:6px">42 quai de Valmy, 75010 Paris</p>
+    <div class="coords mono m"><span>48.8722° N · 2.3629° E</span><span>650 M · 8 MIN</span></div></div>
+  <div class="frame panel"><span class="mono">Créneaux clinique</span><div class="slotg" data-choices><span data-choice>MAR 17:00</span><span data-choice>MER 09:15</span><span data-choice class="is-sel">JEU 10:30</span></div></div>
+  <div class="frame panel"><span class="mono">Journal des avis · 4,9/5</span>
+    <div class="log" style="margin-top:6px"><div><span class="mono m">02.12</span><span>Réponse en dix minutes un dimanche soir. Reçus le lendemain. <span class="mono grn">5/5</span></span></div><div><span class="mono m">18.11</span><span>Très douce avec notre chien qui a peur des cliniques. <span class="mono grn">5/5</span></span></div></div></div>
+  <div class="dock2"><button class="btn o" data-go="rendezvous" aria-label="Rendez-vous"><i data-i="calendar"></i></button><button class="btn w" data-go="question" data-reset><span>Ouvrir un canal</span><i data-i="arrow-right"></i></button></div>
+</section>
+
+<!-- QUESTION -->
+<section class="screen" data-screen="question" data-tab="question" data-nav="hide">
+ <div data-steps>
+  <div class="qh"><button class="ib" style="border:0;background:none;width:auto" data-back="accueil" aria-label="Fermer"><i data-i="x"></i></button><span class="mono">Protocole de signalement</span><span class="mono m" data-step-label></span></div>
+  <div class="prog"><i data-dot></i><i data-dot></i><i data-dot></i><i data-dot></i></div>
+  <div data-step>
+    <h2 class="qt">01 — Contrôle d'urgence</h2>
+    <div class="alert"><span class="mono red">▲ Appel immédiat si</span>
+      <ul><li>Respiration difficile, gencives pâles</li><li>Hémorragie qui ne s'arrête pas</li><li>Toxique ingéré : chocolat, raisin, médicament</li><li>Convulsions, perte de connaissance</li><li>Ventre gonflé, vomissements impossibles</li><li>Choc : accident, chute</li></ul>
+      <button class="btn r" data-toast="Appel : Centre vétérinaire Bastille 24/7"><span>Appeler · Bastille 24/7</span><i data-i="phone"></i></button></div>
+    <div class="opt2" data-choices><div data-choice class="is-sel"><img src="../../assets/photos/nuage-tete.jpg" alt=""><div><b>Nuage</b><span class="mono m">Chien</span></div></div><div data-choice><img src="../../assets/photos/pistache-tete.jpg" alt=""><div><b>Pistache</b><span class="mono m">Chat</span></div></div></div>
+    <div class="qn" style="grid-template-columns:1fr"><button class="btn w" data-next><span>Pas d'urgence · continuer</span><i data-i="arrow-right"></i></button></div>
+  </div>
+  <div data-step>
+    <h2 class="qt">02 — Catégorie</h2>
+    <div class="codes" data-choices><span data-choice class="is-sel"><i data-i="ear"></i>Peau, oreilles<small>DRM</small></span><span data-choice><i data-i="stomach"></i>Digestion<small>GST</small></span><span data-choice><i data-i="bandage"></i>Blessure<small>TRM</small></span><span data-choice><i data-i="eye"></i>Yeux<small>OPH</small></span><span data-choice><i data-i="brain"></i>Comportement<small>CMP</small></span><span data-choice><i data-i="more"></i>Autre<small>AUT</small></span></div>
+    <div class="qn"><button class="btn o" data-prev aria-label="Retour"><i data-i="arrow-left"></i></button><button class="btn w" data-next><span>Continuer</span><i data-i="arrow-right"></i></button></div>
+  </div>
+  <div data-step>
+    <h2 class="qt">03 — Observation</h2>
+    <div class="term"><span class="mono m">Description</span>Grattage oreille droite depuis 3 jours, secoue la tête. Intérieur rouge, odeur. Appétit normal.<span class="cur"></span></div>
+    <div class="rec"><div><img src="../../assets/photos/nuage-oreille.jpg" alt="Photo"><span class="lab">IMG_01</span></div><div><img src="../../assets/photos/nuage-tete.jpg" alt="Vidéo"><span class="lab rd">● REC 0:12</span></div><div class="add"><span><i data-i="camera"></i><br><span class="mono">Ajouter</span></span></div></div>
+    <div class="qn"><button class="btn o" data-prev aria-label="Retour"><i data-i="arrow-left"></i></button><button class="btn w" data-next><span>Compiler</span><i data-i="arrow-right"></i></button></div>
+  </div>
+  <div data-step>
+    <h2 class="qt">04 — Paquet prêt</h2>
+    <div class="frame panel pkt" style="margin-top:16px"><div><span class="mono m">Sujet</span><b>Nuage · chien</b></div><div><span class="mono m">Code</span><b>DRM · Oreilles</b></div><div><span class="mono m">Urgence</span><b class="grn">Négative</b></div><div><span class="mono m">Pièces</span><b>IMG ×1 · VID ×1</b></div><div><span class="mono m">Destinataire</span><b>Dr C. Morel</b></div><div><span class="mono m">Délai estimé</span><b>~10 min</b></div></div>
+    <div class="qn"><button class="btn o" data-prev aria-label="Retour"><i data-i="arrow-left"></i></button><button class="btn r" data-go="messages" data-toast="Transmis · canal ouvert"><span>Transmettre</span><i data-i="send"></i></button></div>
+  </div>
+ </div>
+</section>
+
+<!-- MESSAGES -->
+<section class="screen" data-screen="messages" data-tab="messages" data-nav="hide">
+  <div class="ch"><button class="ib" style="border:0;background:none;width:auto" data-back="accueil" aria-label="Retour"><i data-i="arrow-left"></i></button><span class="av">CM</span><div class="i"><b>Dr Claire Morel</b><span class="mono grn live">Canal ouvert</span></div><button class="ib" data-go="profil" aria-label="Profil"><i data-i="info"></i></button></div>
+  <div class="sig mono"><span>Dossier #NUA-1412</span><span class="red">● En cours</span></div>
+  <div class="feed">
+    <div class="msg me"><span class="mono m"><span>Vous</span><span>09:12</span></span>Grattage oreille droite depuis 3 jours, intérieur rouge, odeur.</div>
+    <div class="att"><div><img src="../../assets/photos/nuage-oreille.jpg" alt="Photo"><span class="lab">IMG_01</span></div><div><img src="../../assets/photos/nuage-tete.jpg" alt="Vidéo"><span class="lab">VID 0:12</span></div></div>
+    <div class="msg vt"><span class="mono m"><span class="grn">Dr Morel</span><span>09:20</span></span>Bonjour Camille, images reçues, très nettes. Rougeur et odeur évoquent une otite externe. Baignade récente ?</div>
+    <div class="msg me"><span class="mono m"><span>Vous</span><span>09:24</span></span>Oui, dimanche dans la Marne.</div>
+    <div class="msg vt"><span class="mono m"><span class="grn">Dr Morel</span><span>09:26</span></span>Cohérent. Ne rien mettre dans l'oreille avant contrôle du tympan.</div>
+    <div class="mod"><span class="mono">Proposition · consultation</span><div class="dot" style="font-size:25px;margin-top:8px">JEU 17.12 · 10:30</div><span class="mono m">Clinique du Canal · 30 min</span>
+      <div class="row"><button class="btn w" data-go="rendezvous" data-toast="RDV confirmé · J-3">Confirmer</button><button class="btn o" data-toast="Demande transmise">Modifier</button></div></div>
+  </div>
+  <div class="inp"><span class="ib" aria-label="Joindre"><i data-i="attach"></i></span><span class="t">Saisir un message…</span><span class="ib s" aria-label="Envoyer"><i data-i="send"></i></span></div>
+</section>
+
+<!-- AGENDA -->
+<section class="screen grid" data-screen="rendezvous" data-tab="rendezvous">
+  <div class="hdr"><span class="mono">Agenda · décembre</span><button class="ib" style="border:0;background:none;width:auto" data-go="veterinaires" aria-label="Ajouter"><i data-i="plus"></i></button></div>
+  <div class="frame count"><span class="mono m">Prochain rendez-vous dans</span><div class="dot">3J 01H</div><span class="mono">Jeudi 17.12 · 10:30</span></div>
+  <div class="week" data-choices><div data-choice>Lun<b>14</b></div><div data-choice>Mar<b>15</b></div><div data-choice>Mer<b>16</b></div><div data-choice class="ev is-sel">Jeu<b>17</b></div><div data-choice>Ven<b>18</b></div><div data-choice>Sam<b>19</b></div><div data-choice>Dim<b>20</b></div></div>
+  <div class="frame panel tbl" style="margin-top:12px">
+    <div><span class="mono m">Motif</span><span>Examen des oreilles · otite externe suspectée</span></div>
+    <div><span class="mono m">Patient</span><span>Nuage · Samoyède</span></div>
+    <div><span class="mono m">Praticien</span><span>Dr Claire Morel</span></div>
+    <div><span class="mono m">Lieu</span><span>Clinique du Canal, 42 quai de Valmy, 75010 · M° Jacques Bonsergent</span></div>
+    <div><span class="mono m">Consigne</span><span>Ne pas nettoyer l'oreille. Apporter le carnet.</span></div></div>
+  <div class="act3"><span class="mono" data-toast="Itinéraire calculé · 8 min"><i data-i="route"></i>Trajet</span><span class="mono" data-toast="Appel clinique"><i data-i="phone"></i>Appel</span><span class="mono" data-toast="Sélectionner un créneau"><i data-i="history"></i>Déplacer</span></div>
+  <div class="sect"><span class="mono">File d'attente</span></div>
+  <div class="q2"><div><span class="mono">08.01</span><div><b>Détartrage · Pistache</b><br><span class="mono m">Dr Benali · à jeun</span></div><span class="mono">14:00</span></div>
+    <div><span class="mono m">12.10</span><div><b style="color:var(--m)">Vaccin · Nuage</b><br><span class="mono m">Dr Fabre · terminé</span></div><i data-i="check" style="color:var(--g)"></i></div></div>
+</section>
+
+<!-- ANIMAL -->
+<section class="screen" data-screen="animal" data-tab="animal">
+  <div class="hdr"><span class="mono">Profil biométrique</span><button class="ib" style="border:0;background:none;width:auto" data-toast="Édition de la fiche" aria-label="Modifier"><i data-i="edit"></i></button></div>
+  <div class="scanimg"><img src="../../assets/photos/nuage.jpg" alt="Nuage"><span class="line"></span><div class="sw" data-choices><span data-choice class="is-sel">Nuage</span><span data-choice>Pistache</span></div>
+    <div class="lb"><div class="dot">NUAGE</div><span class="mono">ID 250 26 98 01 23 5678</span></div></div>
+  <div class="bio"><div><span class="mono m">Espèce</span><b>Chien</b></div><div><span class="mono m">Race</span><b>Samoyède</b></div><div><span class="mono m">Âge</span><b>4 ans · 02.03.2022</b></div><div><span class="mono m">Sexe</span><b>Femelle stérilisée</b></div></div>
+  <div class="warn"><i data-i="alert"></i><div><span class="mono red">Allergie</span><br>Poulet · démangeaisons, rougeurs</div></div>
+  <div class="frame panel"><div style="display:flex;justify-content:space-between"><span class="mono">Poids · 6 mesures</span><span class="mono">23,6 KG</span></div>
+    <div class="dots"><i style="height:50%"></i><i style="height:56%"></i><i style="height:53%"></i><i style="height:66%"></i><i style="height:72%"></i><i style="height:84%"></i></div></div>
+  <div class="frame panel tbl"><div><span class="mono m">Vaccins</span><span class="grn">À jour · rappel 10.2027</span></div><div><span class="mono m">Traitement</span><span>Aucun · antiparasitaire 01.12</span></div></div>
+  <div class="sect"><span class="mono">Journal</span></div>
+  <div class="q2">
+    <div data-go="messages"><span class="mono red">14.12</span><div><b>Oreille droite irritée</b><br><span class="mono m">Question · Dr Morel</span></div><span class="mono red">Actif</span></div>
+    <div data-go="rendezvous"><span class="mono">17.12</span><div><b>Examen des oreilles</b><br><span class="mono m">RDV · Canal</span></div><span class="mono m">J-3</span></div>
+    <div><span class="mono m">12.10</span><div><b>Vaccin annuel</b><br><span class="mono m">Dr Fabre</span></div><i data-i="check"></i></div>
+    <div><span class="mono m">21.06</span><div><b>Bilan · 23,2 kg</b><br><span class="mono m">Dr Fabre</span></div><i data-i="check"></i></div>
+    <div><span class="mono m">18.02</span><div><b>Diarrhée passagère</b><br><span class="mono m">Question · résolue</span></div><i data-i="check"></i></div>
+  </div>
+</section>
+
+<nav class="cmd" aria-label="Navigation principale">
+  <a href="#" data-go="accueil" data-tab="accueil"><i data-i="grid"></i>Bord</a>
+  <a href="#" data-go="veterinaires" data-tab="veterinaires"><i data-i="nav"></i>Vétos</a>
+  <a href="#" class="ask" data-go="question" data-reset data-tab="question"><i data-i="plus"></i>Signal</a>
+  <a href="#" data-go="rendezvous" data-tab="rendezvous"><i data-i="calendar"></i>Agenda</a>
+  <a href="#" data-go="animal" data-tab="animal"><i data-i="activity"></i>Profil</a>
+</nav>
+</div>
+<script>window.META={darkStage:true,principles:["Un instrument de mesure : radar de proximité, télémétrie, compte à rebours avant le rendez-vous.","Noir absolu, blanc, un rouge signal réservé à l'action et à l'urgence ; vert = en ligne.","Typographie matricielle pour les chiffres, monospace pour les étiquettes, grotesque pour lire.","Photos traitées en noir et blanc tramé : une identité visuelle immédiatement reconnaissable."]};</script>
+<script src="../../shared/concepts.js"></script>
+<script src="../../shared/icons.js"></script>
+<script src="../../shared/viewer.js"></script>
+</body>
+</html>

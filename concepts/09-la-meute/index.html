@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>09 · La Meute — Communauté & social</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../shared/viewer.css">
+<style>
+.app{--w:#fff;--ink:#16131F;--mut:#6B6577;--soft:#F4F1F8;--line:#ECE8F1;--b:#D6336C;--bl:#FCE7EF;--y:#FFC53D;--yl:#FFF4D6;--g:#1E9E6A;
+  background:var(--w);color:var(--ink);font:500 15px/1.45 "Plus Jakarta Sans",system-ui,sans-serif;--sb:#16131F}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app :where(h1,h2,h3,p){margin:0}
+.app :where(h1,h2,h3){font-weight:800;letter-spacing:-.02em}
+.screen{padding:54px 0 110px}
+.screen.is-active{animation:mIn .3s ease-out}
+@keyframes mIn{from{opacity:0;transform:translateX(10px)}}
+.px{padding:0 16px}
+.mut{color:var(--mut)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:14px;border:0;font:700 15.5px "Plus Jakarta Sans";width:100%}
+.btn.b{background:var(--b);color:#fff}
+.btn.s{background:var(--soft);color:var(--ink)}
+.btn.k{background:var(--ink);color:#fff}
+.ib{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:none;border:0;color:var(--ink);position:relative}
+.ib .n{position:absolute;top:5px;right:4px;min-width:17px;height:17px;border-radius:9px;background:var(--b);color:#fff;font:700 10.5px/17px "Plus Jakarta Sans";text-align:center;border:2px solid #fff;box-sizing:content-box}
+.vav{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 15px "Plus Jakarta Sans";color:#fff;flex:none}
+.c1{background:#7B5CF0}.c2{background:#E8833A}.c3{background:#2C9CDB}.c4{background:#3B3550}
+.pav{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
+.vb{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:700;color:var(--b)}
+.vb .ic{width:14px;height:14px;fill:var(--b);stroke:#fff;stroke-width:2}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:700}
+.pill.g{background:#E3F6EE;color:var(--g)}
+.pill.g::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--g)}
+.pill.s{background:var(--soft);color:var(--mut)}
+.pill.r{background:var(--bl);color:var(--b)}
+/* header */
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 4px 16px;height:52px}
+.word{font:800 24px "Plus Jakarta Sans";letter-spacing:-.04em}
+.word i{font-style:normal;color:var(--b)}
+/* stories */
+.stories{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding:8px 16px 14px;border-bottom:1px solid var(--line)}
+.st{flex:none;width:70px;text-align:center;font-size:12px;font-weight:600}
+.st .ring{width:68px;height:68px;border-radius:50%;padding:3px;background:var(--line);margin-bottom:5px;position:relative}
+.st .ring.live{background:conic-gradient(var(--b),var(--y),var(--b))}
+.st .ring>*{width:100%;height:100%;border-radius:50%;border:3px solid #fff;object-fit:cover;display:grid;place-items:center;font:800 18px "Plus Jakarta Sans";color:#fff}
+.st .tag{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);background:var(--b);color:#fff;font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:5px;border:2px solid #fff}
+.st.add .ring>*{background:var(--soft);color:var(--ink)}
+/* composer */
+.composer{margin:14px 16px 0;padding:14px;border-radius:20px;background:var(--soft)}
+.composer .r1{display:flex;gap:10px;align-items:center}
+.composer .r1 span{flex:1;color:var(--mut);font-size:15.5px}
+.composer .r2{display:flex;gap:6px;margin-top:12px}
+.composer .r2 span{flex:1;display:flex;justify-content:center;align-items:center;gap:6px;padding:9px 0;border-radius:12px;background:#fff;font-weight:700;font-size:13.5px}
+.composer .r2 .ic{width:18px;height:18px}
+.rem{margin:12px 16px 0;padding:12px 14px;border-radius:16px;border:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.rem .d{width:46px;height:46px;border-radius:12px;background:var(--yl);display:grid;place-items:center;text-align:center;line-height:1.05;font-weight:800;font-size:17px;flex:none}
+.rem .d small{display:block;font-size:10px;color:#8A6500}
+/* posts */
+.post{padding:16px 0;border-bottom:8px solid var(--soft)}
+.post .ph{display:flex;gap:10px;align-items:center;padding:0 16px}
+.post .ph b{display:flex;gap:6px;align-items:center;font-weight:700}
+.post .ph small{display:block;color:var(--mut);font-size:12.5px}
+.post .ph .ib{margin-left:auto;width:36px;height:36px}
+.post .tx{padding:10px 16px 0;font-size:15px}
+.post .tx b{font-weight:700}
+.post .img{margin-top:12px;height:280px;overflow:hidden}
+.post .img img{width:100%;height:100%;object-fit:cover}
+.post .act{display:flex;gap:18px;padding:12px 16px 0;font-weight:700;font-size:13.5px;color:var(--mut);align-items:center}
+.post .act span{display:flex;gap:5px;align-items:center}
+.post .act .ic{width:21px;height:21px}
+.post .act .is-sel{color:var(--b)}
+.post .act .is-sel .ic{fill:var(--b)}
+.qa{margin:12px 16px 0;border-radius:18px;border:1px solid var(--line);overflow:hidden}
+.qa .q{padding:14px;background:var(--yl)}
+.qa .q small{font-weight:800;color:#8A6500;font-size:11.5px;letter-spacing:.02em}
+.qa .q p{font-weight:700;margin-top:4px}
+.qa .a{padding:14px;display:flex;gap:10px}
+.qa .a .vav{width:34px;height:34px;font-size:12px}
+.qa .a p{font-size:14.5px}
+.qa .a b{font-size:13.5px}
+/* nav */
+.tabbar{position:absolute;z-index:30;left:0;right:0;bottom:0;height:84px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:flex-start;padding-top:10px}
+.tabbar a{width:56px;height:42px;display:grid;place-items:center;color:var(--ink);text-decoration:none;position:relative}
+.tabbar a .ic{width:27px;height:27px}
+.tabbar a.is-on .ic .f{fill:currentColor}
+.tabbar a.is-on .ic{stroke-width:2.3}
+.tabbar a.plus span{width:44px;height:34px;border-radius:12px;background:var(--b);color:#fff;display:grid;place-items:center}
+.tabbar a.plus .ic{width:22px;height:22px;stroke-width:2.6}
+.tabbar a img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid transparent}
+.tabbar a.is-on img{border-color:var(--ink);padding:1px}
+.tabbar .badge{position:absolute;top:2px;right:10px;width:9px;height:9px;border-radius:50%;background:var(--b);border:2px solid #fff}
+.nav-hidden .tabbar{display:none}
+/* liste vétos */
+.tt{display:flex;align-items:center;gap:6px;padding:6px 8px 0}
+.tt h1{font-size:22px;flex:1}
+.seg{display:flex;margin:10px 16px 0;padding:3px;border-radius:12px;background:var(--soft)}
+.seg span{flex:1;text-align:center;padding:8px 0;border-radius:10px;font-weight:700;font-size:14px;color:var(--mut)}
+.seg span.is-sel{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(22,19,31,.1)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 16px 4px}
+.chips span{flex:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-weight:700;font-size:13.5px}
+.chips span.is-sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+.vc{margin:12px 16px 0;padding:14px;border-radius:20px;border:1px solid var(--line)}
+.vc .top{display:flex;gap:12px;align-items:center}
+.vc .top .vav{width:54px;height:54px;font-size:18px}
+.vc b{font-weight:800;font-size:16.5px;display:flex;gap:5px;align-items:center}
+.vc small{color:var(--mut);display:block;font-size:13.5px}
+.vc .top .r{margin-left:auto;text-align:right}
+.proof{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.proof .faces{display:flex}
+.proof .faces img{width:24px;height:24px;border-radius:50%;object-fit:cover;border:2px solid #fff;margin-right:-8px}
+.proof b{color:var(--ink)}
+/* profil */
+.cover{height:150px;margin-top:-54px;background:linear-gradient(135deg,#7B5CF0,#B48CFF);position:relative}
+.cover .bar{position:absolute;top:54px;left:8px;right:8px;display:flex;justify-content:space-between}
+.cover .bar .ib{background:rgba(255,255,255,.25);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.pr{padding:0 16px}
+.pr .vav{width:96px;height:96px;font-size:32px;border:4px solid #fff;margin-top:-48px}
+.pr h1{font-size:23px;margin-top:10px;display:flex;align-items:center;gap:6px}
+.pr h1 .ic{width:20px;height:20px;fill:var(--b);stroke:#fff}
+.pr .bio{margin-top:6px;font-size:14.5px}
+.pstats{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0 0;text-align:center}
+.pstats b{display:block;font-size:19px;font-weight:800}
+.pstats small{color:var(--mut);font-size:12.5px}
+.pbtns{display:grid;grid-template-columns:1fr 1fr 50px;gap:8px;margin-top:16px}
+.ptabs{display:flex;border-bottom:1px solid var(--line);margin-top:18px}
+.ptabs span{flex:1;text-align:center;padding:12px 0;font-weight:700;color:var(--mut);border-bottom:2px solid transparent}
+.ptabs span.is-sel{color:var(--ink);border-color:var(--ink)}
+.box{margin:14px 16px 0;padding:14px;border-radius:18px;background:var(--soft)}
+.box h3{font-size:15px;margin-bottom:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{padding:6px 12px;border-radius:999px;background:#fff;font-weight:700;font-size:13px}
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:14px}
+.tips div{aspect-ratio:1;position:relative;overflow:hidden;background:var(--soft)}
+.tips img{width:100%;height:100%;object-fit:cover}
+.tips span{position:absolute;left:6px;right:6px;bottom:6px;color:#fff;font-weight:800;font-size:12px;line-height:1.2;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.tips .t{display:grid;place-items:center;padding:10px;text-align:center;font-weight:800;font-size:13px;background:var(--yl);color:#6B4E00}
+.rv{display:flex;gap:10px;margin:14px 16px 0}
+.rv .pav{width:38px;height:38px}
+.rv div p{font-size:14.5px;margin-top:2px}
+.rv small{color:var(--mut)}
+.stick{position:sticky;bottom:26px;margin:20px 16px 0;display:flex;gap:8px;padding:6px;border-radius:20px;background:rgba(255,255,255,.92);box-shadow:0 10px 30px -10px rgba(22,19,31,.3);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.stick .btn.s{width:50px;flex:none}
+/* composer question */
+.qh{display:flex;align-items:center;justify-content:space-between;padding:6px 8px;border-bottom:1px solid var(--line)}
+.qh b{font-weight:800;font-size:16px}
+.qh .send{background:var(--b);color:#fff;border:0;border-radius:999px;padding:9px 16px;font:700 14px "Plus Jakarta Sans"}
+.urgbar{margin:12px 16px 0;padding:12px 14px;border-radius:16px;background:var(--bl);color:#7A1238;font-size:14px}
+.urgbar b{display:flex;gap:8px;align-items:center;color:var(--b);font-size:15px}
+.urgbar b .ic{width:20px;height:20px}
+.urgbar p{margin-top:4px}
+.urgbar .row{display:flex;gap:8px;margin-top:10px}
+.urgbar .row span{padding:8px 12px;border-radius:999px;background:#fff;font-weight:700;font-size:13px;color:var(--b)}
+.urgbar details summary{cursor:pointer;font-weight:700;margin-top:8px;list-style:none;text-decoration:underline}
+.urgbar ul{margin:6px 0 0;padding-left:18px}
+.who{display:flex;gap:8px;padding:14px 16px 0}
+.who span{display:flex;gap:8px;align-items:center;padding:5px 12px 5px 5px;border-radius:999px;border:1.5px solid var(--line);font-weight:700}
+.who span img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.who span.is-sel{border-color:var(--b);background:var(--bl)}
+.write{padding:14px 16px 0;font-size:18px;line-height:1.5;font-weight:500;min-height:130px}
+.write small{display:block;font-size:13px;color:var(--mut);font-weight:600;margin-bottom:4px}
+.mrow{display:flex;gap:8px;padding:12px 16px 0;overflow-x:auto;scrollbar-width:none}
+.mrow div{flex:none;width:96px;height:120px;border-radius:14px;overflow:hidden;position:relative}
+.mrow img{width:100%;height:100%;object-fit:cover}
+.mrow .x{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:rgba(22,19,31,.7);color:#fff;display:grid;place-items:center}
+.mrow .x .ic{width:14px;height:14px}
+.mrow .vd{position:absolute;left:6px;bottom:6px;color:#fff;font-weight:800;font-size:12px}
+.mrow .add{display:grid;place-items:center;background:var(--soft);text-align:center;font-weight:700;font-size:12.5px;color:var(--mut)}
+.opt{margin:16px 16px 0}
+.opt h3{font-size:14px;color:var(--mut);font-weight:700;margin-bottom:8px}
+.vis>div{display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;border:1.5px solid var(--line);margin-bottom:8px}
+.vis>div.is-sel{border-color:var(--ink)}
+.vis .ic{width:22px;height:22px}
+.vis small{display:block;color:var(--mut);font-size:13px}
+.sumrow{margin:8px 16px 0;padding:12px 14px;border-radius:16px;background:var(--soft);font-size:14px}
+.sumrow b{font-weight:700}
+/* messages */
+.mh{display:flex;align-items:center;gap:10px;padding:4px 8px 10px;border-bottom:1px solid var(--line)}
+.mh .vav{width:40px;height:40px;font-size:14px}
+.mh b{display:flex;gap:5px;align-items:center;font-weight:800}
+.mh small{color:var(--g);font-weight:700;font-size:12.5px}
+.case{margin:10px 16px 0;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--soft);font-size:13.5px}
+.case img{width:30px;height:30px;border-radius:8px;object-fit:cover}
+.case .pill{margin-left:auto}
+.conv{padding:14px 12px 0;display:flex;flex-direction:column;gap:4px}
+.r{display:flex;gap:8px;align-items:flex-end}
+.r.me{justify-content:flex-end}
+.r .vav{width:28px;height:28px;font-size:10px}
+.bu{max-width:76%;padding:10px 14px;border-radius:20px;font-size:15px}
+.r.me .bu{background:var(--b);color:#fff}
+.r.vt .bu{background:var(--soft)}
+.r .sp{width:28px;flex:none}
+.when{text-align:center;font-size:12px;color:var(--mut);margin:12px 0 6px;font-weight:600}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:230px;border-radius:20px;overflow:hidden}
+.pg div{height:150px;position:relative}
+.pg img{width:100%;height:100%;object-fit:cover}
+.pg .vd{position:absolute;left:8px;bottom:6px;color:#fff;font-weight:800;font-size:12px}
+.react{align-self:flex-end;margin:-8px 8px 4px 0;background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 7px;font-size:12px;color:var(--b);font-weight:800;position:relative;z-index:1}
+.card2{width:76%;border-radius:20px;border:1px solid var(--line);overflow:hidden}
+.card2 .t{padding:12px 14px;background:var(--yl)}
+.card2 .t small{font-weight:800;font-size:11.5px;color:#8A6500}
+.card2 .t b{display:block;font-weight:800;font-size:16px}
+.card2 .a{display:grid;grid-template-columns:1fr 1fr}
+.card2 .a span{text-align:center;padding:11px 0;font-weight:800;font-size:14px}
+.card2 .a span:first-child{color:var(--b);border-right:1px solid var(--line)}
+.quick{display:flex;gap:6px;padding:12px 12px 0;overflow-x:auto;scrollbar-width:none}
+.quick span{flex:none;padding:8px 14px;border-radius:999px;border:1.5px solid var(--b);color:var(--b);font-weight:700;font-size:13.5px}
+.bottom{position:sticky;bottom:26px;margin:10px 12px 0;display:flex;gap:6px;align-items:center;padding:5px;border-radius:999px;border:1px solid var(--line);background:#fff}
+.bottom .in{flex:1;color:var(--mut);padding:0 6px}
+.bottom .ib{width:38px;height:38px}
+.bottom .ib.s{background:var(--b);color:#fff}
+.bottom .ib .ic{width:20px;height:20px}
+/* rdv */
+.days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 16px 2px}
+.days div{flex:0 0 52px;text-align:center;padding:10px 0;border-radius:16px;border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--mut)}
+.days div b{display:block;font-size:19px;color:var(--ink);font-weight:800}
+.days div.is-sel{background:var(--ink);border-color:var(--ink);color:#CFCBD8}
+.days div.is-sel b{color:#fff}
+.days div.ev{position:relative}
+.days div.ev::after{content:"";position:absolute;bottom:6px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--b)}
+.big{margin:14px 16px 0;border-radius:22px;border:1px solid var(--line);overflow:hidden}
+.big .t{padding:16px;background:var(--ink);color:#fff}
+.big .t small{color:#CFCBD8;font-weight:600}
+.big .t b{display:block;font-size:22px;font-weight:800;margin-top:2px}
+.big .bd{padding:14px 16px}
+.big .ln{display:flex;gap:12px;align-items:flex-start;padding:8px 0}
+.big .ln .ic{width:20px;height:20px;color:var(--mut);margin-top:1px}
+.big .ln small{display:block;color:var(--mut)}
+.share{display:flex;gap:10px;align-items:center;margin-top:8px;padding:10px 12px;border-radius:14px;background:var(--soft);font-size:13.5px}
+.share .faces{display:flex}
+.share .faces span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:800;color:#fff;border:2px solid var(--soft);margin-right:-6px}
+.big .acts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.big .acts span{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 0;font-weight:700;font-size:13px}
+.big .acts span+span{border-left:1px solid var(--line)}
+.li{display:flex;gap:12px;align-items:center;padding:12px 16px}
+.li img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.li small{display:block;color:var(--mut);font-size:13px}
+.li .d{margin-left:auto;font-weight:700;font-size:13px;text-align:right}
+/* animal */
+.ah{display:flex;gap:18px;align-items:center;padding:8px 16px 0}
+.ah .ring{width:96px;height:96px;border-radius:50%;padding:3px;background:conic-gradient(var(--b),var(--y),var(--b));flex:none}
+.ah .ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #fff}
+.ah .st2{display:grid;grid-template-columns:repeat(3,1fr);flex:1;text-align:center}
+.ah b{display:block;font-size:19px;font-weight:800}
+.ah small{font-size:12px;color:var(--mut)}
+.abio{padding:12px 16px 0}
+.abio h1{font-size:18px}
+.abio p{font-size:14.5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 16px 0}
+.grid2 div{padding:12px;border-radius:16px;background:var(--soft)}
+.grid2 small{display:block;color:var(--mut);font-size:12.5px;font-weight:600}
+.grid2 b{font-weight:800}
+.al{margin:8px 16px 0;padding:12px 14px;border-radius:16px;display:flex;gap:10px;align-items:center;font-size:14px}
+.al.r{background:var(--bl);color:#7A1238}.al.r .ic{color:var(--b)}
+.al.g{background:#E3F6EE;color:#0E5C3D}.al.g .ic{color:var(--g)}
+.al .ic{width:22px;height:22px}
+.al b{display:block}
+.tl>div{display:flex;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.tl .k{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--soft);flex:none}
+.tl .k .ic{width:20px;height:20px}
+.tl small{display:block;color:var(--mut);font-size:13px}
+.tl .d{margin-left:auto;color:var(--mut);font-size:12.5px;font-weight:700;white-space:nowrap}
+.friends{display:flex;gap:12px;padding:12px 16px 0;overflow-x:auto;scrollbar-width:none}
+.friends div{flex:none;text-align:center;font-size:12px;font-weight:700}
+.friends img{width:56px;height:56px;border-radius:50%;object-fit:cover;display:block;margin-bottom:4px}
+</style>
+</head>
+<body data-n="09">
+<div class="app" id="app">
+
+<!-- ACCUEIL -->
+<section class="screen" data-screen="accueil" data-tab="accueil">
+  <div class="hdr"><span class="word">la meute<i>.</i></span><div style="display:flex"><button class="ib" aria-label="Notifications" data-toast="Marion a aimé la photo de Nuage"><i data-i="heart"></i><span class="n">3</span></button><button class="ib" aria-label="Messages" data-go="messages"><i data-i="chat"></i><span class="n">1</span></button></div></div>
+  <div class="stories">
+    <div class="st add" data-go="question" data-reset><div class="ring"><span><i data-i="plus"></i></span></div>Question</div>
+    <div class="st" data-go="profil"><div class="ring live"><span class="c1">CM</span><em class="tag">EN LIGNE</em></div>Dr Morel</div>
+    <div class="st" data-go="profil"><div class="ring live"><span class="c3">SB</span><em class="tag">EN LIGNE</em></div>Dr Benali</div>
+    <div class="st"><div class="ring live"><img src="../../assets/photos/biscuit.jpg" alt=""></div>Biscuit</div>
+    <div class="st"><div class="ring"><img src="../../assets/photos/ulysse.jpg" alt=""></div>Ulysse</div>
+    <div class="st"><div class="ring"><img src="../../assets/photos/lila.jpg" alt=""></div>Lila</div>
+  </div>
+  <div class="composer" data-go="question" data-reset><div class="r1"><img class="pav" src="../../assets/photos/nuage-tete.jpg" alt=""><span>Que se passe-t-il avec Nuage ?</span></div>
+    <div class="r2"><span><i data-i="camera"></i>Photo</span><span><i data-i="video"></i>Vidéo</span><span><i data-i="stetho"></i>Un véto</span></div></div>
+  <div class="rem" data-go="rendezvous"><div class="d">17<small>DÉC.</small></div><div style="flex:1"><b>Jeudi 10:30 · oreilles de Nuage</b><div class="mut" style="font-size:13.5px">Dr Morel · partagé avec Thomas</div></div><i data-i="right" style="color:var(--mut)"></i></div>
+  <div class="post" style="margin-top:14px">
+    <div class="ph"><span class="vav c1">CM</span><div><b>Dr Claire Morel <span class="vb"><i data-i="check-circle"></i></span></b><small>Vétérinaire · Canal · il y a 2 h</small></div><button class="ib" aria-label="Plus"><i data-i="more"></i></button></div>
+    <p class="tx"><b>Conseil de saison :</b> après une baignade, séchez bien l'intérieur des oreilles, surtout chez les chiens au poil épais. C'est la première cause d'otite que je vois en ce moment.</p>
+    <div class="img"><img src="../../assets/photos/biscuit.jpg" alt="Un corgi assis sur un chemin"></div>
+    <div class="act"><span data-toggle class="is-sel"><i data-i="heart"></i>124</span><span><i data-i="chat"></i>18</span><span><i data-i="bookmark"></i>Enregistrer</span></div>
+  </div>
+  <div class="post">
+    <div class="ph"><img class="pav" src="../../assets/photos/lila.jpg" alt=""><div><b>Lila, beagle</b><small>Question résolue · partagée anonymement</small></div></div>
+    <div class="qa"><div class="q"><small>QUESTION DE LA SEMAINE</small><p>« Lila a mangé quelques grains de raisin, que faire ? »</p></div>
+      <div class="a"><span class="vav c3">SB</span><div><b>Dr Sarah Benali</b><p>Le raisin peut être toxique, même en petite quantité : appelez une clinique tout de suite, sans attendre les symptômes.</p></div></div></div>
+    <div class="act"><span data-toggle><i data-i="heart"></i>56</span><span>Utile pour 212 voisins</span></div>
+  </div>
+</section>
+
+<!-- VÉTOS -->
+<section class="screen" data-screen="veterinaires" data-tab="veterinaires">
+  <div class="tt"><button class="ib" data-back="accueil" aria-label="Retour"><i data-i="arrow-left"></i></button><h1>Vétos du quartier</h1><button class="ib" aria-label="Rechercher"><i data-i="search"></i></button></div>
+  <div class="seg" data-choices><span data-choice class="is-sel">Liste</span><span data-choice>Carte</span></div>
+  <div class="chips" data-choices><span data-choice class="is-sel">En ligne</span><span data-choice>Recommandés</span><span data-choice>Chats</span><span data-choice>Urgences</span></div>
+  <div class="vc" data-go="profil"><div class="top"><span class="vav c1">CM</span><div><b>Dr Claire Morel <span class="vb"><i data-i="check-circle"></i></span></b><small>Dermatologie · Clinique du Canal</small><span class="pill g" style="margin-top:6px">En ligne</span></div><div class="r"><b style="justify-content:flex-end">650 m</b><small>★ 4,9</small></div></div>
+    <div class="proof"><div class="faces"><img src="../../assets/photos/biscuit.jpg" alt=""><img src="../../assets/photos/ulysse.jpg" alt=""><img src="../../assets/photos/lila.jpg" alt=""></div><span style="margin-left:8px">Recommandée par <b>Marion</b> et <b>23 voisins</b></span></div></div>
+  <div class="vc" data-go="profil"><div class="top"><span class="vav c3">SB</span><div><b>Dr Sarah Benali <span class="vb"><i data-i="check-circle"></i></span></b><small>Félins, NAC · Cabinet Voltaire</small><span class="pill g" style="margin-top:6px">En ligne</span></div><div class="r"><b style="justify-content:flex-end">1,8 km</b><small>★ 4,9</small></div></div>
+    <div class="proof"><div class="faces"><img src="../../assets/photos/pistache-tete.jpg" alt=""><img src="../../assets/photos/lila.jpg" alt=""></div><span style="margin-left:8px">Recommandée par <b>41 voisins</b></span></div></div>
+  <div class="vc" data-go="profil"><div class="top"><span class="vav c2">JF</span><div><b>Dr Julien Fabre <span class="vb"><i data-i="check-circle"></i></span></b><small>Chirurgie · Oberkampf</small><span class="pill s" style="margin-top:6px">Dès 14 h 30</span></div><div class="r"><b style="justify-content:flex-end">1,2 km</b><small>★ 4,8</small></div></div>
+    <div class="proof"><div class="faces"><img src="../../assets/photos/ulysse.jpg" alt=""></div><span style="margin-left:8px">A opéré <b>Ulysse</b>, votre voisin</span></div></div>
+  <div class="vc" data-go="profil"><div class="top"><span class="vav c4">TL</span><div><b>Dr Thomas Lefèvre</b><small>Centre vétérinaire Bastille</small><span class="pill r" style="margin-top:6px">Urgences 24/7</span></div><div class="r"><b style="justify-content:flex-end">2,4 km</b><small>★ 4,7</small></div></div></div>
+</section>
+
+<!-- PROFIL -->
+<section class="screen" data-screen="profil" data-tab="veterinaires" data-nav="hide">
+  <div class="cover"><div class="bar"><button class="ib" data-back="veterinaires" aria-label="Retour"><i data-i="arrow-left"></i></button><button class="ib" aria-label="Partager"><i data-i="share"></i></button></div></div>
+  <div class="pr"><span class="vav c1">CM</span>
+    <h1>Dr Claire Morel <i data-i="check-circle"></i></h1>
+    <span class="pill g">En ligne · répond en ~10 min</span>
+    <p class="bio">Vétérinaire depuis 12 ans à la Clinique du Canal. Peau, oreilles et maladies chroniques. J'aime expliquer simplement.</p>
+    <div class="pstats"><div><b>4,9</b><small>128 avis</small></div><div><b>46</b><small>réponses publiques</small></div><div><b>312</b><small>abonnés</small></div></div>
+    <div class="pbtns"><button class="btn b" data-go="question" data-reset>Écrire</button><button class="btn s" data-toggle data-toast="Vous suivez Dr Morel">Suivre</button><button class="btn s" data-go="rendezvous" aria-label="Rendez-vous"><i data-i="calendar"></i></button></div></div>
+  <div class="ptabs" data-choices><span data-choice class="is-sel">À propos</span><span data-choice>Conseils</span><span data-choice>Avis</span></div>
+  <div class="box"><h3>Spécialités déclarées</h3><div class="tags"><span>Médecine interne</span><span>Dermatologie</span><span>Chiens</span><span>Chats</span></div></div>
+  <div class="box"><h3>Clinique vétérinaire du Canal</h3><p class="mut">42 quai de Valmy, 75010 Paris · 650 m<br>Ouvert aujourd'hui jusqu'à 20 h · prochain créneau jeudi 10:30</p></div>
+  <div class="tips"><div><img src="../../assets/photos/biscuit.jpg" alt=""><span>Sécher les oreilles après le bain</span></div><div class="t">5 signes d'une otite</div><div><img src="../../assets/photos/pistache.jpg" alt=""><span>Le chat qui se lèche trop</span></div></div>
+  <div class="rv"><img class="pav" src="../../assets/photos/ulysse.jpg" alt=""><div><b>Hugo, avec Ulysse</b> <small>· ★★★★★</small><p>Très douce avec notre chien qui a peur des cliniques. Elle prend le temps.</p></div></div>
+  <div class="rv"><img class="pav" src="../../assets/photos/lila.jpg" alt=""><div><b>Marion, avec Lila</b> <small>· ★★★★★</small><p>Réponse en dix minutes un dimanche soir. Reçus le lendemain.</p></div></div>
+  <div class="stick"><button class="btn s" data-go="rendezvous" aria-label="Rendez-vous"><i data-i="calendar"></i></button><button class="btn b" data-go="question" data-reset>Écrire à Dr Morel</button></div>
+</section>
+
+<!-- QUESTION (composer) -->
+<section class="screen" data-screen="question" data-tab="question" data-nav="hide">
+  <div class="qh"><button class="ib" data-back="accueil" aria-label="Fermer"><i data-i="x"></i></button><b>Nouvelle question</b><button class="send" data-go="messages" data-toast="Question envoyée à Dr Morel">Envoyer</button></div>
+  <div class="urgbar"><b><i data-i="siren"></i>Urgence ? N'écrivez pas, appelez.</b><p>Respiration difficile, saignement important, toxique avalé, convulsions, ventre gonflé, accident.</p>
+    <div class="row"><span data-toast="Appel du Centre vétérinaire Bastille">Appeler Bastille 24/7</span><span data-toast="Liste complète affichée">Tous les signes</span></div></div>
+  <div class="who" data-choices><span data-choice class="is-sel"><img src="../../assets/photos/nuage-tete.jpg" alt="">Nuage</span><span data-choice><img src="../../assets/photos/pistache-tete.jpg" alt="">Pistache</span></div>
+  <div class="write"><small>Décrivez ce que vous observez</small>Nuage se gratte l'oreille droite depuis 3 jours et secoue la tête. C'est rouge à l'intérieur avec une odeur. Elle mange normalement.</div>
+  <div class="mrow"><div><img src="../../assets/photos/nuage-oreille.jpg" alt="Photo"><span class="x"><i data-i="x"></i></span></div><div><img src="../../assets/photos/nuage-tete.jpg" alt="Vidéo"><span class="x"><i data-i="x"></i></span><span class="vd">▶ 0:12</span></div><div class="add"><span><i data-i="camera"></i><br>Ajouter</span></div></div>
+  <div class="opt"><h3>Catégorie</h3><div class="chips" data-choices style="padding:0"><span data-choice class="is-sel">Peau, oreilles</span><span data-choice>Digestion</span><span data-choice>Blessure</span><span data-choice>Yeux</span><span data-choice>Comportement</span></div></div>
+  <div class="opt"><h3>Qui peut voir ?</h3>
+    <div class="vis" data-choices><div data-choice class="is-sel"><i data-i="lock"></i><div><b>Privée</b><small>Seul le vétérinaire choisi lit votre question</small></div></div>
+      <div data-choice><i data-i="users"></i><div><b>Partager après réponse</b><small>Anonymisée, pour aider les voisins</small></div></div></div></div>
+  <div class="opt"><h3>Récapitulatif</h3></div>
+  <div class="sumrow"><b>Nuage</b> · Peau, oreilles · 1 photo, 1 vidéo · privée<br>Envoyée à <b>Dr Claire Morel</b>, réponse en ~10 min</div>
+  <div class="px" style="margin-top:16px"><button class="btn b" data-go="messages" data-toast="Question envoyée à Dr Morel">Envoyer ma question</button></div>
+</section>
+
+<!-- MESSAGES -->
+<section class="screen" data-screen="messages" data-tab="messages" data-nav="hide">
+  <div class="mh"><button class="ib" data-back="accueil" aria-label="Retour"><i data-i="arrow-left"></i></button><span class="vav c1">CM</span><div style="flex:1"><b>Dr Claire Morel <span class="vb"><i data-i="check-circle"></i></span></b><small>En ligne</small></div><button class="ib" aria-label="Appel vidéo" data-toast="Appel vidéo bientôt disponible"><i data-i="video"></i></button><button class="ib" data-go="profil" aria-label="Profil"><i data-i="info"></i></button></div>
+  <div class="case"><img src="../../assets/photos/nuage-tete.jpg" alt=""><span><b>Nuage</b> · oreille droite</span><span class="pill g">En cours</span></div>
+  <div class="conv">
+    <div class="when">Aujourd'hui 9:12</div>
+    <div class="r me"><div class="bu">Bonjour ! Nuage se gratte l'oreille droite depuis 3 jours, c'est rouge avec une odeur.</div></div>
+    <div class="r me"><div class="pg"><div><img src="../../assets/photos/nuage-oreille.jpg" alt="Photo"></div><div><img src="../../assets/photos/nuage-tete.jpg" alt="Vidéo"><span class="vd">▶ 0:12</span></div></div></div>
+    <div class="when">9:20</div>
+    <div class="r vt"><span class="sp"></span><div class="bu">Bonjour Camille, merci pour ces images très nettes. Elle s'est baignée ces derniers jours ?</div></div>
+    <div class="r me"><div class="bu">Oui, dimanche dans la Marne.</div></div>
+    <span class="react">♥</span>
+    <div class="r vt"><span class="sp"></span><div class="bu">C'est cohérent avec une otite externe. Ne mettez rien dans l'oreille avant que je vérifie le tympan.</div></div>
+    <div class="r vt"><span class="vav c1">CM</span><div class="card2"><div class="t"><small>RENDEZ-VOUS PROPOSÉ</small><b>Jeu. 17 déc. · 10:30</b><span style="font-size:13px">Clinique du Canal · 30 min</span></div><div class="a"><span data-go="rendezvous" data-toast="Rendez-vous confirmé">Accepter</span><span data-toast="Demande envoyée">Autre créneau</span></div></div></div>
+  </div>
+  <div class="quick"><span>Merci !</span><span>Envoyer une vidéo</span><span>Elle mange bien</span></div>
+  <div class="bottom"><span class="ib"><i data-i="camera"></i></span><span class="in">Message…</span><span class="ib"><i data-i="mic"></i></span><span class="ib s"><i data-i="send"></i></span></div>
+</section>
+
+<!-- RENDEZ-VOUS -->
+<section class="screen" data-screen="rendezvous" data-tab="rendezvous">
+  <div class="tt"><h1 style="padding-left:8px">Agenda</h1><button class="ib" data-go="veterinaires" aria-label="Ajouter"><i data-i="plus"></i></button></div>
+  <div class="days" data-choices><div data-choice>Lun<b>14</b></div><div data-choice>Mar<b>15</b></div><div data-choice>Mer<b>16</b></div><div data-choice class="is-sel ev">Jeu<b>17</b></div><div data-choice>Ven<b>18</b></div><div data-choice>Sam<b>19</b></div><div data-choice>Dim<b>20</b></div><div data-choice>Lun<b>21</b></div></div>
+  <div class="big"><div class="t"><small>Jeudi 17 décembre · 10:30 – 11:00</small><b>Examen des oreilles</b></div>
+    <div class="bd">
+      <div class="ln"><img class="pav" style="width:36px;height:36px" src="../../assets/photos/nuage-tete.jpg" alt=""><div><b>Nuage</b><small>Motif : otite externe suspectée</small></div></div>
+      <div class="ln"><i data-i="stetho"></i><div>Dr Claire Morel<small>Médecine interne, dermatologie</small></div></div>
+      <div class="ln"><i data-i="pin"></i><div>Clinique vétérinaire du Canal<small>42 quai de Valmy, 75010 · 650 m</small></div></div>
+      <div class="ln"><i data-i="info"></i><div>Ne pas nettoyer l'oreille<small>Apporter le carnet de santé</small></div></div>
+      <div class="share"><div class="faces"><span class="c2">C</span><span class="c3">T</span></div><span>Partagé avec <b>Thomas</b> · il recevra le rappel</span></div></div>
+    <div class="acts"><span data-toast="Itinéraire ouvert"><i data-i="route"></i>Y aller</span><span data-toast="Appel de la clinique"><i data-i="phone"></i>Appeler</span><span data-toast="Choisissez un nouveau créneau"><i data-i="history"></i>Déplacer</span></div></div>
+  <div class="li"><img src="../../assets/photos/pistache-tete.jpg" alt=""><div><b>Détartrage · Pistache</b><small>Dr Benali · à jeun la veille</small></div><span class="d">8 janv.<br><span class="mut">14:00</span></span></div>
+  <div class="li" style="opacity:.6"><img src="../../assets/photos/nuage-tete.jpg" alt=""><div><b>Vaccin annuel · Nuage</b><small>Dr Fabre · effectué</small></div><span class="d">12 oct.</span></div>
+</section>
+
+<!-- ANIMAL -->
+<section class="screen" data-screen="animal" data-tab="animal">
+  <div class="hdr"><span class="word" style="font-size:20px">nuage.samoyede</span><div style="display:flex"><button class="ib" data-toast="Changer d'animal : Pistache" aria-label="Changer d'animal"><i data-i="users"></i></button><button class="ib" data-toast="Modifier le profil" aria-label="Modifier"><i data-i="edit"></i></button></div></div>
+  <div class="ah"><div class="ring"><img src="../../assets/photos/nuage-tete.jpg" alt="Nuage"></div><div class="st2"><div><b>6</b><small>rendez-vous</small></div><div><b>4</b><small>questions</small></div><div><b>12</b><small>copains</small></div></div></div>
+  <div class="abio"><h1>Nuage</h1><p>Samoyède, 4 ans. Adore l'eau, a peur des orages. Copine de Biscuit au parc.</p></div>
+  <div class="grid2"><div><small>Espèce · race</small><b>Chien · Samoyède</b></div><div><small>Née le</small><b>2 mars 2022</b></div><div><small>Poids</small><b>23,6 kg</b></div><div><small>Sexe</small><b>Femelle stérilisée</b></div></div>
+  <div class="al r"><i data-i="alert"></i><div><b>Allergique au poulet</b>Visible par ses vétérinaires</div></div>
+  <div class="al g"><i data-i="shield"></i><div><b>Vaccins à jour</b>Rappel en octobre 2027 · aucun traitement en cours</div></div>
+  <div class="ptabs" data-choices><span data-choice class="is-sel">Historique</span><span data-choice>Photos</span><span data-choice>Copains</span></div>
+  <div class="tl">
+    <div data-go="messages"><span class="k" style="background:var(--bl);color:var(--b)"><i data-i="chat"></i></span><div><b>Oreille droite irritée</b><small>Question · Dr Morel · en cours</small></div><span class="d">14 déc.</span></div>
+    <div data-go="rendezvous"><span class="k"><i data-i="calendar"></i></span><div><b>Examen des oreilles</b><small>Rendez-vous · à venir</small></div><span class="d">17 déc.</span></div>
+    <div><span class="k"><i data-i="syringe"></i></span><div><b>Vaccin annuel</b><small>Dr Fabre</small></div><span class="d">12 oct.</span></div>
+    <div><span class="k"><i data-i="stetho"></i></span><div><b>Bilan annuel · 23,2 kg</b><small>Dr Fabre</small></div><span class="d">21 juin</span></div>
+    <div><span class="k"><i data-i="chat"></i></span><div><b>Diarrhée passagère</b><small>Question · Dr Benali · résolue</small></div><span class="d">18 fév.</span></div>
+  </div>
+  <div class="friends"><div><img src="../../assets/photos/biscuit.jpg" alt="">Biscuit</div><div><img src="../../assets/photos/ulysse.jpg" alt="">Ulysse</div><div><img src="../../assets/photos/lila.jpg" alt="">Lila</div><div><img src="../../assets/photos/pistache-tete.jpg" alt="">Pistache</div></div>
+</section>
+
+<nav class="tabbar" aria-label="Navigation principale">
+  <a href="#" data-go="accueil" data-tab="accueil" aria-label="Fil"><i data-i="home"></i></a>
+  <a href="#" data-go="veterinaires" data-tab="veterinaires" aria-label="Vétos"><i data-i="search"></i></a>
+  <a href="#" class="plus" data-go="question" data-tab="question" aria-label="Poser une question"><span><i data-i="plus"></i></span></a>
+  <a href="#" data-go="rendezvous" data-tab="rendezvous" aria-label="Agenda"><i data-i="calendar"></i></a>
+  <a href="#" data-go="animal" data-tab="animal" aria-label="Nuage"><img src="../../assets/photos/nuage-tete.jpg" alt=""></a>
+</nav>
+</div>
+<script>window.META={principles:["Le fil du quartier : conseils des vétos, questions résolues partagées, animaux voisins.","La preuve sociale remplace l'annuaire : « recommandée par Marion et 23 voisins ».","Question rédigée comme une publication, avec un choix clair : privée ou partagée anonymement.","Rendez-vous partageables avec un proche ; l'animal a son propre profil et ses copains."]};</script>
+<script src="../../shared/concepts.js"></script>
+<script src="../../shared/icons.js"></script>
+<script src="../../shared/viewer.js"></script>
+</body>
+</html>
