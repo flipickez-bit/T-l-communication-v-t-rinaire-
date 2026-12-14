@@ -1,0 +1,10 @@
+{
+  "name": "@aster/engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Moteur de questionnaires conditionnels : déterministe, sans IA.",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": { "@aster/core": "0.1.0", "zod": "^4.1.0" }
+}

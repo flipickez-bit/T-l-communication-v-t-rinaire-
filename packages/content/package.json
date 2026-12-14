@@ -1,0 +1,10 @@
+{
+  "name": "@aster/content",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Questionnaires et règles. Le dossier demo/ contient uniquement des données fictives, non validées.",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": { "@aster/engine": "0.1.0", "@aster/safety": "0.1.0" }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "aster",
+  "private": true,
+  "description": "Assistant de demande vétérinaire — monorepo (moteurs, application mobile Expo, maquettes)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "validate:content": "tsx scripts/validate-content.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.0",
+    "typescript": "~6.0.3",
+    "vitest": "^3.2.0"
+  }
+}

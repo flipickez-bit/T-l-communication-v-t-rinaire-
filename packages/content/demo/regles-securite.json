@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "demo-securite",
+  "version": "0.1.0",
+  "status": "draft",
+  "demo": true,
+  "rules": [
+    {
+      "id": "signe_vital_declare",
+      "level": "emergency", "action": "interrupt",
+      "title": "N'attendez pas de réponse écrite",
+      "instructions": [
+        "Contactez immédiatement une clinique vétérinaire d'urgence.",
+        "Vos réponses sont conservées et pourront être montrées à la clinique.",
+        "Règle de démonstration : consignes à définir et valider par des vétérinaires."
+      ],
+      "when": { "any": [
+        { "fact": "signe.respiration_difficile" },
+        { "fact": "signe.saignement_important" },
+        { "fact": "signe.ingestion_toxique" },
+        { "fact": "signe.convulsions" },
+        { "fact": "signe.ventre_gonfle" },
+        { "fact": "signe.traumatisme" }
+      ] }
+    },
+    {
+      "id": "doute_signe_vital",
+      "level": "vigilance", "action": "flag",
+      "title": "Doute sur un signe d'urgence",
+      "instructions": ["Le propriétaire n'est pas sûr de l'absence de signes d'urgence : à signaler en tête de synthèse."],
+      "when": { "fact": "signe.doute" }
+    }
+  ]
+}

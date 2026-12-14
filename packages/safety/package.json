@@ -1,0 +1,10 @@
+{
+  "name": "@aster/safety",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Moteur de règles de sécurité : indépendant de l'IA et du moteur de questionnaires.",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": { "@aster/core": "0.1.0", "zod": "^4.1.0" }
+}

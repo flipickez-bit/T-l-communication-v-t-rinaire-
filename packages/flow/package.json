@@ -1,0 +1,10 @@
+{
+  "name": "@aster/flow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Orchestration : chaque réponse passe par le moteur de questionnaires puis par le moteur de règles de sécurité.",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": { "@aster/core": "0.1.0", "@aster/engine": "0.1.0", "@aster/safety": "0.1.0" }
+}

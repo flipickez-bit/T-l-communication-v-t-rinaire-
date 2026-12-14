@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "demo-general",
+  "version": "0.1.0",
+  "title": "Démonstration — questions générales (FICTIF, NON VALIDÉ)",
+  "status": "draft",
+  "demo": true,
+  "species": ["dog", "cat"],
+  "categories": ["peau_oreilles", "digestion", "blessure", "yeux", "comportement", "mobilite", "autre"],
+  "start": "signes_urgence",
+  "nodes": [
+    {
+      "id": "signes_urgence", "type": "multiple", "required": true, "allowUnknown": true,
+      "prompt": "Observez-vous l'un de ces signes en ce moment ?",
+      "emitsOnUnknown": ["signe.doute"],
+      "summary": "signs",
+      "options": [
+        { "id": "respiration", "label": "Respire difficilement", "emits": ["signe.respiration_difficile"] },
+        { "id": "saignement", "label": "Saigne beaucoup", "emits": ["signe.saignement_important"] },
+        { "id": "toxique", "label": "A avalé un produit dangereux", "emits": ["signe.ingestion_toxique"] },
+        { "id": "convulsions", "label": "Convulse ou s'est évanoui(e)", "emits": ["signe.convulsions"] },
+        { "id": "ventre", "label": "Ventre gonflé, essaie de vomir", "emits": ["signe.ventre_gonfle"] },
+        { "id": "accident", "label": "A eu un accident", "emits": ["signe.traumatisme"] },
+        { "id": "aucun", "label": "Aucun de ces signes", "exclusive": true }
+      ],
+      "next": [{ "goto": "apparition" }]
+    },
+    {
+      "id": "apparition", "type": "single", "required": true, "allowUnknown": true,
+      "prompt": "Depuis quand avez-vous remarqué ces signes ?", "summary": "onset",
+      "options": [
+        { "id": "aujourdhui", "label": "Aujourd'hui" },
+        { "id": "2_3_jours", "label": "Il y a 2 ou 3 jours" },
+        { "id": "semaine", "label": "Environ une semaine" },
+        { "id": "plus", "label": "Plus longtemps" }
+      ],
+      "next": [{ "goto": "evolution" }]
+    },
+    {
+      "id": "evolution", "type": "single", "required": true, "allowUnknown": true,
+      "prompt": "Depuis le début, c'est…", "summary": "evolution",
+      "options": [
+        { "id": "mieux", "label": "Mieux" },
+        { "id": "pareil", "label": "Pareil" },
+        { "id": "pire", "label": "Pire" }
+      ],
+      "next": [
+        { "when": { "category": "peau_oreilles" }, "goto": "oreilles_mouillees" },
+        { "goto": "complement" }
+      ]
+    },
+    {
+      "id": "oreilles_mouillees", "type": "yesno", "required": true, "allowUnknown": true, "allowUncertain": false,
+      "prompt": "Ses oreilles ont-elles été mouillées ces derniers jours ?",
+      "help": "Baignade, bain, toilettage…",
+      "reason": "Posée parce que vous avez parlé de peau ou d'oreilles",
+      "summary": "details",
+      "next": [
+        { "when": { "answer": "oreilles_mouillees", "equals": "yes" }, "goto": "oreilles_mouillees_precision" },
+        { "goto": "complement" }
+      ]
+    },
+    {
+      "id": "oreilles_mouillees_precision", "type": "text", "required": false, "allowUnknown": false, "maxLength": 300,
+      "prompt": "Pouvez-vous préciser ?", "help": "Par exemple : baignade dans une rivière dimanche", "summary": "details",
+      "next": [{ "goto": "complement" }]
+    },
+    {
+      "id": "complement", "type": "text", "required": false, "allowUnknown": false, "maxLength": 1000,
+      "prompt": "Autre chose à signaler ?", "help": "Appétit, traitement déjà donné, changement récent…", "summary": "details",
+      "next": [{ "goto": "END" }]
+    }
+  ]
+}
