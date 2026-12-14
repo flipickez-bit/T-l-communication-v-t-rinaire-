@@ -1,0 +1,131 @@
+/* ============ Visionneuse commune (cadre iPhone + navigation de présentation) ============ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body.viewer {
+  --stage: #E8E6E1; --vink: #1A1A1A; --vmut: #6B6A66; --vline: rgba(0,0,0,.09);
+  background: var(--stage); color: var(--vink);
+  font: 14px/1.45 Inter, system-ui, -apple-system, sans-serif;
+  display: grid; grid-template-rows: 56px minmax(0,1fr); overflow: hidden;
+}
+body.viewer.dark-stage { --stage: #151515; --vink: #EDEDEA; --vmut: #9A9993; --vline: rgba(255,255,255,.1); }
+
+/* barre supérieure */
+.vbar { display: flex; align-items: center; gap: 12px; padding: 0 20px; border-bottom: 1px solid var(--vline); }
+.vbar a, .vbar button { color: inherit; text-decoration: none; font: inherit; }
+.vbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--vline); background: transparent; cursor: pointer; font-weight: 500; white-space: nowrap; }
+.vbtn:hover { background: rgba(127,127,127,.12); }
+.vbtn:focus-visible, .vnav button:focus-visible { outline: 2px solid #2563EB; outline-offset: 2px; }
+.vbtn.on { background: var(--vink); color: var(--stage); border-color: var(--vink); }
+.vbtn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.vtitle { flex: 1; text-align: center; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vtitle span { color: var(--vmut); font-weight: 400; }
+.vtitle b { font-variant-numeric: tabular-nums; margin-right: 8px; color: var(--vmut); font-weight: 500; }
+
+.vmain { display: grid; grid-template-columns: 230px minmax(0,1fr) 290px; min-height: 0; }
+.vnav, .vinfo { padding: 28px 20px; overflow-y: auto; }
+.vnav h3, .vinfo h3 { font-size: 12px; font-weight: 600; color: var(--vmut); margin: 0 0 12px; }
+.vnav ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.vnav button { width: 100%; display: flex; gap: 12px; align-items: center; text-align: left; padding: 10px 12px; min-height: 44px;
+  border: 0; border-radius: 10px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.vnav button:hover { background: rgba(127,127,127,.1); }
+.vnav button.on { background: var(--vink); color: var(--stage); }
+.vnav button i { font-style: normal; font-variant-numeric: tabular-nums; opacity: .55; width: 18px; }
+.vhint { margin-top: 18px; font-size: 12px; color: var(--vmut); }
+.vhint kbd { font: inherit; border: 1px solid var(--vline); border-radius: 5px; padding: 0 5px; }
+
+.vinfo .vname { font-size: 26px; font-weight: 700; letter-spacing: -.025em; margin: 0; line-height: 1.1; }
+.vinfo .vdir { color: var(--vmut); margin: 4px 0 14px; }
+.vinfo p { margin: 0 0 20px; }
+.vsw { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 6px; margin-bottom: 20px; }
+.vsw div { aspect-ratio: 1; border-radius: 10px; border: 1px solid var(--vline); position: relative; }
+.vsw div span { position: absolute; left: 0; right: 0; bottom: -18px; font-size: 10.5px; color: var(--vmut); text-align: center; }
+.vtype { margin: 34px 0 20px; font-weight: 500; }
+.vinfo ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
+.vinfo ul li::marker { color: var(--vmut); }
+
+/* scène + téléphone */
+.vstage { position: relative; display: grid; place-items: center; min-height: 0; overflow: hidden; }
+.vphone-wrap { position: relative; }
+.device { position: absolute; left: 0; top: 0; width: 414px; height: 868px; padding: 12px; border-radius: 62px;
+  background: #0C0C0C; box-shadow: 0 0 0 1.5px #3A3A3A, 0 40px 80px -20px rgba(0,0,0,.35), 0 18px 30px -18px rgba(0,0,0,.4);
+  transform-origin: 0 0; }
+.device::before { /* Dynamic Island */
+  content: ""; position: absolute; z-index: 50; top: 23px; left: 50%; width: 122px; height: 35px; margin-left: -61px;
+  background: #000; border-radius: 20px; pointer-events: none; }
+.device .app { border-radius: 50px; }
+
+/* écran d'application — structure commune */
+.app { position: relative; width: 390px; height: 844px; overflow: hidden; isolation: isolate; }
+.app .screen { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; display: none; scrollbar-width: none; overscroll-behavior: contain; }
+.app .screen::-webkit-scrollbar { display: none; }
+.app .screen.is-active { display: block; }
+.app [data-step] { display: none; }
+.app [data-step].is-current { display: block; }
+.app .sheet:not(.is-open) { display: none; }
+.app [data-go], .app [data-back], .app [data-choice], .app [data-toggle], .app [data-next], .app [data-prev], .app [data-open], .app [data-close], .app [data-toast] { cursor: pointer; }
+.app :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* barre d'état iOS */
+.sb { position: absolute; z-index: 40; top: 0; left: 0; right: 0; height: 54px; display: flex; justify-content: space-between; align-items: center;
+  padding: 4px 34px 0 50px; color: var(--sb, #000); font: 600 16.5px/1 Inter, -apple-system, system-ui, sans-serif; letter-spacing: -.01em; pointer-events: none; }
+.sb .r { display: flex; gap: 6px; align-items: center; }
+.sb svg { display: block; fill: currentColor; }
+.hi { position: absolute; z-index: 40; bottom: 8px; left: 50%; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: var(--sb, #000); pointer-events: none; }
+
+/* toast générique (habillé par chaque concept) */
+.app .toast { position: absolute; z-index: 45; left: 16px; right: 16px; bottom: 110px; padding: 14px 16px; border-radius: 14px;
+  background: #111; color: #fff; font-weight: 600; opacity: 0; transform: translateY(10px); transition: .25s; pointer-events: none; }
+.app .toast.on { opacity: 1; transform: none; }
+
+/* vue d'ensemble des 7 écrans */
+.vgrid { display: none; position: absolute; inset: 0; overflow: auto; padding: 32px; }
+.vgrid .row { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 28px 20px; max-width: 1500px; margin: 0 auto; }
+.vgrid figure { margin: 0; cursor: pointer; }
+.vgrid .fr { width: 100%; aspect-ratio: 390/844; border-radius: 22px; overflow: hidden; position: relative; background: #000;
+  box-shadow: 0 0 0 5px #0C0C0C, 0 20px 40px -18px rgba(0,0,0,.4); }
+.vgrid iframe { position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; transform-origin: 0 0; pointer-events: none; }
+.vgrid figcaption { margin-top: 14px; font-weight: 500; text-align: center; }
+.vgrid figcaption b { color: var(--vmut); font-weight: 500; margin-right: 6px; }
+.vgrid figure:hover .fr, .vgrid figure:focus-visible .fr { box-shadow: 0 0 0 5px #0C0C0C, 0 0 0 8px #2563EB; }
+body.ov .vgrid { display: block; }
+body.ov .vphone-wrap { visibility: hidden; }
+
+/* mode aperçu (vignettes / iframes) */
+body.bare { background: transparent; overflow: hidden; }
+body.bare .app { border-radius: 0; }
+body.bare *, body.bare *::before, body.bare *::after { animation: none !important; transition: none !important; }
+
+/* mobile : l'application occupe tout l'écran */
+.mfab, .msheet { display: none; }
+@media (max-width: 1180px) { .vmain { grid-template-columns: 210px minmax(0,1fr); } .vinfo { display: none; } }
+@media (max-width: 760px) {
+  body.viewer:not(.bare) { display: block; overflow: hidden; background: #000; }
+  body.viewer:not(.bare) .vbar, body.viewer:not(.bare) .vnav { display: none; }
+  body.viewer:not(.bare) .vmain { display: block; }
+  body.viewer:not(.bare) .vstage { position: fixed; inset: 0; display: block; }
+  body.viewer:not(.bare) .vphone-wrap { width: 100% !important; height: 100% !important; }
+  body.viewer:not(.bare) .device { position: static; width: 100%; height: 100%; padding: 0; border-radius: 0; box-shadow: none; transform: none !important; background: none; }
+  body.viewer:not(.bare) .device::before { display: none; }
+  body.viewer:not(.bare) .app { width: 100%; height: 100%; border-radius: 0; }
+  body.viewer:not(.bare) .sb .t, body.viewer:not(.bare) .sb .r { visibility: hidden; }
+  .mfab { display: flex; position: fixed; z-index: 100; top: max(8px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+    align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: 999px; border: 0; background: rgba(20,20,20,.82); color: #fff;
+    font: 600 13px Inter, system-ui, sans-serif; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); cursor: pointer; }
+  .msheet.on { display: block; position: fixed; z-index: 101; inset: 0; background: rgba(0,0,0,.45); }
+  .msheet .in { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; color: #111; border-radius: 22px 22px 0 0;
+    padding: 18px 18px calc(18px + env(safe-area-inset-bottom)); font: 15px/1.4 Inter, system-ui, sans-serif; max-height: 85vh; overflow: auto; }
+  .msheet h4 { margin: 4px 4px 10px; font-size: 13px; color: #777; font-weight: 600; }
+  .msheet button, .msheet a { display: flex; align-items: center; width: 100%; min-height: 48px; padding: 0 14px; border: 0; border-radius: 12px;
+    background: #F2F2F0; color: inherit; font: inherit; font-weight: 500; text-decoration: none; margin-bottom: 6px; cursor: pointer; }
+  .msheet button.on { background: #111; color: #fff; }
+  .msheet .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app *, .app *::before, .app *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+/* écrans sans barre de nav : les éléments « sticky » doivent coller au vrai bas de l'écran */
+.app .screen[data-nav="hide"] { padding-bottom: 0 !important; }
+.app .screen[data-nav="hide"]::after { content: ""; display: block; height: 30px; }

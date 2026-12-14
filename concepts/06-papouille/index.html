@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>06 · Papouille — Friendly & coloré</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600;700;800;900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../shared/viewer.css">
+<style>
+.app{--bg:#FFF7EE;--ink:#22223B;--mut:#5C5C78;--coral:#FF6B4A;--sun:#FFC94A;--mint:#2BB59A;--lilac:#B9A6FF;--sky:#7CC6FE;--pink:#FFB3C7;--w:#fff;
+  background:var(--bg);color:var(--ink);font:600 16px/1.45 "Nunito Sans",system-ui,sans-serif;--sb:#22223B}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic .f{fill:var(--duo,#FFC94A)}
+.app :where(h1,h2,h3,p){margin:0}
+.app :where(h1,h2,h3){font-family:Gabarito,sans-serif;font-weight:800;letter-spacing:-.015em}
+.screen{padding:54px 18px 130px}
+.screen.is-active{animation:pop .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.box{background:var(--w);border:2.5px solid var(--ink);border-radius:22px;box-shadow:4px 4px 0 var(--ink)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;border-radius:18px;border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font:800 17px Gabarito;width:100%;color:var(--ink);background:var(--w)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.c{background:var(--coral);color:#fff}
+.btn.s{background:var(--sun)}
+.btn.m{background:var(--mint);color:#fff}
+.rb{width:46px;height:46px;border-radius:15px;border:2.5px solid var(--ink);background:var(--w);display:grid;place-items:center;box-shadow:3px 3px 0 var(--ink);color:var(--ink)}
+.av{width:52px;height:52px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center;font:900 17px Gabarito;flex:none}
+.v1{background:var(--sun)}.v2{background:var(--lilac)}.v3{background:var(--sky)}.v4{background:var(--pink)}
+.sticker{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;border:2px solid var(--ink);font:800 13.5px Gabarito;background:var(--mint);color:#fff}
+.sticker.y{background:var(--sun);color:var(--ink)}
+.sticker.r{background:var(--coral);color:#fff}
+.sticker.g{background:#EDE7DD;color:var(--ink)}
+.tilt{transform:rotate(-4deg)}
+.h2{font-size:22px;margin:28px 0 14px;display:flex;justify-content:space-between;align-items:center}
+.h2 a{font:800 15px Gabarito;color:var(--coral);text-decoration:none}
+/* accueil */
+.hd{display:flex;align-items:center;justify-content:space-between;padding:8px 0 4px}
+.brand{font:900 24px Gabarito;display:flex;align-items:center;gap:8px}
+.brand i.l{width:34px;height:34px;border-radius:11px;background:var(--coral);border:2.5px solid var(--ink);display:grid;place-items:center;color:#fff}
+.brand i.l .ic{width:20px;height:20px;--duo:#fff}
+.hey{font-size:32px;line-height:1.05;margin-top:16px}
+.hey span{color:var(--coral)}
+.hero{position:relative;margin-top:18px;padding:22px 20px 20px;background:var(--sun);overflow:hidden}
+.hero h2{font-size:25px;line-height:1.1;max-width:190px}
+.hero p{font-weight:700;margin:8px 0 16px;max-width:180px;font-size:15px}
+.hero .ph{position:absolute;right:-10px;top:16px;width:136px;height:136px;border-radius:50%;border:3px solid var(--ink);overflow:hidden;transform:rotate(6deg);background:#fff}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:30% 20%}
+.hero .bub{position:absolute;right:104px;top:150px;background:#fff;border:2.5px solid var(--ink);border-radius:16px 16px 16px 4px;padding:6px 10px;font:800 13px Gabarito;transform:rotate(-6deg)}
+.hero .btn{position:relative;z-index:1}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.tile{padding:16px;border:2.5px solid var(--ink);border-radius:22px;box-shadow:4px 4px 0 var(--ink);min-height:128px;display:flex;flex-direction:column;justify-content:space-between}
+.tile b{font:800 20px/1.1 Gabarito}
+.tile small{font-weight:700;font-size:13.5px;opacity:.85}
+.tile .ic{width:30px;height:30px;--duo:#fff}
+.t1{background:var(--mint);color:#fff}.t2{background:var(--lilac)}.t3{background:var(--sky)}.t4{background:var(--coral);color:#fff}
+.t1 .ic{--duo:var(--sun)}
+.vs{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:2px 18px 8px}
+.vs>div{flex:0 0 200px;padding:16px}
+.vs b{display:block;font:800 18px Gabarito;margin-top:10px}
+.vs small{display:block;color:var(--mut);font-size:14px;margin-bottom:10px}
+/* nav */
+.tabbar{position:absolute;z-index:30;left:0;right:0;bottom:0;height:92px;background:var(--w);border-top:2.5px solid var(--ink);border-radius:26px 26px 0 0;display:flex;align-items:flex-start;padding:10px 8px 0}
+.tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font:800 12px Gabarito;color:var(--mut);text-decoration:none}
+.tabbar a .ic{--duo:transparent}
+.tabbar a.is-on{color:var(--ink)}
+.tabbar a.is-on .ic{--duo:var(--sun)}
+.tabbar a.big{margin-top:-30px}
+.tabbar a.big span.c{width:64px;height:64px;border-radius:22px;background:var(--coral);border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);display:grid;place-items:center;color:#fff;transform:rotate(-6deg)}
+.tabbar a.big .ic{width:30px;height:30px;stroke-width:3}
+.nav-hidden .tabbar{display:none}
+/* liste */
+.bandc{margin:-54px -18px 0;padding:62px 18px 22px;background:var(--coral);border-bottom:2.5px solid var(--ink);color:#fff;position:relative;overflow:hidden}
+.bandc h1{font-size:30px;line-height:1.05;margin-top:12px;position:relative}
+.bandc .row{display:flex;justify-content:space-between}
+.bandc svg.deco{position:absolute;right:-26px;top:96px;width:150px;height:112px}
+.srch{position:relative;margin-top:16px;height:54px;border-radius:16px;border:2.5px solid var(--ink);background:#fff;color:var(--mut);display:flex;align-items:center;gap:10px;padding:0 14px;box-shadow:3px 3px 0 var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:18px -18px 0;padding:2px 18px 6px}
+.chips span{flex:none;padding:9px 15px;border-radius:999px;border:2.5px solid var(--ink);background:#fff;font:800 14.5px Gabarito}
+.chips span.is-sel{background:var(--ink);color:#fff}
+.vcard{padding:16px;margin-top:14px;position:relative}
+.vcard .top{display:flex;gap:12px;align-items:center}
+.vcard b{display:block;font:800 19px Gabarito;line-height:1.15}
+.vcard small{display:block;color:var(--mut);font-size:14px}
+.vcard .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.info{display:inline-flex;gap:5px;align-items:center;padding:6px 10px;border-radius:12px;background:#F4EEE6;font-size:14px;font-weight:800}
+.info .ic{width:17px;height:17px;--duo:var(--sun)}
+.vcard .sticker{position:absolute;top:-10px;right:14px}
+/* profil */
+.bandl{margin:-54px -18px 0;padding:62px 18px 26px;background:var(--lilac);border-bottom:2.5px solid var(--ink);text-align:center;position:relative}
+.bandl .row{display:flex;justify-content:space-between;text-align:left}
+.bandl .av{width:118px;height:118px;font-size:38px;margin:4px auto 0;background:var(--sun);box-shadow:5px 5px 0 var(--ink)}
+.bandl h1{font-size:28px;margin-top:14px}
+.bandl p{font-weight:700}
+.hello{padding:18px;margin-top:20px;position:relative}
+.hello::before{content:"";position:absolute;top:-13px;left:40px;width:20px;height:20px;background:#fff;border-left:2.5px solid var(--ink);border-top:2.5px solid var(--ink);transform:rotate(45deg)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.facts div{padding:12px 8px;text-align:center;border:2.5px solid var(--ink);border-radius:18px}
+.facts b{display:block;font:900 22px Gabarito}
+.facts small{font-size:12.5px;font-weight:800}
+.facts .a{background:var(--sun)}.facts .b{background:var(--sky)}.facts .c{background:var(--pink)}
+.spec{display:flex;flex-wrap:wrap;gap:8px}
+.spec span{padding:8px 14px;border-radius:14px;border:2.5px solid var(--ink);font:800 14.5px Gabarito;background:#fff}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.slots span{padding:12px 4px;text-align:center;border:2.5px solid var(--ink);border-radius:16px;background:#fff;font:800 15px Gabarito;line-height:1.15}
+.slots span small{display:block;font:700 12.5px "Nunito Sans";color:var(--mut)}
+.slots span.is-sel{background:var(--mint);color:#fff;box-shadow:3px 3px 0 var(--ink)}
+.slots span.is-sel small{color:#E5FFF8}
+.place{padding:16px;display:flex;gap:12px;align-items:center}
+.place .ic{width:30px;height:30px;--duo:var(--coral)}
+.revs{display:grid;gap:12px}
+.revs div{padding:14px 16px;border-radius:20px 20px 20px 6px;border:2.5px solid var(--ink);background:#fff;font-weight:600}
+.revs div:nth-child(2){background:var(--sky);border-radius:20px 20px 6px 20px}
+.revs small{display:block;margin-top:6px;font-weight:800;font-size:13px}
+.stick{position:sticky;bottom:28px;margin-top:22px;display:flex;gap:10px}
+.stick .rb{width:58px;height:58px;flex:none;background:var(--sun)}
+/* question */
+.qtop{display:flex;align-items:center;justify-content:space-between;padding:6px 0}
+.paws{display:flex;gap:8px}
+.paws i{width:30px;height:30px;border-radius:50%;border:2.5px solid var(--ink);background:#fff;display:grid;place-items:center;font:900 13px Gabarito;font-style:normal}
+.paws i.is-done{background:var(--mint);color:#fff}
+.paws i.is-current{background:var(--sun)}
+.qh{font-size:30px;line-height:1.08;margin-top:22px}
+.qp{color:var(--mut);margin-top:8px;font-weight:700}
+.stop{margin-top:20px;padding:18px;background:var(--coral);color:#fff;border:2.5px solid var(--ink);border-radius:22px;box-shadow:4px 4px 0 var(--ink)}
+.stop h3{font-size:21px;display:flex;gap:10px;align-items:center}
+.stop h3 .ic{--duo:var(--sun);width:28px;height:28px}
+.stop ul{margin:10px 0 14px;padding-left:20px;font-weight:700;line-height:1.5}
+.stop .btn{background:#fff;color:var(--ink)}
+.petpick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.petpick div{padding:12px 12px 14px;text-align:center;background:#fff;border:2.5px solid var(--ink);border-radius:22px}
+.petpick img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;border:2.5px solid var(--ink);margin-bottom:8px}
+.petpick b{font:800 19px Gabarito}
+.petpick div.is-sel{background:var(--sun);box-shadow:4px 4px 0 var(--ink);transform:rotate(-2deg)}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.cats span{display:flex;flex-direction:column;gap:10px;padding:16px;border:2.5px solid var(--ink);border-radius:20px;font:800 16.5px Gabarito;background:#fff}
+.cats span .ic{width:32px;height:32px}
+.cats span:nth-child(1){--duo:var(--pink)}.cats span:nth-child(2){--duo:var(--sun)}.cats span:nth-child(3){--duo:var(--sky)}.cats span:nth-child(4){--duo:var(--mint)}.cats span:nth-child(5){--duo:var(--lilac)}.cats span:nth-child(6){--duo:#EDE7DD}
+.cats span.is-sel{background:var(--ink);color:#fff;box-shadow:4px 4px 0 var(--coral)}
+.note{margin-top:20px;padding:18px;min-height:150px;font-weight:600;line-height:1.55;background:#fff;border:2.5px solid var(--ink);border-radius:22px;position:relative}
+.note small{display:block;font:800 13.5px Gabarito;color:var(--coral);margin-bottom:6px}
+.medias{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.medias div{aspect-ratio:1;border-radius:18px;border:2.5px solid var(--ink);overflow:hidden;position:relative;background:#fff}
+.medias img{width:100%;height:100%;object-fit:cover}
+.medias .add{display:grid;place-items:center;background:var(--sky);font:800 13px Gabarito;text-align:center}
+.medias .vd{position:absolute;left:6px;bottom:6px;background:var(--ink);color:#fff;font:800 12px Gabarito;border-radius:8px;padding:2px 7px}
+.recap{margin-top:20px;padding:6px 16px}
+.recap>div{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:2px dashed #E2D9CC}
+.recap>div:last-child{border:0}
+.recap span{color:var(--mut)}
+.recap b{font:800 16px Gabarito;text-align:right}
+.qnav{display:grid;grid-template-columns:58px 1fr;gap:12px;margin-top:24px}
+.qnav .btn{padding:0}
+/* messages */
+.mh{display:flex;align-items:center;gap:10px;padding:6px 0 12px}
+.mh b{font:800 18px Gabarito;display:block;line-height:1.1}
+.mh .i{flex:1}
+.stat{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:16px;background:var(--sky);border:2.5px solid var(--ink);font:800 14.5px Gabarito}
+.conv{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.bl{max-width:80%;padding:12px 15px;border:2.5px solid var(--ink);font-weight:600;font-size:15.5px}
+.bl.me{align-self:flex-end;background:var(--coral);color:#fff;border-radius:22px 22px 6px 22px}
+.bl.vt{align-self:flex-start;background:#fff;border-radius:22px 22px 22px 6px}
+.tm{align-self:center;font:800 12.5px Gabarito;color:var(--mut)}
+.mp{align-self:flex-end;display:flex;gap:8px}
+.mp div{width:110px;height:128px;border-radius:18px;border:2.5px solid var(--ink);overflow:hidden;position:relative}
+.mp div:first-child{transform:rotate(-3deg)}.mp div:last-child{transform:rotate(3deg)}
+.mp img{width:100%;height:100%;object-fit:cover}
+.mp .vd{position:absolute;left:6px;bottom:6px;background:var(--ink);color:#fff;font:800 12px Gabarito;border-radius:8px;padding:2px 7px}
+.ticket{align-self:flex-start;width:88%;display:grid;grid-template-columns:1fr 84px;background:var(--sun);border:2.5px solid var(--ink);border-radius:20px;box-shadow:4px 4px 0 var(--ink);overflow:hidden}
+.ticket .l{padding:14px;border-right:2.5px dashed var(--ink)}
+.ticket .l b{display:block;font:900 20px Gabarito}
+.ticket .l small{font-weight:700}
+.ticket .r{display:grid;place-items:center;background:var(--mint);color:#fff;font:900 15px Gabarito;text-align:center;line-height:1.1}
+.typing{align-self:flex-start;display:flex;gap:5px;padding:12px 16px;border:2.5px solid var(--ink);border-radius:20px;background:#fff}
+.typing i{width:8px;height:8px;border-radius:50%;background:var(--ink);animation:b 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{transform:translateY(-4px)}}
+.comp{position:sticky;bottom:28px;margin-top:18px;display:flex;gap:8px;align-items:center;padding:6px;background:#fff;border:2.5px solid var(--ink);border-radius:20px;box-shadow:4px 4px 0 var(--ink)}
+.comp .in{flex:1;color:var(--mut);padding:0 6px}
+.comp .rb{box-shadow:none;width:44px;height:44px}
+.comp .rb.c{background:var(--coral);color:#fff}
+/* rdv */
+.mon{padding:16px;margin-top:16px}
+.mon .mh2{display:flex;justify-content:space-between;align-items:center;font:900 20px Gabarito;margin-bottom:10px}
+.grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.grid7 .h{font:800 12px Gabarito;color:var(--mut)}
+.grid7 span{height:38px;display:grid;place-items:center;border-radius:12px;font:800 15px Gabarito}
+.grid7 .o{color:#C9BFB2}
+.grid7 .t{border:2.5px solid var(--ink)}
+.grid7 .ev{background:var(--lilac)}
+.grid7 .is-sel{background:var(--coral);color:#fff;border:2.5px solid var(--ink)}
+.coupon{margin-top:20px;background:var(--sun);border:2.5px solid var(--ink);border-radius:24px;box-shadow:5px 5px 0 var(--ink);position:relative}
+.coupon::before,.coupon::after{content:"";position:absolute;top:118px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:2.5px solid var(--ink)}
+.coupon::before{left:-14px}.coupon::after{right:-14px}
+.coupon .a{padding:18px 18px 16px;display:flex;gap:14px;align-items:center;height:130px}
+.coupon .a .big{font:900 50px/0.9 Gabarito}
+.coupon .a b{font:800 19px Gabarito;display:block}
+.coupon .b{border-top:2.5px dashed var(--ink);padding:16px 18px}
+.coupon .ln{display:flex;gap:10px;margin-top:8px;font-weight:700}
+.coupon .ln:first-child{margin-top:0}
+.coupon .ln .ic{--duo:#fff}
+.coupon .ln small{display:block;color:#5A4A1A;font-weight:600}
+.coupon .acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.coupon .acts span{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0;border:2.5px solid var(--ink);border-radius:14px;background:#fff;font:800 13px Gabarito}
+.mini{display:flex;gap:12px;align-items:center;padding:14px;margin-top:12px}
+.mini img{width:50px;height:50px;border-radius:50%;border:2.5px solid var(--ink);object-fit:cover}
+.mini b{font:800 17px Gabarito;display:block}
+.mini small{color:var(--mut);font-size:14px}
+/* animal */
+.idcard{margin-top:12px;padding:14px;background:var(--sky);transform:rotate(-1.5deg)}
+.idcard .ph{border:2.5px solid var(--ink);border-radius:16px;overflow:hidden;height:230px}
+.idcard .ph img{width:100%;height:100%;object-fit:cover;object-position:30% 30%}
+.idcard .nm{display:flex;justify-content:space-between;align-items:flex-end;margin-top:12px}
+.idcard h1{font-size:40px;line-height:1}
+.idcard .sp{font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:20px}
+.stats div{padding:12px 14px;border:2.5px solid var(--ink);border-radius:18px;background:#fff}
+.stats small{display:block;color:var(--mut);font-size:13px;font-weight:800}
+.stats b{font:800 18px Gabarito}
+.badges{display:grid;gap:10px}
+.badges>div{display:flex;gap:12px;align-items:center;padding:14px;border:2.5px solid var(--ink);border-radius:18px}
+.badges .ic{width:30px;height:30px}
+.badges b{display:block;font:800 16.5px Gabarito}
+.badges small{font-weight:600}
+.badges .r{background:var(--pink);--duo:#fff}.badges .g{background:#C9F1E6;--duo:var(--mint)}.badges .y{background:#FFE9B3;--duo:#fff}
+.tl>div{display:flex;gap:12px;align-items:center;padding:12px 0}
+.tl>div+div{border-top:2px dashed #E2D9CC}
+.tl .k{width:44px;height:44px;border-radius:14px;border:2.5px solid var(--ink);display:grid;place-items:center;flex:none}
+.tl .k .ic{width:22px;height:22px}
+.tl b{display:block;font:800 16.5px Gabarito}
+.tl small{color:var(--mut);font-size:14px}
+.tl .d{margin-left:auto;font:800 13px Gabarito;color:var(--mut);white-space:nowrap}
+</style>
+</head>
+<body data-n="06">
+<div class="app" id="app">
+
+<!-- ACCUEIL -->
+<section class="screen" data-screen="accueil" data-tab="accueil">
+  <div class="hd"><span class="brand"><i class="l"><i data-i="paw"></i></i>papouille</span><button class="rb" aria-label="Notifications" data-toast="Dr Morel vous a répondu !"><i data-i="bell"></i></button></div>
+  <h1 class="hey">Salut Camille&nbsp;!<br><span>On s'occupe de Nuage&nbsp;?</span></h1>
+  <div class="box hero"><h2>Un souci avec Nuage&nbsp;?</h2><p>Les vétos du quartier répondent en 10 minutes en moyenne.</p>
+    <div class="ph"><img src="../../assets/photos/nuage-tete.jpg" alt="Nuage"></div>
+    <button class="btn c" data-go="question" data-reset><i data-i="chat"></i>Poser ma question</button></div>
+  <div class="bento">
+    <div class="tile t1" data-go="veterinaires"><i data-i="stetho"></i><div><b>4 vétos dispo</b><br><small>à moins de 3 km</small></div></div>
+    <div class="tile t2" data-go="rendezvous"><i data-i="calendar"></i><div><b>Jeudi 10:30</b><br><small>Oreilles de Nuage</small></div></div>
+    <div class="tile t3" data-go="animal"><i data-i="paw"></i><div><b>Carnet</b><br><small>Vaccins à jour</small></div></div>
+    <div class="tile t4" data-go="question" data-reset><i data-i="siren"></i><div><b>Urgence&nbsp;?</b><br><small>Les bons réflexes</small></div></div>
+  </div>
+  <h2 class="h2">Dispos maintenant <a href="#" data-go="veterinaires">Tout voir</a></h2>
+  <div class="vs">
+    <div class="box" data-go="profil"><span class="av v1">CM</span><b>Dr Claire Morel</b><small>Peau, oreilles · 650 m</small><span class="sticker">Dispo&nbsp;!</span></div>
+    <div class="box" data-go="profil"><span class="av v2">SB</span><b>Dr Sarah Benali</b><small>Chats, NAC · 1,8 km</small><span class="sticker">Dispo&nbsp;!</span></div>
+    <div class="box" data-go="profil"><span class="av v3">JF</span><b>Dr Julien Fabre</b><small>Chirurgie · 1,2 km</small><span class="sticker y">14 h 30</span></div>
+  </div>
+</section>
+
+<!-- VÉTÉRINAIRES -->
+<section class="screen" data-screen="veterinaires" data-tab="veterinaires">
+  <div class="bandc">
+    <div class="row"><button class="rb" data-back="accueil" aria-label="Retour"><i data-i="arrow-left"></i></button><span class="sticker y tilt">Paris 11e</span></div>
+    <h1>Les vétos<br>du quartier</h1>
+    <svg class="deco" viewBox="0 0 160 120" aria-hidden="true"><circle cx="100" cy="70" r="56" fill="#FFC94A" stroke="#22223B" stroke-width="2.5"/><path d="M78 74c0-10 10-20 22-20s22 10 22 20c0 7-5 10-10 10-4 0-6-3-12-3s-8 3-12 3c-5 0-10-3-10-10z" fill="#fff" stroke="#22223B" stroke-width="2.5"/><circle cx="80" cy="52" r="7" fill="#fff" stroke="#22223B" stroke-width="2.5"/><circle cx="94" cy="40" r="7" fill="#fff" stroke="#22223B" stroke-width="2.5"/><circle cx="110" cy="40" r="7" fill="#fff" stroke="#22223B" stroke-width="2.5"/><circle cx="123" cy="52" r="7" fill="#fff" stroke="#22223B" stroke-width="2.5"/></svg>
+    <div class="srch"><i data-i="search"></i>Un nom, une spécialité…</div>
+  </div>
+  <div class="chips" data-choices><span data-choice class="is-sel">Dispo maintenant</span><span data-choice>Tout près</span><span data-choice>Chats</span><span data-choice>Urgences</span></div>
+  <div class="box vcard" data-go="profil"><span class="sticker tilt">Dispo&nbsp;!</span><div class="top"><span class="av v1">CM</span><div><b>Dr Claire Morel</b><small>Clinique du Canal</small></div></div>
+    <div class="row"><span class="info"><i data-i="pin"></i>650 m</span><span class="info"><i data-i="star"></i>4,9</span><span class="info"><i data-i="ear"></i>Peau, oreilles</span></div></div>
+  <div class="box vcard" data-go="profil"><span class="sticker tilt">Dispo&nbsp;!</span><div class="top"><span class="av v2">SB</span><div><b>Dr Sarah Benali</b><small>Cabinet Voltaire</small></div></div>
+    <div class="row"><span class="info"><i data-i="pin"></i>1,8 km</span><span class="info"><i data-i="star"></i>4,9</span><span class="info"><i data-i="paw"></i>Chats, NAC</span></div></div>
+  <div class="box vcard" data-go="profil"><span class="sticker y tilt">14 h 30</span><div class="top"><span class="av v3">JF</span><div><b>Dr Julien Fabre</b><small>Clinique Oberkampf</small></div></div>
+    <div class="row"><span class="info"><i data-i="pin"></i>1,2 km</span><span class="info"><i data-i="star"></i>4,8</span><span class="info"><i data-i="bandage"></i>Chirurgie</span></div></div>
+  <div class="box vcard" data-go="profil"><span class="sticker r tilt">Urgences 24/7</span><div class="top"><span class="av v4">TL</span><div><b>Dr Thomas Lefèvre</b><small>Centre vétérinaire Bastille</small></div></div>
+    <div class="row"><span class="info"><i data-i="pin"></i>2,4 km</span><span class="info"><i data-i="star"></i>4,7</span><span class="info"><i data-i="siren"></i>Urgences</span></div></div>
+</section>
+
+<!-- PROFIL -->
+<section class="screen" data-screen="profil" data-tab="veterinaires" data-nav="hide">
+  <div class="bandl"><div class="row"><button class="rb" data-back="veterinaires" aria-label="Retour"><i data-i="arrow-left"></i></button><button class="rb" data-toggle aria-label="Favori"><i data-i="heart"></i></button></div>
+    <span class="av">CM</span><h1>Dr Claire Morel</h1><p>Clinique vétérinaire du Canal</p><span class="sticker" style="margin-top:10px">Dispo maintenant&nbsp;!</span></div>
+  <div class="box hello"><b style="font-family:Gabarito;font-size:18px">Bonjour, moi c'est Claire&nbsp;!</b><p style="margin-top:6px;font-weight:600">Je soigne chiens et chats depuis douze ans. Mon truc : les problèmes de peau et d'oreilles, expliqués sans jargon.</p></div>
+  <div class="facts"><div class="a"><b>4,9</b><small>128 avis</small></div><div class="b"><b>10 min</b><small>pour répondre</small></div><div class="c"><b>12 ans</b><small>de métier</small></div></div>
+  <h2 class="h2">Spécialités</h2>
+  <div class="spec"><span>Médecine interne</span><span>Dermatologie</span><span>Chiens</span><span>Chats</span></div>
+  <h2 class="h2">Où&nbsp;?</h2>
+  <div class="box place"><i data-i="pin"></i><div><b style="font-family:Gabarito">Clinique vétérinaire du Canal</b><div style="color:var(--mut);font-size:14.5px">42 quai de Valmy, 75010 Paris · 650 m · ouvert jusqu'à 20 h</div></div></div>
+  <h2 class="h2">Créneaux en clinique</h2>
+  <div class="slots" data-choices><span data-choice>Mar. 15<small>17:00</small></span><span data-choice>Mer. 16<small>9:15</small></span><span data-choice class="is-sel">Jeu. 17<small>10:30</small></span></div>
+  <h2 class="h2">Ils ont adoré <a href="#">128 avis</a></h2>
+  <div class="revs"><div>« Réponse en dix minutes un dimanche soir, et des explications claires. Reçus le lendemain&nbsp;! »<small>Marion · ★★★★★</small></div><div>« Très douce avec notre chien qui a peur des cliniques. Elle prend le temps. »<small>Hugo · ★★★★★</small></div></div>
+  <div class="stick"><button class="rb" data-go="rendezvous" aria-label="Prendre rendez-vous"><i data-i="calendar"></i></button><button class="btn c" data-go="question" data-reset>Écrire à Claire</button></div>
+</section>
+
+<!-- QUESTION -->
+<section class="screen" data-screen="question" data-tab="question" data-nav="hide">
+ <div data-steps>
+  <div class="qtop"><button class="rb" data-back="accueil" aria-label="Fermer"><i data-i="x"></i></button><div class="paws"><i data-dot>1</i><i data-dot>2</i><i data-dot>3</i><i data-dot>4</i></div><span style="width:46px"></span></div>
+  <div data-step>
+    <h2 class="qh">C'est pour qui&nbsp;?</h2>
+    <div class="petpick" data-choices><div data-choice class="is-sel"><img src="../../assets/photos/nuage-tete.jpg" alt=""><b>Nuage</b></div><div data-choice><img src="../../assets/photos/pistache-tete.jpg" alt=""><b>Pistache</b></div></div>
+    <div class="stop"><h3><i data-i="siren"></i>Stop, c'est urgent si…</h3>
+      <ul><li>il respire mal</li><li>il saigne beaucoup</li><li>il a avalé chocolat, raisin ou médicament</li><li>il convulse ou s'évanouit</li><li>son ventre gonfle et il n'arrive pas à vomir</li><li>il a eu un accident</li></ul>
+      <button class="btn" data-toast="On appelle le Centre vétérinaire Bastille (24/7)"><i data-i="phone"></i>Appeler une clinique de garde</button></div>
+    <div class="qnav" style="grid-template-columns:1fr"><button class="btn s" data-next>Pas d'urgence, on continue</button></div>
+  </div>
+  <div data-step>
+    <h2 class="qh">Ça concerne quoi&nbsp;?</h2>
+    <div class="cats" data-choices><span data-choice class="is-sel"><i data-i="ear"></i>Peau, oreilles</span><span data-choice><i data-i="stomach"></i>Ventre</span><span data-choice><i data-i="bandage"></i>Bobo</span><span data-choice><i data-i="eye"></i>Yeux</span><span data-choice><i data-i="brain"></i>Humeur</span><span data-choice><i data-i="more"></i>Autre</span></div>
+    <div class="qnav"><button class="btn" data-prev aria-label="Retour"><i data-i="arrow-left"></i></button><button class="btn s" data-next>Suivant</button></div>
+  </div>
+  <div data-step>
+    <h2 class="qh">Racontez-nous tout</h2>
+    <div class="note"><small>Ce qui se passe</small>Nuage se gratte l'oreille droite depuis 3 jours et secoue la tête. C'est rouge dedans, avec une odeur. Elle mange et joue normalement.</div>
+    <div class="medias"><div><img src="../../assets/photos/nuage-oreille.jpg" alt="Photo"></div><div><img src="../../assets/photos/nuage-tete.jpg" alt="Vidéo"><span class="vd">▶ 0:12</span></div><div class="add"><span><i data-i="camera"></i><br>Photo / vidéo</span></div></div>
+    <div class="qnav"><button class="btn" data-prev aria-label="Retour"><i data-i="arrow-left"></i></button><button class="btn s" data-next>Vérifier</button></div>
+  </div>
+  <div data-step>
+    <h2 class="qh">On récapitule&nbsp;!</h2>
+    <div class="box recap"><div><span>Pour</span><b>Nuage</b></div><div><span>Sujet</span><b>Peau, oreilles</b></div><div><span>Images</span><b>1 photo + 1 vidéo</b></div><div><span>Véto</span><b>Dr Claire Morel</b></div><div><span>Réponse</span><b>~10 min</b></div></div>
+    <div class="qnav"><button class="btn" data-prev aria-label="Retour"><i data-i="arrow-left"></i></button><button class="btn c" data-go="messages" data-toast="Envoyé ! Claire arrive.">Envoyer</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- MESSAGES -->
+<section class="screen" data-screen="messages" data-tab="messages" data-nav="hide">
+  <div class="mh"><button class="rb" data-back="accueil" aria-label="Retour"><i data-i="arrow-left"></i></button><span class="av v1">CM</span><div class="i"><b>Dr Claire Morel</b><span style="color:var(--mint);font:800 13.5px Gabarito">● En ligne</span></div><button class="rb" data-go="profil" aria-label="Profil"><i data-i="info"></i></button></div>
+  <div class="stat"><span>Question · oreille de Nuage</span><span class="sticker y">En cours</span></div>
+  <div class="conv">
+    <span class="tm">Aujourd'hui · 9:12</span>
+    <div class="bl me">Coucou ! Nuage se gratte l'oreille droite depuis 3 jours, c'est rouge avec une odeur.</div>
+    <div class="mp"><div><img src="../../assets/photos/nuage-oreille.jpg" alt="Photo"></div><div><img src="../../assets/photos/nuage-tete.jpg" alt="Vidéo"><span class="vd">▶ 0:12</span></div></div>
+    <span class="tm">9:20</span>
+    <div class="bl vt">Bonjour Camille ! Merci pour les photos, super nettes. Elle s'est baignée ces jours-ci&nbsp;?</div>
+    <div class="bl me">Oui, dimanche dans la Marne.</div>
+    <div class="bl vt">Ça colle avec une otite externe. Ne mettez rien dans l'oreille avant que je regarde le tympan. Je vous propose&nbsp;:</div>
+    <div class="ticket"><div class="l"><b>Jeu. 17 déc. · 10:30</b><small>Clinique du Canal · 30 min</small></div><div class="r" data-go="rendezvous" data-toast="C'est noté pour jeudi !">Je<br>prends&nbsp;!</div></div>
+    <div class="typing" aria-label="Claire écrit"><i></i><i></i><i></i></div>
+  </div>
+  <div class="comp"><span class="rb" aria-label="Photo"><i data-i="camera"></i></span><span class="in">Un message…</span><span class="rb c" aria-label="Envoyer"><i data-i="send"></i></span></div>
+</section>
+
+<!-- RENDEZ-VOUS -->
+<section class="screen" data-screen="rendezvous" data-tab="rendezvous">
+  <div class="hd"><h1 style="font-size:32px">Mes rendez-vous</h1><button class="rb" data-go="veterinaires" aria-label="Ajouter"><i data-i="plus"></i></button></div>
+  <div class="box mon"><div class="mh2"><span>Décembre</span><span style="display:flex;gap:6px"><i data-i="left"></i><i data-i="right"></i></span></div>
+    <div class="grid7" data-choices>
+      <span class="h">L</span><span class="h">M</span><span class="h">M</span><span class="h">J</span><span class="h">V</span><span class="h">S</span><span class="h">D</span>
+      <span class="o">30</span><span data-choice>1</span><span data-choice>2</span><span data-choice>3</span><span data-choice>4</span><span data-choice>5</span><span data-choice>6</span>
+      <span data-choice>7</span><span data-choice>8</span><span data-choice>9</span><span data-choice>10</span><span data-choice>11</span><span data-choice>12</span><span data-choice>13</span>
+      <span data-choice class="t">14</span><span data-choice>15</span><span data-choice>16</span><span data-choice class="ev is-sel">17</span><span data-choice>18</span><span data-choice>19</span><span data-choice>20</span>
+      <span data-choice>21</span><span data-choice>22</span><span data-choice>23</span><span data-choice>24</span><span data-choice>25</span><span data-choice>26</span><span data-choice>27</span>
+      <span data-choice>28</span><span data-choice>29</span><span data-choice>30</span><span data-choice>31</span><span class="o">1</span><span class="o">2</span><span class="o">3</span></div></div>
+  <div class="coupon"><div class="a"><span class="big">17</span><div><b>Jeudi · 10:30</b><span style="font-weight:700">Examen des oreilles de Nuage</span></div></div>
+    <div class="b"><div class="ln"><i data-i="user"></i><div>Dr Claire Morel<small>Médecine interne, dermatologie</small></div></div>
+      <div class="ln"><i data-i="pin"></i><div>Clinique vétérinaire du Canal<small>42 quai de Valmy, 75010 Paris</small></div></div>
+      <div class="ln"><i data-i="info"></i><div>À prévoir<small>Le carnet de santé. Pas de nettoyage d'oreille avant.</small></div></div>
+      <div class="acts"><span data-toast="Itinéraire lancé !"><i data-i="route"></i>Y aller</span><span data-toast="On appelle la clinique"><i data-i="phone"></i>Appeler</span><span data-toast="Choisissez un autre créneau"><i data-i="calendar"></i>Déplacer</span></div></div></div>
+  <h2 class="h2">Et après</h2>
+  <div class="box mini"><img src="../../assets/photos/pistache-tete.jpg" alt=""><div><b>Détartrage de Pistache</b><small>Ven. 8 janv. · 14:00 · Dr Benali</small></div></div>
+  <div class="box mini" style="opacity:.75"><img src="../../assets/photos/nuage-tete.jpg" alt=""><div><b>Vaccin de Nuage · fait&nbsp;!</b><small>12 oct. · Dr Fabre</small></div></div>
+</section>
+
+<!-- ANIMAL -->
+<section class="screen" data-screen="animal" data-tab="animal">
+  <div class="hd"><div class="chips" data-choices style="margin:0;padding:2px 0 6px"><span data-choice class="is-sel">Nuage</span><span data-choice>Pistache</span><span data-toast="Ajouter un compagnon">+</span></div><button class="rb" data-toast="Modifier la fiche" aria-label="Modifier"><i data-i="edit"></i></button></div>
+  <div class="box idcard"><div class="ph"><img src="../../assets/photos/nuage.jpg" alt="Nuage"></div><div class="nm"><h1>Nuage</h1><span class="sp">Samoyède · 4 ans</span></div></div>
+  <div class="stats"><div><small>Espèce</small><b>Chien</b></div><div><small>Poids</small><b>23,6 kg</b></div><div><small>Sexe</small><b>Femelle stérilisée</b></div><div><small>Née le</small><b>2 mars 2022</b></div></div>
+  <h2 class="h2">Important</h2>
+  <div class="badges"><div class="r"><i data-i="alert"></i><div><b>Allergique au poulet</b><small>Démangeaisons, rougeurs</small></div></div>
+    <div class="g"><i data-i="shield"></i><div><b>Vaccins à jour</b><small>Rappel en octobre 2027</small></div></div>
+    <div class="y"><i data-i="pill"></i><div><b>Aucun traitement</b><small>Antiparasitaire le 1er décembre</small></div></div></div>
+  <h2 class="h2">Son histoire</h2>
+  <div class="box" style="padding:4px 14px">
+    <div class="tl">
+      <div data-go="messages"><span class="k" style="background:var(--coral);color:#fff;--duo:#fff"><i data-i="chat"></i></span><div><b>Oreille droite</b><small>Question · en cours</small></div><span class="d">14 déc.</span></div>
+      <div data-go="rendezvous"><span class="k" style="background:var(--lilac)"><i data-i="calendar"></i></span><div><b>Examen des oreilles</b><small>RDV · à venir</small></div><span class="d">17 déc.</span></div>
+      <div><span class="k" style="background:var(--mint);color:#fff;--duo:#fff"><i data-i="syringe"></i></span><div><b>Vaccin annuel</b><small>Dr Fabre</small></div><span class="d">12 oct.</span></div>
+      <div><span class="k" style="background:var(--sky)"><i data-i="stetho"></i></span><div><b>Bilan · 23,2 kg</b><small>Dr Fabre</small></div><span class="d">21 juin</span></div>
+      <div><span class="k" style="background:var(--sun)"><i data-i="stomach"></i></span><div><b>Ventre fragile</b><small>Question · résolue</small></div><span class="d">18 fév.</span></div>
+    </div></div>
+</section>
+
+<nav class="tabbar" aria-label="Navigation principale">
+  <a href="#" data-go="accueil" data-tab="accueil"><i data-i="home"></i>Accueil</a>
+  <a href="#" data-go="veterinaires" data-tab="veterinaires"><i data-i="pin"></i>Vétos</a>
+  <a href="#" class="big" data-go="question" data-reset data-tab="question" aria-label="Poser une question"><span class="c"><i data-i="plus"></i></span></a>
+  <a href="#" data-go="rendezvous" data-tab="rendezvous"><i data-i="calendar"></i>RDV</a>
+  <a href="#" data-go="animal" data-tab="animal"><i data-i="paw"></i>Nuage</a>
+</nav>
+</div>
+<script>window.META={principles:["Contours encrés et ombres décalées : un univers graphique affirmé, lisible au premier coup d'œil.","Cinq couleurs franches, chacune avec un rôle (corail = agir, menthe = disponible, soleil = sélection).","Rendez-vous en forme de ticket, vétos « Dispo ! » en autocollants : le service devient sympathique.","Gros boutons, gros textes, vocabulaire simple : utilisable par toute la famille."]};</script>
+<script src="../../shared/concepts.js"></script>
+<script src="../../shared/icons.js"></script>
+<script src="../../shared/viewer.js"></script>
+</body>
+</html>

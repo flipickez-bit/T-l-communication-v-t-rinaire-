@@ -1,0 +1,42 @@
+/* Registre des 10 directions — partagé par la galerie et la visionneuse */
+window.CONCEPTS = [
+  { n: '01', slug: '01-clair', name: 'Clair', dir: 'Apple Premium',
+    desc: "Blanc lumineux, grandes photographies, typographie système. Le luxe de la retenue : chaque écran respire.",
+    pal: ['#FFFFFF', '#F5F5F7', '#1D1D1F', '#0071E3'], type: 'Inter Tight · Inter' },
+  { n: '02', slug: '02-vetodirect', name: 'VétoDirect', dir: 'Médical rassurant',
+    desc: "Structure claire, bandeau bleu, listes denses et lisibles. On sait toujours où l'on est et ce qui va se passer.",
+    pal: ['#0B67C2', '#0A2F5C', '#EEF3F8', '#1F8A4C'], type: 'Source Sans 3' },
+  { n: '03', slug: '03-aster', name: 'Aster', dir: 'Startup tech premium',
+    desc: "Nuit profonde, cartes flottantes, dock en verre. Un tableau de bord de santé animale, précis et calme.",
+    pal: ['#0B0C14', '#1D2033', '#A7B4FF', '#B9F5D8'], type: 'Sora · Manrope' },
+  { n: '04', slug: '04-sauge', name: 'Sauge', dir: 'Nature & bien-être',
+    desc: "Sauge, crème et lin. Formes organiques, ton bienveillant : on prend des nouvelles de l'animal avant tout.",
+    pal: ['#F3EEE4', '#8A9A7B', '#3E4A3A', '#C08A3E'], type: 'Fraunces · DM Sans' },
+  { n: '05', slug: '05-maison-fauve', name: 'Maison Fauve', dir: 'Luxe & éditorial',
+    desc: "Une maison de soins racontée comme un magazine. Pleine page, capitales espacées, italiques et bordeaux.",
+    pal: ['#F2EDE4', '#121110', '#6B1E1E', '#CFC6B8'], type: 'Cormorant · Jost' },
+  { n: '06', slug: '06-papouille', name: 'Papouille', dir: 'Friendly & coloré',
+    desc: "Couleurs franches, contours encrés, illustrations maison. Joyeux sans être enfantin, et très lisible.",
+    pal: ['#FFF7EE', '#FF6B4A', '#FFC94A', '#22223B'], type: 'Gabarito · Nunito Sans' },
+  { n: '07', slug: '07-sonde', name: 'Sonde', dir: 'Futuriste & digital',
+    desc: "Noir absolu, matrice de points, signal rouge. Un instrument de mesure : radar, télémétrie, statut en direct.",
+    pal: ['#050505', '#F4F4F2', '#FF3B2F', '#2A2A2A'], type: 'Doto · Space Grotesk · JetBrains Mono' },
+  { n: '08', slug: '08-calme', name: 'Calme', dir: 'Premium minimaliste',
+    desc: "Presque rien : du texte, des filets, des photos en noir et blanc. La hiérarchie seule fait le travail.",
+    pal: ['#FAFAF7', '#161616', '#8A8A85', '#E6E5E0'], type: 'Geist' },
+  { n: '09', slug: '09-la-meute', name: 'La Meute', dir: 'Communauté & social',
+    desc: "Les animaux du quartier, les vétos en direct, les conseils partagés. On n'est jamais seul face à un souci.",
+    pal: ['#FFFFFF', '#D6336C', '#16131F', '#FFC53D'], type: 'Plus Jakarta Sans' },
+  { n: '10', slug: '10-carnet', name: 'Carnet', dir: 'Hors des sentiers',
+    desc: "Le carnet de santé devient objet imprimé : risographie bleu et rose, intercalaires, tampons et notes à la main.",
+    pal: ['#F1ECE1', '#2F4BC8', '#FF4FA3', '#1B1B1B'], type: 'Archivo · Caveat' }
+];
+window.SCREENS = [
+  ['accueil', 'Accueil'],
+  ['veterinaires', 'Vétérinaires'],
+  ['profil', 'Profil vétérinaire'],
+  ['question', 'Poser une question'],
+  ['messages', 'Messagerie'],
+  ['rendezvous', 'Rendez-vous'],
+  ['animal', 'Mon animal']
+];
