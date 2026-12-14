@@ -143,6 +143,7 @@
     n = Math.max(0, Math.min(steps.length - 1, n));
     steps.forEach((s, i) => s.classList.toggle('is-current', i === n));
     box.dataset.current = n;
+    box.style.setProperty('--p', (steps[n].dataset.p !== undefined ? +steps[n].dataset.p : n / Math.max(1, steps.length - 1)));
     box.querySelectorAll('[data-dot]').forEach((d, i) => { d.classList.toggle('is-current', i === n); d.classList.toggle('is-done', i < n); });
     box.querySelectorAll('[data-step-label]').forEach(l => l.textContent = (n + 1) + ' / ' + steps.length);
     const sc = box.closest('.screen'); if (sc) sc.scrollTop = 0;

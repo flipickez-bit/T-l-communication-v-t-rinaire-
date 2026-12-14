@@ -8,8 +8,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../shared/viewer.css">
 <style>
-.app{--bg:#0B0C14;--s1:#131522;--s2:#1B1E2E;--s3:#242840;--line:rgba(255,255,255,.07);--ink:#F2F3F8;--mut:#8D93AD;--lav:#A7B4FF;--mint:#B9F5D8;--coral:#FF9C8A;
-  background:var(--bg);color:var(--ink);font:500 15.5px/1.45 Manrope,system-ui,sans-serif;--sb:#F2F3F8}
+.app{--bg:#0B0C14;--s1:#131522;--s2:#1B1E2E;--s3:#242840;--line:rgba(255,255,255,.07);--ink:#F2F3F8;--mut:#9AA0BA;--lav:#A7B4FF;--mint:#B9F5D8;--coral:#FF9C8A;
+  background:var(--bg);color:var(--ink);font:500 16px/1.45 Manrope,system-ui,sans-serif;--sb:#F2F3F8}
 .ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .ic .f{fill:currentColor;fill-opacity:.16}
 .app :where(h1,h2,h3,p){margin:0}
@@ -19,14 +19,14 @@
 .screen.is-active{animation:aIn .5s cubic-bezier(.16,1,.3,1)}
 @keyframes aIn{from{opacity:0;transform:scale(.985)}}
 .card{background:var(--s1);border:1px solid var(--line);border-radius:24px;box-shadow:0 20px 40px -24px rgba(0,0,0,.8)}
-.lbl{font-size:12.5px;color:var(--mut);font-weight:600}
+.lbl{font-size:13px;letter-spacing:.02em;color:var(--mut);font-weight:600}
 .live{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--mint)}
 .live i{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(185,245,216,.14)}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border-radius:18px;border:0;font:600 16px Manrope;width:100%}
 .btn.p{background:var(--ink);color:var(--bg)}
 .btn.g{background:var(--s2);color:var(--ink);border:1px solid var(--line)}
 .ib{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--s1);border:1px solid var(--line);color:var(--ink)}
-.av{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:600 14px Sora;color:var(--bg);flex:none}
+.av{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:600 14px Sora;color:var(--bg);flex:none;box-shadow:inset 0 -6px 12px rgba(11,12,20,.12),inset 0 0 0 1px rgba(255,255,255,.35)}
 .c1{background:var(--lav)}.c2{background:var(--mint)}.c3{background:#FFD9A8}.c4{background:var(--coral)}
 /* haut */
 .topbar{display:flex;align-items:center;gap:10px;padding:8px 0 16px}
@@ -64,9 +64,10 @@
 /* dock */
 .dock{position:absolute;z-index:30;left:50%;bottom:28px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:6px;border-radius:26px;
   background:rgba(27,30,46,.78);border:1px solid rgba(255,255,255,.09);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);box-shadow:0 20px 40px -10px rgba(0,0,0,.7)}
-.dock a{width:52px;height:52px;border-radius:20px;display:grid;place-items:center;color:var(--mut);position:relative}
+.dock a{width:60px;height:56px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mut);position:relative;font-size:10.5px;font-weight:700;text-decoration:none}
+.dock a .ic{width:21px;height:21px}
 .dock a.is-on{color:var(--ink);background:rgba(255,255,255,.08)}
-.dock a.is-on::after{content:"";position:absolute;bottom:6px;width:4px;height:4px;border-radius:50%;background:var(--lav)}
+.dock a.is-on{color:var(--lav)}
 .dock a.plus{background:var(--lav);color:var(--bg);margin:0 4px}
 .dock a.plus .ic{stroke-width:2.2}
 .nav-hidden .dock{display:none}
@@ -162,7 +163,104 @@
 .sum>div:last-child{border:0}
 .sum span{color:var(--mut)}
 .qfoot{display:grid;grid-template-columns:54px 1fr;gap:8px;margin-top:22px}
+/* assistant de demande */
+.as-top{display:flex;align-items:center;gap:12px;padding:8px 0 4px}
+.as-prog{flex:1;height:6px;border-radius:3px;background:var(--s3);overflow:hidden}
+.as-prog i{display:block;height:100%;width:calc(var(--p,0) * 100%);background:var(--lav);border-radius:3px;transition:width .5s cubic-bezier(.16,1,.3,1)}
+.as-eta{font-size:13px;color:var(--mut);font-weight:600;min-width:44px;text-align:right}
+.as-demo{font-size:12px;color:#6F7591;text-align:center;margin:6px 0 0}
+.as [data-step].is-current{animation:asIn .45s cubic-bezier(.16,1,.3,1)}
+@keyframes asIn{from{opacity:0;transform:translateX(18px)}}
+.as-k{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-size:13px;font-weight:700;color:var(--lav)}
+.as-k .ic{width:16px;height:16px}
+.as-k.safe{color:var(--mint)}
+.as-q{font-size:27px;line-height:1.18;margin-top:10px}
+.as-s{color:var(--mut);margin-top:10px;font-size:15.5px}
+.as-pets{display:grid;gap:10px;margin-top:22px}
+.as-pets>div{display:flex;align-items:center;gap:14px;padding:12px;border-radius:22px;background:var(--s1);border:1.5px solid var(--line);font-size:17px}
+.as-pets img,.as-plus{width:58px;height:58px;border-radius:18px;object-fit:cover;flex:none}
+.as-plus{display:grid;place-items:center;background:var(--s2);color:var(--lav)}
+.as-pets small{display:block;color:var(--mut);font-size:13.5px;font-weight:500}
+.as-pets b{display:block;font-family:Sora;font-weight:600}
+.as-pets>div.is-sel{border-color:var(--lav);background:rgba(167,180,255,.07)}
+.as-ta{margin-top:18px;padding:18px;border-radius:22px;background:var(--s1);border:1.5px solid var(--lav);min-height:140px;font-size:17px;line-height:1.55;outline:none}
+.as-dict{display:flex;align-items:center;gap:10px;margin-top:10px;color:var(--mut);font-size:14.5px}
+.as-dict .ib{width:40px;height:40px;border-radius:12px}
+.as-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.as-chips span{padding:10px 14px;border-radius:14px;background:var(--s1);border:1.5px solid var(--line);font-size:14.5px;font-weight:600}
+.as-chips span.is-sel{border-color:var(--lav);color:var(--lav)}
+.as-nav{display:grid;grid-template-columns:56px 1fr;gap:8px;margin-top:26px}
+.as-nav.one{grid-template-columns:56px}
+.as-nav .btn.g{padding:0}
+.as-facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.as-facts span{display:inline-flex;align-items:center;gap:6px;padding:11px 14px;border-radius:14px;background:var(--s1);border:1.5px solid var(--line);color:var(--mut);font-weight:600;text-decoration:line-through}
+.as-facts span .ic{width:16px;height:16px;opacity:0}
+.as-facts span.is-sel{background:rgba(185,245,216,.08);border-color:rgba(185,245,216,.35);color:var(--ink);text-decoration:none}
+.as-facts span.is-sel .ic{opacity:1;color:var(--mint)}
+.as-miss{display:flex;gap:12px;margin-top:18px;padding:16px;border-radius:20px;background:var(--s1);border:1px solid var(--line);font-size:14.5px;color:#C8CCE0}
+.as-miss .ic{color:var(--lav)}
+.as-miss b{display:block;color:var(--ink);font-size:15.5px}
+.as-legal{font-size:12.5px;color:#6F7591;margin-top:14px}
+.as-flags{display:grid;gap:8px;margin-top:20px}
+.as-flags button,.as-opts button,.as-yn button,.as-grid button{min-height:56px;border-radius:18px;background:var(--s1);border:1.5px solid var(--line);color:var(--ink);font:600 16px Manrope;text-align:left;padding:0 18px}
+.as-flags button{border-color:rgba(255,156,138,.28)}
+.as-none{margin-top:14px}
+.as-unsure{display:block;width:100%;min-height:48px;margin-top:6px;background:none;border:0;color:var(--lav);font:600 15px Manrope;text-decoration:underline;text-underline-offset:4px}
+.as-opts{display:grid;gap:8px;margin-top:22px}
+.as-opts button.is-sel,.as-yn button.is-sel,.as-grid button.is-sel{border-color:var(--lav);background:rgba(167,180,255,.1)}
+.as-opts .idk,.as-yn .idk,.as-grid .idk{color:var(--mut);border-style:dashed}
+.as-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
+.as-grid button{min-height:96px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px}
+.as-grid .ic{color:var(--lav)}
+.as-why{display:flex;align-items:center;gap:6px;width:max-content;margin-top:10px;padding:5px 10px;border-radius:10px;background:var(--s2);font-size:12.5px;color:#C8CCE0}
+.as-why .ic{width:15px;height:15px}
+.as-yn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+.as-yn .idk{grid-column:1/-1}
+.as-yn button{text-align:center}
+.as-follow{margin-top:14px;padding:14px 16px;border-radius:18px;background:var(--s1);border:1px solid var(--line)}
+.as-follow span{display:block;font-size:12.5px;color:var(--mut);margin-bottom:2px}
+.as-media{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.as-media div{aspect-ratio:3/4;border-radius:18px;overflow:hidden;position:relative;background:var(--s1)}
+.as-media img{width:100%;height:100%;object-fit:cover}
+.as-media .add{border:1.5px dashed var(--s3);display:grid;place-items:center;text-align:center;color:var(--mut);font-size:13px;background:none}
+.as-media .t{position:absolute;left:8px;bottom:8px;font-size:11.5px;font-weight:700;padding:3px 7px;border-radius:7px;background:rgba(11,12,20,.75)}
+.as-x{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:rgba(11,12,20,.75);display:grid;place-items:center}
+.as-x .ic{width:14px;height:14px}
+.as-sum{margin-top:16px;border-radius:22px;background:var(--s1);border:1px solid var(--line);padding:4px 16px}
+.as-sum .r{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.as-sum .r:last-child{border:0}
+.as-sum .r>span{color:var(--mut);font-size:13px}
+.as-sum .r b{font-weight:600}
+.as-sum .r em{display:block;font-style:normal;color:var(--lav);font-size:12px}
+.as-sum .ed p{margin:0;padding:8px 10px;border-radius:12px;background:var(--s2);border:1px dashed var(--lav);outline:none}
+.as-sum .warn b{color:#FFD9A8}
+.as-sum .ok b{color:var(--mint)}
+.as-orig{margin-top:10px;padding:12px 16px;border-radius:18px;background:var(--s1);border:1px solid var(--line);font-size:14px;color:#C8CCE0}
+.as-orig summary{cursor:pointer;color:var(--lav);font-weight:700;min-height:24px}
+.as-orig p{margin:8px 0 0}
+.as-to{display:flex;align-items:center;gap:12px;margin-top:10px;padding:12px;border-radius:18px;background:var(--s1);border:1px solid var(--line)}
+.as-to small{display:block;color:var(--mint);font-size:13px}
+.as-to .ch{margin-left:auto;color:var(--lav);font-weight:700;font-size:14px}
+.as-ok{display:flex;gap:12px;align-items:center;margin-top:14px;font-size:15px}
+.as-ok .cb{width:26px;height:26px;border-radius:8px;border:2px solid var(--s3);display:grid;place-items:center;flex:none}
+.as-ok .cb .ic{width:16px;height:16px;opacity:0;stroke-width:3}
+.as-ok.is-sel .cb{background:var(--lav);border-color:var(--lav);color:var(--bg)}
+.as-ok.is-sel .cb .ic{opacity:1}
+.as-ok:not(.is-sel)~.as-nav .btn.p{opacity:.4;pointer-events:none}
+.as-urg{margin:0 -16px;padding:0 16px 20px;background:linear-gradient(180deg,#3A1414,var(--bg) 70%);border-radius:28px 28px 0 0}
+.as-urgi{width:64px;height:64px;border-radius:22px;background:var(--coral);color:#2A0B06;display:grid;place-items:center;margin-top:22px}
+.as-urgi .ic{width:30px;height:30px}
+.as-er{margin-top:18px;padding:16px;border-radius:22px;background:var(--s1);border:1px solid rgba(255,156,138,.4);display:grid;gap:8px}
+.as-er b{font-family:Sora;font-size:18px;font-weight:600}
+.as-er small{color:var(--mut);margin-top:-6px}
+.as-call{background:var(--coral);color:#2A0B06;margin-top:6px}
+.app[data-screen="question"] .as:has(.as-urg.is-current) .as-prog i{background:var(--coral)}
 /* messages */
+.sumcard{align-self:flex-end;width:84%;padding:14px;border-radius:20px 20px 6px 20px;background:rgba(167,180,255,.12);border:1px solid rgba(167,180,255,.35)}
+.sumcard .lbl{color:var(--lav)}
+.sumcard b{display:block;font:600 16px Sora;margin:4px 0}
+.sumcard p{font-size:14px;color:#C8CCE0}
+.sumcard .more{display:inline-block;margin-top:8px;color:var(--lav);font-weight:700;font-size:14px}
 .chead{position:sticky;top:-54px;z-index:5;margin:-54px -16px 0;padding:62px 16px 12px;background:rgba(11,12,20,.86);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center}
 .chead b{display:block;font-size:16px}
 .chead .i{flex:1}
@@ -310,51 +408,161 @@
   <div class="float"><button class="btn g" data-go="rendezvous" aria-label="Rendez-vous"><i data-i="calendar"></i></button><button class="btn p" data-go="question" data-reset>Écrire à Dr Morel</button></div>
 </section>
 
-<!-- QUESTION -->
+<!-- QUESTION · ASSISTANT DE DEMANDE -->
 <section class="screen" data-screen="question" data-tab="question" data-nav="hide">
- <div data-steps>
-  <div class="qtop"><button class="ib" data-back="accueil" aria-label="Fermer"><i data-i="x"></i></button><span class="lbl" data-step-label></span><span style="width:44px"></span></div>
-  <div class="steps"><i data-dot></i><i data-dot></i><i data-dot></i><i data-dot></i></div>
+ <div data-steps class="as">
+  <div class="as-top"><button class="ib" data-back="accueil" aria-label="Quitter"><i data-i="x"></i></button>
+    <div class="as-prog" aria-hidden="true"><i></i></div><span class="as-eta">~1 min</span></div>
+  <p class="as-demo">Démo · questionnaire fictif, non validé par un vétérinaire</p>
 
-  <div data-step>
-    <h2 class="qh">Qui est concerné, et de quoi s'agit-il ?</h2>
-    <div class="pets" data-choices><div data-choice class="is-sel"><img src="../../assets/photos/nuage-tete.jpg" alt="">Nuage<small>Samoyède</small></div><div data-choice><img src="../../assets/photos/pistache-tete.jpg" alt="">Pistache<small>Européen</small></div></div>
-    <div class="cats" data-choices>
-      <span data-choice class="is-sel"><i data-i="ear"></i>Peau, oreilles</span><span data-choice><i data-i="stomach"></i>Digestion</span><span data-choice><i data-i="bandage"></i>Blessure</span>
-      <span data-choice><i data-i="eye"></i>Yeux</span><span data-choice><i data-i="brain"></i>Comportement</span><span data-choice><i data-i="activity"></i>Mobilité</span></div>
-    <div class="qfoot" style="grid-template-columns:1fr"><button class="btn p" data-next>Continuer</button></div>
-  </div>
-
-  <div data-step>
-    <h2 class="qh">Vérifions d'abord l'urgence</h2>
-    <p class="qs">Répondez honnêtement. Un seul « oui » : appelez une clinique de garde.</p>
-    <div class="flags">
-      <div><span class="t">Respire-t-elle difficilement ?</span><span class="yn" data-choices><b class="y" data-choice>Oui</b><b data-choice class="is-sel">Non</b></span></div>
-      <div><span class="t">Saignement qui ne s'arrête pas ?</span><span class="yn" data-choices><b class="y" data-choice>Oui</b><b data-choice class="is-sel">Non</b></span></div>
-      <div><span class="t">Produit toxique avalé ? (chocolat, raisin, médicament)</span><span class="yn" data-choices><b class="y" data-choice>Oui</b><b data-choice class="is-sel">Non</b></span></div>
-      <div><span class="t">Convulsions, malaise ?</span><span class="yn" data-choices><b class="y" data-choice>Oui</b><b data-choice class="is-sel">Non</b></span></div>
-      <div><span class="t">Ventre gonflé, vomit sans y parvenir ?</span><span class="yn" data-choices><b class="y" data-choice>Oui</b><b data-choice class="is-sel">Non</b></span></div>
-      <div><span class="t">Accident ou chute ?</span><span class="yn" data-choices><b class="y" data-choice>Oui</b><b data-choice class="is-sel">Non</b></span></div>
+  <!-- 0 · Animal -->
+  <div data-step data-p=".06">
+    <span class="as-k"><i data-i="sparkle"></i>Assistant</span>
+    <h2 class="as-q">Bonjour Camille. Pour quel animal&nbsp;?</h2>
+    <div class="as-pets" data-choices>
+      <div data-choice data-next class="is-sel"><img src="../../assets/photos/nuage-tete.jpg" alt=""><div><b>Nuage</b><small>Chienne · 4 ans</small></div></div>
+      <div data-choice data-next><img src="../../assets/photos/pistache-tete.jpg" alt=""><div><b>Pistache</b><small>Chat · 7 ans</small></div></div>
+      <div data-toast="Création d'un animal : espèce, nom, âge"><span class="as-plus"><i data-i="plus"></i></span><div><b>Autre animal</b><small>L'ajouter</small></div></div>
     </div>
-    <div class="verdict"><i data-i="check-circle"></i><div><b>Aucun signe d'urgence déclaré</b>Vous pouvez poser votre question.</div></div>
-    <div class="emerg" data-toast="Appel du Centre vétérinaire Bastille…"><span>Clinique de garde · Bastille, 2,4 km</span><i data-i="phone"></i></div>
-    <div class="qfoot"><button class="btn g" data-prev aria-label="Retour"><i data-i="arrow-left"></i></button><button class="btn p" data-next>Continuer</button></div>
   </div>
 
-  <div data-step>
-    <h2 class="qh">Racontez-nous</h2>
-    <div class="ta">Nuage se gratte l'oreille droite depuis trois jours et secoue souvent la tête. L'intérieur est rouge, avec une odeur. Elle mange normalement.<span class="ib mic" aria-label="Dicter"><i data-i="mic"></i></span></div>
-    <div class="sugg"><span data-toggle class="is-sel">Depuis 3 jours</span><span data-toggle>S'est baignée</span><span data-toggle>Mange normalement</span></div>
-    <div class="media"><div><img src="../../assets/photos/nuage-oreille.jpg" alt="Photo"><span class="t">Photo</span></div><div><img src="../../assets/photos/nuage-tete.jpg" alt="Vidéo"><span class="t">▶ 0:12</span></div><div class="add"><span><i data-i="camera"></i><br>Ajouter</span></div></div>
-    <div class="qfoot"><button class="btn g" data-prev aria-label="Retour"><i data-i="arrow-left"></i></button><button class="btn p" data-next>Vérifier</button></div>
+  <!-- 1 · Description libre -->
+  <div data-step data-p=".16">
+    <span class="as-k"><i data-i="sparkle"></i>Assistant</span>
+    <h2 class="as-q">Que se passe-t-il avec Nuage&nbsp;?</h2>
+    <p class="as-s">Avec vos mots. Vous pouvez aussi choisir un thème.</p>
+    <div class="as-ta" contenteditable="true" role="textbox" aria-label="Description">Elle se gratte l'oreille droite depuis quelques jours et secoue la tête. Ça sent mauvais et c'est rouge dedans.</div>
+    <div class="as-dict"><span class="ib"><i data-i="mic"></i></span>Dicter plutôt qu'écrire</div>
+    <div class="as-chips" data-choices><span data-choice class="is-sel">Peau, oreilles</span><span data-choice>Digestion</span><span data-choice>Blessure</span><span data-choice>Yeux</span><span data-choice>Comportement</span><span data-choice>Je ne sais pas</span></div>
+    <div class="as-nav"><button class="btn g" data-prev aria-label="Étape précédente"><i data-i="arrow-left"></i></button><button class="btn p" data-next>Continuer</button></div>
   </div>
 
-  <div data-step>
-    <h2 class="qh">Prêt à envoyer</h2>
-    <div class="card sum">
-      <div><span>Animal</span><b>Nuage · Samoyède, 4 ans</b></div><div><span>Catégorie</span><b>Peau, oreilles</b></div><div><span>Urgence</span><b style="color:var(--mint)">Aucun signe</b></div>
-      <div><span>Médias</span><b>1 photo · 1 vidéo</b></div><div><span>Envoyé à</span><b>Dr Claire Morel</b></div><div><span>Réponse estimée</span><b class="num">~10 min</b></div></div>
-    <div class="qfoot"><button class="btn g" data-prev aria-label="Retour"><i data-i="arrow-left"></i></button><button class="btn p" data-go="messages" data-toast="Question envoyée">Envoyer</button></div>
+  <!-- 2 · Reformulation IA -->
+  <div data-step data-p=".27">
+    <span class="as-k"><i data-i="sparkle"></i>Assistant</span>
+    <h2 class="as-q">Voici ce que j'ai compris</h2>
+    <p class="as-s">Retirez ce qui est faux. Je n'ajoute rien que vous n'ayez dit.</p>
+    <div class="as-facts">
+      <span data-toggle class="is-sel"><i data-i="check"></i>Oreille droite</span>
+      <span data-toggle class="is-sel"><i data-i="check"></i>Se gratte</span>
+      <span data-toggle class="is-sel"><i data-i="check"></i>Secoue la tête</span>
+      <span data-toggle class="is-sel"><i data-i="check"></i>Rougeur à l'intérieur</span>
+      <span data-toggle class="is-sel"><i data-i="check"></i>Mauvaise odeur</span>
+    </div>
+    <div class="as-miss"><i data-i="info"></i><div><b>Il me manque 3 précisions</b>Depuis quand, l'évolution, et un détail lié aux oreilles. Trois questions rapides.</div></div>
+    <p class="as-legal">L'assistant reformule, il ne pose pas de diagnostic. Seul un vétérinaire peut le faire.</p>
+    <div class="as-nav"><button class="btn g" data-prev aria-label="Étape précédente"><i data-i="arrow-left"></i></button><button class="btn p" data-next>C'est bien ça</button></div>
+  </div>
+
+  <!-- 3 · Contrôle de sécurité (moteur de règles) -->
+  <div data-step data-p=".38">
+    <span class="as-k safe"><i data-i="shield"></i>Vérification de sécurité</span>
+    <h2 class="as-q">Nuage présente-t-elle l'un de ces signes en ce moment&nbsp;?</h2>
+    <div class="as-flags">
+      <button data-goto="9">Respire difficilement</button>
+      <button data-goto="9">Saigne beaucoup</button>
+      <button data-goto="9">A avalé un produit dangereux</button>
+      <button data-goto="9">Convulse ou s'est évanouie</button>
+      <button data-goto="9">Ventre gonflé, essaie de vomir</button>
+      <button data-goto="9">A eu un accident</button>
+    </div>
+    <button class="btn p as-none" data-next><i data-i="check"></i>Aucun de ces signes</button>
+    <button class="as-unsure" data-next data-toast="Noté : ce doute sera signalé au vétérinaire">Je ne suis pas sûr(e)</button>
+    <div class="as-nav one"><button class="btn g" data-prev aria-label="Étape précédente"><i data-i="arrow-left"></i></button></div>
+  </div>
+
+  <!-- 4 · Apparition (choix unique) -->
+  <div data-step data-p=".5">
+    <span class="as-k"><i data-i="sparkle"></i>Question 1 sur 3</span>
+    <h2 class="as-q">Depuis quand avez-vous remarqué ces signes&nbsp;?</h2>
+    <div class="as-opts" data-choices>
+      <button data-choice data-next>Aujourd'hui</button>
+      <button data-choice data-next class="is-sel">Il y a 2 ou 3 jours</button>
+      <button data-choice data-next>Environ une semaine</button>
+      <button data-choice data-next>Plus longtemps</button>
+      <button data-choice data-next class="idk">Je ne sais pas</button>
+    </div>
+    <div class="as-nav one"><button class="btn g" data-prev aria-label="Étape précédente"><i data-i="arrow-left"></i></button></div>
+  </div>
+
+  <!-- 5 · Évolution -->
+  <div data-step data-p=".61">
+    <span class="as-k"><i data-i="sparkle"></i>Question 2 sur 3</span>
+    <h2 class="as-q">Depuis le début, c'est…</h2>
+    <div class="as-grid" data-choices>
+      <button data-choice data-next><i data-i="arrow-up-right"></i>Mieux</button>
+      <button data-choice data-next class="is-sel"><i data-i="arrow-right"></i>Pareil</button>
+      <button data-choice data-next><i data-i="arrow-up-right" style="transform:rotate(90deg)"></i>Pire</button>
+      <button data-choice data-next class="idk"><i data-i="info"></i>Je ne sais pas</button>
+    </div>
+    <div class="as-nav one"><button class="btn g" data-prev aria-label="Étape précédente"><i data-i="arrow-left"></i></button></div>
+  </div>
+
+  <!-- 6 · Question conditionnelle -->
+  <div data-step data-p=".72">
+    <span class="as-k"><i data-i="sparkle"></i>Question 3 sur 3</span>
+    <span class="as-why"><i data-i="ear"></i>Posée parce que vous avez parlé d'oreille</span>
+    <h2 class="as-q">Ses oreilles ont-elles été mouillées ces derniers jours&nbsp;?</h2>
+    <p class="as-s">Baignade, bain, toilettage…</p>
+    <div class="as-yn" data-choices>
+      <button data-choice data-next class="is-sel">Oui</button><button data-choice data-next>Non</button><button data-choice data-next class="idk">Je ne sais pas</button>
+    </div>
+    <div class="as-follow"><span>Précision (facultatif)</span>Baignade dans la Marne, dimanche</div>
+    <div class="as-nav"><button class="btn g" data-prev aria-label="Étape précédente"><i data-i="arrow-left"></i></button><button class="btn p" data-next>Continuer</button></div>
+  </div>
+
+  <!-- 7 · Médias -->
+  <div data-step data-p=".84">
+    <span class="as-k"><i data-i="sparkle"></i>Presque fini</span>
+    <h2 class="as-q">Une photo ou une courte vidéo&nbsp;?</h2>
+    <p class="as-s">Conseil : photographiez l'intérieur de l'oreille, près d'une fenêtre.</p>
+    <div class="as-media">
+      <div><img src="../../assets/photos/nuage-oreille.jpg" alt="Photo de l'oreille"><span class="as-x" data-toast="Photo supprimée" aria-label="Supprimer"><i data-i="x"></i></span><span class="t">Photo</span></div>
+      <div><img src="../../assets/photos/nuage-tete.jpg" alt="Vidéo"><span class="as-x" data-toast="Vidéo supprimée" aria-label="Supprimer"><i data-i="x"></i></span><span class="t">▶ 0:12</span></div>
+      <div class="add"><span><i data-i="camera"></i><br>Ajouter</span></div>
+    </div>
+    <p class="as-s" style="font-size:13px">Associées à Nuage uniquement · 2 fichiers, 8,2 Mo</p>
+    <div class="as-nav"><button class="btn g" data-prev aria-label="Étape précédente"><i data-i="arrow-left"></i></button><button class="btn p" data-next>Voir la synthèse</button></div>
+  </div>
+
+  <!-- 8 · Synthèse + validation -->
+  <div data-step data-p="1">
+    <span class="as-k"><i data-i="file"></i>Synthèse pour le vétérinaire</span>
+    <h2 class="as-q">Relisez avant l'envoi</h2>
+    <div class="as-sum">
+      <div class="r"><span>Animal</span><b>Nuage · chienne Samoyède, 4 ans, 23,6 kg</b></div>
+      <div class="r"><span>Motif</span><b>Démangeaisons de l'oreille droite</b></div>
+      <div class="r ed"><span>Votre description <em>modifiable</em></span><p contenteditable="true" role="textbox" aria-label="Description modifiable">Se gratte l'oreille droite et secoue la tête. Rougeur à l'intérieur, mauvaise odeur.</p></div>
+      <div class="r"><span>Apparition</span><b>Il y a 2 ou 3 jours</b></div>
+      <div class="r"><span>Évolution</span><b>Stable</b></div>
+      <div class="r"><span>Complément</span><b>Oreilles mouillées : baignade dimanche</b></div>
+      <div class="r"><span>Médias</span><b>1 photo, 1 vidéo</b></div>
+      <div class="r warn"><span>Non précisé</span><b>Appétit, traitement déjà donné</b></div>
+      <div class="r ok"><span>Sécurité</span><b>Aucun signe d'urgence déclaré</b></div>
+      <div class="r"><span>Allergie connue</span><b>Poulet (dossier de Nuage)</b></div>
+    </div>
+    <details class="as-orig"><summary>Voir mes réponses d'origine</summary>
+      <p>« Elle se gratte l'oreille droite depuis quelques jours et secoue la tête. Ça sent mauvais et c'est rouge dedans. »</p>
+      <p>Depuis quand : « Il y a 2 ou 3 jours » · Évolution : « Pareil » · Oreilles mouillées : « Oui — Baignade dans la Marne, dimanche »</p></details>
+    <div class="as-to" data-go="profil"><span class="av c1">CM</span><div><b>Envoyée à Dr Claire Morel</b><small>En ligne · réponse en ~10 min</small></div><span class="ch">Changer</span></div>
+    <label class="as-ok" data-toggle><span class="cb"><i data-i="check"></i></span>J'ai relu, ces informations sont exactes.</label>
+    <div class="as-nav"><button class="btn g" data-prev aria-label="Étape précédente"><i data-i="arrow-left"></i></button><button class="btn p" data-go="messages" data-toast="Demande envoyée à Dr Morel">Envoyer la demande</button></div>
+  </div>
+
+  <!-- 9 · Interruption : urgence -->
+  <div data-step data-p="1" class="as-urg">
+    <div class="as-urgi"><i data-i="siren"></i></div>
+    <h2 class="as-q">N'attendez pas de réponse écrite.</h2>
+    <p class="as-s" style="color:#FFD3CB">Ce signe demande l'avis d'un vétérinaire d'urgence <b>maintenant</b>.</p>
+    <div class="as-er">
+      <span class="lbl">CLINIQUE D'URGENCE LA PLUS PROCHE</span>
+      <b>Centre vétérinaire Bastille</b><small>Ouvert 24 h/24 · 3 rue de la Roquette · 2,4 km</small>
+      <button class="btn as-call" data-toast="Appel du Centre vétérinaire Bastille…"><i data-i="phone"></i>Appeler maintenant</button>
+      <button class="btn g" data-toast="Itinéraire lancé · 9 min en voiture"><i data-i="route"></i>Itinéraire</button>
+    </div>
+    <p class="as-s">Vos réponses sont déjà prêtes : vous pourrez les montrer ou les transmettre à la clinique.</p>
+    <p class="as-legal">Règle de démonstration — les règles d'urgence seront définies et validées par des vétérinaires.</p>
+    <button class="as-unsure" data-goto="3">Je me suis trompé(e), revenir</button>
   </div>
  </div>
 </section>
@@ -365,7 +573,8 @@
   <div class="card ticket"><div><span class="lbl">QUESTION · NUAGE</span><br><b>Oreille droite · en cours</b></div><div class="steps2"><i></i><i></i><i class="o"></i></div></div>
   <div class="msgs">
     <span class="stamp">Aujourd'hui · 9:12</span>
-    <div class="bub me">Nuage se gratte l'oreille droite depuis trois jours, l'intérieur est rouge avec une odeur.</div>
+    <div class="sumcard"><span class="lbl">DEMANDE · SYNTHÈSE VALIDÉE</span><b>Démangeaisons de l'oreille droite</b>
+      <p>Nuage · depuis 2–3 jours · stable · baignade dimanche · aucun signe d'urgence</p><span class="more" data-go="question">Voir la synthèse complète</span></div>
     <div class="pics"><div><img src="../../assets/photos/nuage-oreille.jpg" alt="Photo"></div><div><img src="../../assets/photos/nuage-tete.jpg" alt="Vidéo"><span class="pl"><i data-i="play"></i></span></div></div>
     <span class="stamp">9:20</span>
     <div class="bub vt">Bonjour Camille, merci pour ces images. La rougeur et l'odeur évoquent une otite externe. S'est-elle baignée récemment ?</div>
@@ -412,11 +621,11 @@
 </section>
 
 <nav class="dock" aria-label="Navigation principale">
-  <a href="#" data-go="accueil" data-tab="accueil" aria-label="Accueil"><i data-i="home"></i></a>
-  <a href="#" data-go="veterinaires" data-tab="veterinaires" aria-label="Vétérinaires"><i data-i="map"></i></a>
-  <a href="#" class="plus" data-go="question" data-reset data-tab="question" aria-label="Poser une question"><i data-i="plus"></i></a>
-  <a href="#" data-go="rendezvous" data-tab="rendezvous" aria-label="Agenda"><i data-i="calendar"></i></a>
-  <a href="#" data-go="animal" data-tab="animal" aria-label="Nuage"><i data-i="paw"></i></a>
+  <a href="#" data-go="accueil" data-tab="accueil" ><i data-i="home"></i>Accueil</a>
+  <a href="#" data-go="veterinaires" data-tab="veterinaires"><i data-i="map"></i>Vétos</a>
+  <a href="#" class="plus" data-go="question" data-reset data-tab="question"><i data-i="plus"></i>Question</a>
+  <a href="#" data-go="rendezvous" data-tab="rendezvous"><i data-i="calendar"></i>Agenda</a>
+  <a href="#" data-go="animal" data-tab="animal"><i data-i="paw"></i>Nuage</a>
 </nav>
 </div>
 <script>window.META={darkStage:true,principles:["Un tableau de bord de santé : statut, métriques et suivi en cours avant tout le reste.","Dock flottant en verre, icônes duotones, action centrale « + » pour poser une question.","Le tri d'urgence devient une check-list Oui/Non : clair, rapide, impossible à rater.","Lavande pour l'action, menthe pour le direct : deux couleurs froides sur une nuit profonde."]};</script>
