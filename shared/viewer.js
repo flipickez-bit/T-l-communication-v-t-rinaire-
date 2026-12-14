@@ -35,11 +35,11 @@
     const wrap = document.createElement('div');
     wrap.innerHTML =
       '<header class="vbar">' +
-        '<a class="vbtn" href="../../index.html">' + arrowL + 'Les 10 concepts</a>' +
+        '<a class="vbtn cn" href="../../index.html">' + arrowL + 'Les 10 concepts</a>' +
         '<div class="vtitle"><b>' + esc(meta.n) + '</b>' + esc(meta.name) + ' <span>· ' + esc(meta.dir) + '</span></div>' +
         '<button class="vbtn" id="vOv" type="button" aria-pressed="false">' + gridI + 'Les 7 écrans</button>' +
-        '<a class="vbtn" href="../' + prev.slug + '/index.html" title="Concept précédent : ' + esc(prev.name) + '" aria-label="Concept précédent">' + arrowL + '</a>' +
-        '<a class="vbtn" href="../' + next.slug + '/index.html" title="Concept suivant : ' + esc(next.name) + '" aria-label="Concept suivant">' + arrowR + '</a>' +
+        '<a class="vbtn cn" href="../' + prev.slug + '/index.html" title="Concept précédent : ' + esc(prev.name) + '" aria-label="Concept précédent">' + arrowL + '</a>' +
+        '<a class="vbtn cn" href="../' + next.slug + '/index.html" title="Concept suivant : ' + esc(next.name) + '" aria-label="Concept suivant">' + arrowR + '</a>' +
       '</header>' +
       '<div class="vmain">' +
         '<nav class="vnav" aria-label="Écrans"><h3>Écrans</h3><ol>' +
@@ -60,10 +60,11 @@
       '<button class="mfab" type="button" aria-haspopup="dialog">' + esc(meta.n + ' · ' + meta.name) + ' ▾</button>' +
       '<div class="msheet" role="dialog" aria-label="Navigation des maquettes"><div class="in"><h4>Écrans</h4>' +
         S.map(s => '<button type="button" data-m="' + s[0] + '">' + s[1] + '</button>').join('') +
-        '<h4>Concepts</h4><div class="row2"><a href="../' + prev.slug + '/index.html">← ' + esc(prev.name) + '</a><a href="../' + next.slug + '/index.html">' + esc(next.name) + ' →</a></div>' +
-        '<a href="../../index.html">Retour aux 10 concepts</a></div></div>';
+        '<h4 class="cn">Concepts</h4><div class="row2 cn"><a href="../' + prev.slug + '/index.html">← ' + esc(prev.name) + '</a><a href="../' + next.slug + '/index.html">' + esc(next.name) + ' →</a></div>' +
+        '<a class="cn" href="../../index.html">Retour aux 10 concepts</a></div></div>';
     body.classList.add('viewer');
     if (extra.darkStage) body.classList.add('dark-stage');
+    if (extra.standalone) wrap.querySelectorAll('.cn').forEach(e => e.remove());
     while (wrap.firstChild) body.insertBefore(wrap.firstChild, app);
     document.querySelector('.device').appendChild(app);
 
